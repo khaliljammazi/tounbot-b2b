@@ -1,0 +1,34 @@
+\chapter*{Conclusion générale et perspectives}
+\addcontentsline{toc}{chapter}{Conclusion générale et perspectives}
+Ce projet de fin d'année avait pour objectif de concevoir un assistant intelligent B2B capable de simplifier l'accès aux offres de Tunisie Telecom sans sacrifier la fiabilité. TounBot apporte un chat public multilingue, un historique isolé, des citations, un mode vocal et une administration des connaissances.
+
+La contribution principale réside dans l'intégration cohérente de plusieurs mécanismes. MySQL conserve la vérité métier, Qdrant apporte la similarité sémantique, la recherche FULLTEXT sécurise les termes exacts et RRF fusionne les rangs. Groq intervient après la récupération et reçoit une consigne de génération fondée. La réponse refuse lorsque les preuves sont insuffisantes. Les questions non résolues alimentent un workflow plutôt que d'être ignorées.
+
+La chaîne locale Whisper/XTTS démontre qu'une expérience vocale peut être déployée sans clé TTS externe. L'isolation en workers préserve le chat texte sur un VPS sans GPU. Le dashboard, les exécutions persistantes et les healthchecks rapprochent le prototype d'un service exploitable.
+
+L'organisation en quatre sprints a permis de livrer successivement la fondation, la connaissance, la voix puis l'industrialisation. Chaque difficulté a produit une amélioration architecturale : séparation des rôles après le problème de session invitée, publication atomique après l'indisponibilité du site source, et workers spécialisés après l'observation de la consommation mémoire.
+
+Les perspectives prioritaires sont l'extension du jeu d'évaluation à cent cas validés, la validation stricte des prix, le fine-tuning tunisien avec une voix consentie, l'automatisation des sauvegardes et restaurations, ainsi qu'un déploiement sans interruption. Une phase ultérieure pourra ajouter la comparaison structurée de deux offres et l'explication « Pourquoi cette réponse ? ».
+
+TounBot constitue ainsi une base technique réaliste pour une assistance B2B transparente : l'intelligence générative améliore le dialogue, tandis que la recherche, les citations et les contrôles conservent la confiance.
+
+\clearpage
+\section*{Feuille de route proposée}
+La poursuite du projet peut être organisée en trois horizons. À court terme, la priorité est la preuve de qualité : compléter le jeu de cent questions, vérifier chaque prix et mesurer la transcription sur des voix tunisiennes consenties. À moyen terme, l'exploitation doit être renforcée par des sauvegardes automatiques, un exercice de restauration et des alertes propres à TounBot. À plus long terme, l'assistant pourra devenir un outil de comparaison et d'aide à la décision.
+
+\begin{table}[H]\centering
+\caption{Feuille de route après le PFA}
+\begin{tabularx}{\textwidth}{p{0.19\textwidth}p{0.30\textwidth}Y}
+\toprule\textbf{Horizon}&\textbf{Action prioritaire}&\textbf{Résultat attendu}\\\midrule
+Court terme&100 cas RAG et validation des prix&Seuils d'acceptation objectivement mesurés\\
+Court terme&Corpus vocal tunisien consenti&WER par langue et voix plus naturelle\\
+Moyen terme&Sauvegarde et restauration&Reprise documentée de MySQL et Qdrant\\
+Moyen terme&Alertes et test de charge&Capacité VPS connue et incidents détectés\\
+Long terme&Comparaison d'offres&Tableau structuré fondé sur les mêmes preuves\\
+Long terme&Explication de réponse&Filtres, scores et extraits rendus compréhensibles\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Cette feuille de route conserve le principe central du projet : toute amélioration de l'expérience doit rester subordonnée à la qualité des données et à la vérifiabilité des réponses.
+\clearpage

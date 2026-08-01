@@ -1,0 +1,11 @@
+ARG BASE_IMAGE=tounbot-app:latest
+FROM ${BASE_IMAGE}
+
+USER root
+RUN pip install --no-cache-dir "pytest>=8.2,<9" "pytest-cov>=5,<7"
+COPY tests /app/tests
+RUN chown -R appuser:appuser /app/tests
+USER appuser
+
+ENTRYPOINT []
+CMD ["python", "-m", "pytest", "-q", "tests"]

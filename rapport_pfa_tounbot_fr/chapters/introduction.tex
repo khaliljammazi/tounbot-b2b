@@ -1,0 +1,10 @@
+\chapter*{Introduction générale}
+\addcontentsline{toc}{chapter}{Introduction générale}
+La transformation numérique des opérateurs de télécommunications ne concerne plus uniquement la vente en ligne. Elle touche aussi la manière dont les clients recherchent une offre, comparent des technologies, signalent un incident et obtiennent une information fiable. Pour une entreprise, le choix d'une connexion fibre, d'une box 5G, d'une solution VPN ou d'un service cloud dépend de contraintes précises. Une réponse générique ou un tarif inventé peut conduire à une décision inadaptée et dégrader la confiance.
+
+Les assistants conversationnels offrent une interface naturelle, mais un modèle de langage seul ne constitue pas une source de vérité. Ses connaissances peuvent être anciennes, imprécises ou difficiles à auditer. La génération augmentée par recherche, ou RAG, répond à cette limite en recherchant des documents avant de produire la réponse \cite{lewis2020rag}. Le texte généré doit alors rester lié aux preuves retrouvées, signaler ses sources et refuser de répondre lorsque le contexte est insuffisant.
+
+Le projet TounBot transpose ce principe au contexte B2B de Tunisie Telecom. Le visiteur accède librement au chat et choisit le français, l'arabe standard ou l'arabe tunisien. Il peut écrire ou enregistrer une question. Le système extrait l'intention, interroge MySQL et Qdrant, fusionne les résultats puis transmet un contexte limité au modèle Groq. La réponse contient des citations et des actions suggérées. L'administrateur dispose d'un espace distinct pour actualiser les connaissances, lancer une évaluation et suivre les cas non résolus.
+
+La réalisation s'est déroulée sur un mois selon une adaptation de Scrum en quatre sprints hebdomadaires. Le présent rapport décrit d'abord le contexte et l'état de l'art, puis les besoins et la planification. Il expose ensuite l'architecture, la réalisation incrémentale, les tests et le déploiement.
+\clearpage

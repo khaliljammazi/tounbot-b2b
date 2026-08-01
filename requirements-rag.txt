@@ -1,0 +1,15 @@
+# ====================================================================
+# TounBot B2B - Dependances OPTIONNELLES pour le RAG avance
+# ====================================================================
+# Ces packages sont necessaires uniquement si vous voulez activer le
+# RAG avance (LangChain + OpenAI + FAISS).
+#
+# Sans eux, le chatbot fonctionne avec la recherche MySQL integree.
+#
+# Installation : pip install -r requirements-rag.txt
+# + Definir la variable d'environnement OPENAI_API_KEY
+# ====================================================================
+
+# Optional vector/visual retrieval experiments.
+# OpenAI generation is already included in requirements.txt.
+faiss-cpu>=1.7.4

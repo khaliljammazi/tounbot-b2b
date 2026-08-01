@@ -1,0 +1,21 @@
+# ====================================================================
+# TounBot B2B - Dependances (projet fusionne)
+# ====================================================================
+# Installation : pip install -r requirements.txt
+#
+# Les packages LangChain sont optionnels (RAG avance avec OpenAI).
+# Sans eux, le chatbot utilise la recherche MySQL (toujours fonctionnel).
+# Pour activer le RAG avance : pip install -r requirements.txt -r requirements-rag.txt
+# et definissez OPENAI_API_KEY dans votre environnement.
+# ====================================================================
+
+# --- Core Web Framework ---
+flask>=3.0,<4
+flask-cors>=4,<7
+
+# --- Database ---
+mysql-connector-python>=8.2,<10
+
+# --- Configuration ---
+python-dotenv>=1.0,<2
+openai>=1.30,<3

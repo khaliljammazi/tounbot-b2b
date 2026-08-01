@@ -1,0 +1,81 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[french]{babel}
+\usepackage[a4paper,top=2.4cm,bottom=2.4cm,left=2.5cm,right=2.5cm]{geometry}
+\usepackage{setspace}\setstretch{1.20}
+\usepackage{graphicx,float,booktabs,longtable,array,tabularx,multirow,makecell}
+\usepackage{enumitem,caption,subcaption,fancyhdr,hyperref,pdfpages,pdflscape}
+\usepackage[table]{xcolor}
+\usepackage{tikz,listings,csquotes,url,amsmath}
+\usetikzlibrary{shapes.geometric,positioning,arrows.meta,fit,backgrounds}
+\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\definecolor{ttblue}{RGB}{0,83,155}
+\definecolor{ttcyan}{RGB}{0,165,223}
+\definecolor{ttdark}{RGB}{0,59,114}
+\definecolor{lightblue}{RGB}{235,248,253}
+\definecolor{tableheader}{RGB}{225,225,225}
+\definecolor{tablesubheader}{RGB}{242,242,242}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{3}\setcounter{tocdepth}{2}
+\captionsetup{font=small,labelfont=bf,justification=centering}
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4.5pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\renewcommand{\toprule}{\hline\rowcolor{tableheader}}
+\renewcommand{\midrule}{\hline}
+\renewcommand{\bottomrule}{\hline}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[R]{\small\nouppercase{\leftmark}}
+\fancyfoot[L]{\small TounBot -- Assistant conversationnel intelligent B2B}
+\fancyfoot[R]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\small TounBot -- Assistant conversationnel intelligent B2B}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
+\newcommand{\projecttitle}{Conception et réalisation d'un assistant conversationnel intelligent B2B pour Tunisie Telecom}
+\newcommand{\studentname}{Nom et prénom à compléter}
+\newcommand{\institution}{Établissement à compléter}
+\newcommand{\academicsupervisor}{Encadrant académique à compléter}
+\newcommand{\companysupervisor}{Encadrant professionnel à compléter}
+\newcommand{\diagram}[2]{%
+  \begin{figure}[H]\centering
+  \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{diagrams/rendered/#1.png}
+  \caption{#2}\label{fig:#1}
+  \end{figure}}
+\newcommand{\diagramwide}[2]{%
+  \clearpage
+  \begin{landscape}
+  \thispagestyle{plain}
+  \begin{figure}[H]\centering
+  \includegraphics[width=0.98\linewidth,height=0.82\textheight,keepaspectratio]{diagrams/rendered/#1.png}
+  \caption{#2}\label{fig:#1}
+  \end{figure}
+  \end{landscape}
+  \clearpage}
+\newcommand{\captureplaceholder}[2]{%
+  \begin{figure}[H]\centering
+  \IfFileExists{assets/screenshots/#1}{\includegraphics[width=0.94\textwidth,height=0.34\textheight,keepaspectratio]{assets/screenshots/#1}}{%
+  \fcolorbox{ttcyan}{lightblue}{\parbox[c][4.5cm][c]{0.88\textwidth}{\centering\Large\color{ttdark}\textbf{Capture réelle à insérer}\\[0.5em]\normalsize #2\\[0.3em]\small Fichier attendu : \texttt{assets/screenshots/#1}}}}
+  \caption{#2}\end{figure}}
+\begin{document}
+\input{frontmatter/page_garde_provisoire}
+\pagenumbering{roman}
+\input{frontmatter/remerciements}
+\input{frontmatter/resumes}
+\tableofcontents
+\listoffigures
+\listoftables
+\input{frontmatter/acronymes}
+\clearpage\pagenumbering{arabic}
+\input{chapters/introduction}
+\input{chapters/chapitre1}
+\input{chapters/chapitre2}
+\input{chapters/chapitre3}
+\input{chapters/chapitre4}
+\input{chapters/chapitre5}
+\input{chapters/chapitre6}
+\input{chapters/conclusion}
+\input{references}
+\end{document}

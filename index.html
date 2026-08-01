@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TounBot B2B - Dashboard Tunisie Telecom</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        :root {
+            --tt-blue: #0d6efd;
+            --tt-purple: #6610f2;
+            --tt-dark: #1a1a2e;
+        }
+
+        body { 
+            background-color: #f8f9fa; 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .card-stat { 
+            border-left: 5px solid var(--tt-blue); 
+            transition: transform 0.2s;
+        }
+        .card-stat:hover { transform: translateY(-3px); }
+
+        .section-title { 
+            margin-top: 2rem; 
+            margin-bottom: 1rem; 
+            font-weight: 700;
+            color: var(--tt-dark);
+        }
+
+        .table-container { 
+            max-height: 500px; 
+            overflow-y: auto; 
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        /* ===== CHATBOT WIDGET ===== */
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 9999;
+            width: 380px;
+            max-height: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .chat-widget.minimized {
+            height: 60px;
+            width: 60px;
+            border-radius: 50%;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--tt-blue), var(--tt-purple));
+            color: white;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .chat-header h5 {
+            margin: 0;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .chat-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 15px;
+            max-height: 400px;
+            background: #f8f9fa;
+        }
+
+        .chat-message {
+            margin-bottom: 12px;
+            max-width: 85%;
+            padding: 12px 16px;
+            border-radius: 18px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chat-message.user {
+            background: var(--tt-blue);
+            color: white;
+            margin-left: auto;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-message.bot {
+            background: white;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-message.bot.urgent {
+            background: #fff3cd;
+            border-color: #ffc107;
+        }
+
+        .chat-input-area {
+            padding: 12px 15px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input {
+            flex: 1;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            padding: 10px 16px;
+            outline: none;
+            font-size: 0.9rem;
+        }
+
+        .chat-input:focus {
+            border-color: var(--tt-blue);
+            box-shadow: 0 0 0 3px rgba(13,110,253,0.1);
+        }
+
+        .chat-send-btn {
+            background: var(--tt-blue);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .chat-send-btn:hover {
+            background: var(--tt-purple);
+            transform: scale(1.1);
+        }
+
+        .chat-toggle-btn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--tt-blue), var(--tt-purple));
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(13,110,253,0.4);
+            z-index: 9998;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .chat-toggle-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(13,110,253,0.5);
+        }
+
+        .chat-suggestions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .chat-suggestion {
+            background: #e8f0fe;
+            color: var(--tt-blue);
+            border: 1px solid var(--tt-blue);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .chat-suggestion:hover {
+            background: var(--tt-blue);
+            color: white;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 10px;
+            color: #888;
+            font-style: italic;
+            font-size: 0.85rem;
+        }
+
+        .typing-indicator.show {
+            display: block;
+        }
+
+        /* Auth Modal */
+        .auth-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            backdrop-filter: blur(8px);
+        }
+
+        .auth-box {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 30px 100px rgba(0,0,0,0.4);
+        }
+
+        .auth-box .logo-icon {
+            width: 60px; height: 60px; border-radius: 16px;
+            background: linear-gradient(135deg, var(--tt-blue), var(--tt-purple));
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px; color: white; font-size: 1.8rem;
+        }
+
+        .user-badge {
+            background: linear-gradient(135deg, var(--tt-blue), var(--tt-purple));
+            color: white; padding: 6px 16px; border-radius: 20px;
+            font-size: 0.85rem; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+
+        .feedback-cell {
+            white-space: nowrap;
+            text-align: center;
+            min-width: 140px;
+        }
+
+        .feedback-btn {
+            border: 2px solid #dee2e6;
+            background: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            padding: 6px 14px;
+            border-radius: 10px;
+            margin: 0 3px;
+        }
+
+        .feedback-btn:hover { transform: scale(1.08); }
+        .feedback-btn.thumb-up.active { 
+            color: #fff; background: #198754; border-color: #198754;
+        }
+        .feedback-btn.thumb-down.active { 
+            color: #fff; background: #dc3545; border-color: #dc3545;
+        }
+
+        .toast-container {
+            position: fixed; bottom: 20px; left: 20px; z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+    <!-- Auth Modal -->
+    <div id="authModal" class="auth-overlay" style="display:none;">
+        <div class="auth-box">
+            <div class="logo-icon"><i class="bi bi-shield-lock-fill"></i></div>
+            <h3 class="text-center mb-3">Connexion</h3>
+            <div class="alert alert-danger" id="authError" style="display:none;"></div>
+            <form id="loginForm">
+                <div class="mb-3">
+                    <label class="form-label">Nom d'utilisateur</label>
+                    <input type="text" class="form-control" id="loginUsername" placeholder="admin" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Mot de passe</label>
+                    <input type="password" class="form-control" id="loginPassword" placeholder="admin123" required>
+                </div>
+                <button type="submit" class="btn btn-primary w-100">Se connecter</button>
+            </form>
+            <p class="text-center mt-3 text-muted">
+                <small>admin / admin123 ou demo / demo123</small>
+            </p>
+        </div>
+    </div>
+
+    <div class="container-fluid p-4">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <img src="https://www.tunisietelecom.tn/assets/svg/logo.svg" alt="TT Logo" style="height: 50px;">
+                <div>
+                    <h1 class="mb-0 h3">TounBot B2B</h1>
+                    <p class="text-muted mb-0">Dashboard Offres Entreprise</p>
+                </div>
+            </div>
+            <div id="userSection" style="display:none;">
+                <span class="user-badge">
+                    <i class="bi bi-person-fill"></i>
+                    <span id="userName"></span>
+                    <button onclick="logout()" class="btn btn-sm text-white" style="padding:0;margin-left:8px;">
+                        <i class="bi bi-box-arrow-right"></i>
+                    </button>
+                </span>
+            </div>
+            <button id="loginBtn" class="btn btn-outline-primary" onclick="showAuth()">
+                <i class="bi bi-person"></i> Connexion
+            </button>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card card-stat shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-muted">Offres</h5>
+                        <p class="card-text display-6" id="total-offers">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stat shadow-sm h-100" style="border-left-color: #198754;">
+                    <div class="card-body">
+                        <h5 class="card-title text-muted">Forfaits</h5>
+                        <p class="card-text display-6" id="total-plans">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stat shadow-sm h-100" style="border-left-color: #dc3545;">
+                    <div class="card-body">
+                        <h5 class="card-title text-muted">Tarifes</h5>
+                        <p class="card-text display-6" id="priced-plans">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stat shadow-sm h-100" style="border-left-color: #fd7e14;">
+                    <div class="card-body">
+                        <h5 class="card-title text-muted">Prix moyen (DT)</h5>
+                        <p class="card-text display-6" id="avg-price">-</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header fw-bold">Repartition par categorie</div>
+                    <div class="card-body"><canvas id="catChart"></canvas></div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow-sm">
+                    <div class="card-header fw-bold">Distribution des prix</div>
+                    <div class="card-body"><canvas id="priceChart"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Offers Table -->
+        <h2 class="section-title">🔍 Offres B2B</h2>
+        <div class="mb-3 row">
+            <div class="col-md-4">
+                <input type="text" id="offerSearch" class="form-control" placeholder="Rechercher une offre...">
+            </div>
+            <div class="col-md-3">
+                <select id="categoryFilter" class="form-select"><option value="">Toutes categories</option></select>
+            </div>
+        </div>
+        <div class="table-container">
+            <table class="table table-striped table-hover" id="offersTable">
+                <thead class="table-dark"><tr>
+                    <th>Categorie</th><th>Sous-categorie</th><th>Offre</th>
+                    <th>Description</th><th>Avantages</th><th>URL</th>
+                    <th style="min-width:150px;text-align:center;">Avis</th>
+                </tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <!-- Plans Table -->
+        <h2 class="section-title">💶 Forfaits & Options</h2>
+        <div class="mb-3">
+            <input type="text" id="planSearch" class="form-control" placeholder="Rechercher un forfait...">
+        </div>
+        <div class="table-container">
+            <table class="table table-striped table-hover" id="plansTable">
+                <thead class="table-dark"><tr>
+                    <th>Offre</th><th>Categorie</th><th>Prix</th>
+                    <th>Voix</th><th>Data</th><th>SMS</th><th>Details</th>
+                    <th style="min-width:150px;text-align:center;">Avis</th>
+                </tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Chatbot Toggle Button -->
+    <button class="chat-toggle-btn" id="chatToggle" onclick="toggleChat()">
+        <i class="bi bi-chat-dots-fill"></i>
+    </button>
+
+    <!-- Chatbot Widget -->
+    <div class="chat-widget" id="chatWidget" style="display:none;">
+        <div class="chat-header" onclick="toggleChat()">
+            <h5><i class="bi bi-robot"></i> TounBot B2B</h5>
+            <div>
+                <small style="opacity:0.8;">Je comprends le tunisien !</small>
+                <i class="bi bi-chevron-down ms-2"></i>
+            </div>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-message bot">
+                <strong>أهلا وسهلا ! 👋</strong><br>
+                Je suis <strong>TounBot</strong>, votre assistant virtuel Tunisie Telecom pour les entreprises.<br><br>
+                Je comprends le <strong>dialecte tunisien</strong>, le français et l'arabe !<br><br>
+                Comment puis-je vous aider aujourd'hui ?
+                <div class="chat-suggestions">
+                    <span class="chat-suggestion" onclick="sendQuick('عندي panne internet')">🚨 Panne internet</span>
+                    <span class="chat-suggestion" onclick="sendQuick('شحال ثمن Fibre Pro؟')">💰 Devis Fibre</span>
+                    <span class="chat-suggestion" onclick="sendQuick('الفاتورة غالية')">📄 Facture</span>
+                    <span class="chat-suggestion" onclick="sendQuick('بش ناخو Cloud PBX')">☁️ Cloud PBX</span>
+                </div>
+            </div>
+        </div>
+        <div class="typing-indicator" id="typingIndicator">TounBot écrit...</div>
+        <div class="chat-input-area">
+            <input type="text" class="chat-input" id="chatInput" placeholder="Écrivez votre message..." onkeypress="if(event.key==='Enter') sendMessage()">
+            <button class="chat-send-btn" onclick="sendMessage()">
+                <i class="bi bi-send-fill"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        // ==================== STATE ====================
+        let currentUser = null;
+        let chatSessionId = '';
+        let isChatOpen = false;
+
+        // ==================== AUTH ====================
+        function showAuth() {
+            document.getElementById('authModal').style.display = 'flex';
+        }
+
+        function hideAuth() {
+            document.getElementById('authModal').style.display = 'none';
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+
+            try {
+                const res = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    currentUser = data.user;
+                    updateUI();
+                    hideAuth();
+                    showToast('Bienvenue ' + currentUser.display_name + ' !', 'success');
+                    loadDashboard();
+                } else {
+                    document.getElementById('authError').textContent = data.error;
+                    document.getElementById('authError').style.display = 'block';
+                }
+            } catch (err) {
+                showToast('Erreur de connexion', 'error');
+            }
+        });
+
+        async function logout() {
+            await fetch('/api/auth/logout', { method: 'POST' });
+            currentUser = null;
+            updateUI();
+            showToast('Deconnecte', 'info');
+        }
+
+        function updateUI() {
+            if (currentUser) {
+                document.getElementById('userSection').style.display = 'block';
+                document.getElementById('userName').textContent = currentUser.display_name;
+                document.getElementById('loginBtn').style.display = 'none';
+            } else {
+                document.getElementById('userSection').style.display = 'none';
+                document.getElementById('loginBtn').style.display = 'block';
+            }
+        }
+
+        // ==================== CHATBOT ====================
+        function toggleChat() {
+            const widget = document.getElementById('chatWidget');
+            const toggle = document.getElementById('chatToggle');
+
+            if (isChatOpen) {
+                widget.style.display = 'none';
+                toggle.style.display = 'flex';
+                isChatOpen = false;
+            } else {
+                widget.style.display = 'flex';
+                toggle.style.display = 'none';
+                isChatOpen = true;
+            }
+        }
+
+        function addMessage(text, sender, actions = []) {
+            const chatBody = document.getElementById('chatBody');
+            const div = document.createElement('div');
+            div.className = `chat-message ${sender}`;
+            if (sender === 'bot' && text.includes('🚨')) {
+                div.classList.add('urgent');
+            }
+            div.innerHTML = text.replace(/\n/g, '<br>');
+
+            // Ajouter les suggestions d'actions
+            if (actions && actions.length > 0) {
+                const suggestionsDiv = document.createElement('div');
+                suggestionsDiv.className = 'chat-suggestions';
+                suggestionsDiv.style.marginTop = '10px';
+                actions.forEach(action => {
+                    const btn = document.createElement('span');
+                    btn.className = 'chat-suggestion';
+                    btn.textContent = action.label;
+                    btn.onclick = () => sendQuick(action.label);
+                    suggestionsDiv.appendChild(btn);
+                });
+                div.appendChild(suggestionsDiv);
+            }
+
+            chatBody.appendChild(div);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            addMessage(message, 'user');
+            input.value = '';
+
+            document.getElementById('typingIndicator').classList.add('show');
+
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message, session_id: chatSessionId })
+                });
+                const data = await res.json();
+
+                document.getElementById('typingIndicator').classList.remove('show');
+
+                if (data.success) {
+                    chatSessionId = data.session_id;
+                    addMessage(data.response, 'bot', data.suggested_actions);
+
+                    if (data.escalation_needed) {
+                        showToast('Un agent humain est recommande', 'warning');
+                    }
+                }
+            } catch (err) {
+                document.getElementById('typingIndicator').classList.remove('show');
+                addMessage('Désolé, une erreur s\'est produite. Veuillez réessayer.', 'bot');
+            }
+        }
+
+        function sendQuick(text) {
+            document.getElementById('chatInput').value = text;
+            sendMessage();
+        }
+
+        // ==================== DASHBOARD ====================
+        async function loadDashboard() {
+            try {
+                // Stats
+                const statsRes = await fetch('/api/dashboard/stats');
+                const statsData = await statsRes.json();
+                const stats = statsData.stats;
+
+                document.getElementById('total-offers').textContent = stats.total_offers;
+                document.getElementById('total-plans').textContent = stats.total_plans;
+                document.getElementById('priced-plans').textContent = stats.priced_plans;
+                document.getElementById('avg-price').textContent = stats.avg_price;
+
+                // Categories chart
+                const catLabels = Object.keys(stats.category_counts);
+                const catData = Object.values(stats.category_counts);
+                new Chart(document.getElementById('catChart'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: catLabels,
+                        datasets: [{
+                            data: catData,
+                            backgroundColor: ['#0d6efd', '#198754', '#dc3545', '#fd7e14', '#6f42c1']
+                        }]
+                    }
+                });
+
+                // Fill category filter
+                const catFilter = document.getElementById('categoryFilter');
+                catLabels.forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = c; opt.textContent = c;
+                    catFilter.appendChild(opt);
+                });
+
+                // Load offers
+                renderOffers();
+                renderPlans();
+
+            } catch (err) {
+                console.error('Erreur chargement dashboard:', err);
+            }
+        }
+
+        async function renderOffers(filterText = '', category = '') {
+            try {
+                const url = new URL('/api/offers', window.location.origin);
+                if (filterText) url.searchParams.append('search', filterText);
+                if (category) url.searchParams.append('category', category);
+
+                const res = await fetch(url);
+                const data = await res.json();
+                const offers = data.offers;
+
+                const tbody = document.querySelector('#offersTable tbody');
+                tbody.innerHTML = '';
+
+                for (const o of offers) {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${o.category}</td>
+                        <td>${o.subcategory}</td>
+                        <td><strong>${o.title}</strong></td>
+                        <td>${o.description ? o.description.substring(0, 150) + '...' : ''}</td>
+                        <td>${o.advantages ? o.advantages.substring(0, 200) + '...' : ''}</td>
+                        <td><a href="${o.url}" target="_blank">Voir</a></td>
+                        <td class="feedback-cell">${await getFeedbackHTML(o.offer_id)}</td>
+                    `;
+                    tbody.appendChild(tr);
+                }
+            } catch (err) {
+                console.error('Erreur render offers:', err);
+            }
+        }
+
+        async function renderPlans(filterText = '') {
+            try {
+                const url = new URL('/api/plans', window.location.origin);
+                if (filterText) url.searchParams.append('search', filterText);
+
+                const res = await fetch(url);
+                const data = await res.json();
+                const plans = data.plans;
+
+                const tbody = document.querySelector('#plansTable tbody');
+                tbody.innerHTML = '';
+
+                plans.forEach((p, idx) => {
+                    const tr = document.createElement('tr');
+                    tr.innerHTML = `
+                        <td>${p.offer_title}</td>
+                        <td>${p.category}</td>
+                        <td>${p.price || '-'}</td>
+                        <td>${p.voice_allowance || '-'}</td>
+                        <td>${p.data_allowance || '-'}</td>
+                        <td>${p.sms_allowance || '-'}</td>
+                        <td>${p.details ? p.details.substring(0, 100) + '...' : ''}</td>
+                        <td class="feedback-cell">${await getFeedbackHTML(p.offer_id + '_plan_' + idx)}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            } catch (err) {
+                console.error('Erreur render plans:', err);
+            }
+        }
+
+        async function getFeedbackHTML(itemId) {
+            try {
+                const res = await fetch(`/api/votes/${itemId}`);
+                const data = await res.json();
+                const counts = data.counts;
+                const myVote = data.user_vote;
+
+                const upActive = myVote === 'up' ? 'active' : '';
+                const downActive = myVote === 'down' ? 'active' : '';
+
+                return `
+                    <button class="feedback-btn thumb-up ${upActive}" onclick="vote('${itemId}', 'up', this)">
+                        <i class="bi bi-hand-thumbs-up-fill"></i> ${counts.up}
+                    </button>
+                    <button class="feedback-btn thumb-down ${downActive}" onclick="vote('${itemId}', 'down', this)">
+                        <i class="bi bi-hand-thumbs-down-fill"></i> ${counts.down}
+                    </button>
+                `;
+            } catch (err) {
+                return '<span class="text-muted">-</span>';
+            }
+        }
+
+        async function vote(itemId, voteType, btn) {
+            if (!currentUser) {
+                showToast('Veuillez vous connecter pour voter', 'error');
+                showAuth();
+                return;
+            }
+
+            try {
+                const res = await fetch('/api/vote', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ item_id: itemId, item_type: 'offer', vote_type: voteType })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    showToast(data.action === 'removed' ? 'Vote supprime' : 'Vote enregistre', 'success');
+                    renderOffers();
+                    renderPlans();
+                }
+            } catch (err) {
+                showToast('Erreur lors du vote', 'error');
+            }
+        }
+
+        // ==================== UI HELPERS ====================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `alert alert-${type === 'error' ? 'danger' : type === 'success' ? 'success' : type === 'warning' ? 'warning' : 'info'}`;
+            toast.style.cssText = 'padding: 12px 20px; border-radius: 10px; margin-bottom: 10px; animation: fadeIn 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.1);';
+            toast.textContent = message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // Event listeners
+        document.getElementById('offerSearch').addEventListener('input', e => renderOffers(e.target.value, document.getElementById('categoryFilter').value));
+        document.getElementById('categoryFilter').addEventListener('change', e => renderOffers(document.getElementById('offerSearch').value, e.target.value));
+        document.getElementById('planSearch').addEventListener('input', e => renderPlans(e.target.value));
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDashboard();
+            checkSession();
+        });
+
+        async function checkSession() {
+            try {
+                const res = await fetch('/api/auth/me');
+                if (res.ok) {
+                    const data = await res.json();
+                    currentUser = data.user;
+                    updateUI();
+                }
+            } catch (err) {}
+        }
+    </script>
+</body>
+</html>

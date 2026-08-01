@@ -1,0 +1,56 @@
+[
+  {
+    "text": "سلام، عندي شركة صغيرة ونحب ناخو ADSL، شحال ثمنو؟",
+    "transliteration": "salam, 3andi sharika sghira w na7eb nekhou ADSL, 9adech soumou?",
+    "intent": "demande_devis",
+    "entities": [
+      {"entity": "type_client", "value": "PME", "start": 17, "end": 28},
+      {"entity": "service", "value": "ADSL Pro", "start": 36, "end": 40}
+    ],
+    "language": "tunisian",
+    "script": "arabic"
+  },
+  {
+    "text": "l'internet mte3 l'entreprise ma yemchich, 3andna deadline lyoum",
+    "transliteration": "l'internet mte3 l'entreprise ma yemchich, 3andna deadline lyoum",
+    "intent": "panne_internet",
+    "entities": [
+      {"entity": "urgence", "value": "haute", "start": 48, "end": 56},
+      {"entity": "type_client", "value": "entreprise", "start": 16, "end": 27}
+    ],
+    "language": "tunisian",
+    "script": "latin"
+  },
+  {
+    "text": "باش نزيد سرعة الانترنت متاع الشركة، شنوة نعمل؟",
+    "transliteration": "besh nzid sor3a el internet mte3 el sharika, chnoua na3mel?",
+    "intent": "modifier_offre",
+    "entities": [
+      {"entity": "action", "value": "augmentation", "start": 6, "end": 10},
+      {"entity": "service", "value": "internet", "start": 17, "end": 25}
+    ],
+    "language": "tunisian",
+    "script": "arabic"
+  },
+  {
+    "text": "الفاتورة هاذي الشهر زادت برشا، نحب نفهم علاش",
+    "transliteration": "el fatoura hethi echhar zadet barcha, na7eb nefhem 3lech",
+    "intent": "litige_facture",
+    "entities": [
+      {"entity": "probleme", "value": "montant_eleve", "start": 22, "end": 31}
+    ],
+    "language": "tunisian",
+    "script": "arabic"
+  },
+  {
+    "text": "yekhi, 3andi panne fibre w 3andna visio conférence m3a client",
+    "transliteration": "yekhi, 3andi panne fibre w 3andna visio conférence m3a client",
+    "intent": "panne_internet",
+    "entities": [
+      {"entity": "service", "value": "fibre", "start": 18, "end": 23},
+      {"entity": "urgence", "value": "critique", "start": 47, "end": 53}
+    ],
+    "language": "tunisian",
+    "script": "latin"
+  }
+]

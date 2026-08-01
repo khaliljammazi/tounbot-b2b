@@ -1,0 +1,51 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+!.env.production.example
+backups/
+.venv/
+venv/
+.python/
+.python-embed/
+*.log
+frontend/node_modules/
+frontend/build/
+tt_scraper/**/__pycache__/
+tt_scraper/**/tt_output/
+*.parquet
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Runtime and generated application data
+flask_session/
+tmp/
+output/
+*.pid
+*.sqlite
+*.sqlite3
+
+# Local IDE and operating-system files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# LaTeX build artefacts (keep sources and the final PFA PDF)
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
+# Large reference project used only while writing the report
+rapport_pfe_ai_ecommerce_en/

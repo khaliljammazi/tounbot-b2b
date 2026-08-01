@@ -1,0 +1,23 @@
+@startuml
+!include style.puml
+left to right direction
+actor Utilisateur
+rectangle "MediaRecorder\nWebM / Opus" as MR
+rectangle "API multipart\n12 Mo / 60 s" as API
+rectangle "Celery voice\nFFmpeg + VAD" as VO
+rectangle "faster-whisper\nmedium CPU int8" as WH
+rectangle "Confirmation\néditable" as CF
+rectangle "Chat RAG" as RAG
+rectangle "Celery TTS\nXTTS-v2" as TT
+rectangle "Lecture WAV\néphémère" as WAV
+Utilisateur --> MR
+MR --> API
+API --> VO
+VO --> WH
+WH --> CF
+Utilisateur --> CF : corriger / confirmer
+CF --> RAG
+RAG --> TT
+TT --> WAV
+WAV --> Utilisateur
+@enduml

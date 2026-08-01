@@ -1,0 +1,90 @@
+\chapter{Réalisation par sprints}
+\section{Sprint 1 -- Fondation et accès sécurisé}
+\subsection{Objectif et backlog}
+Le premier sprint devait fournir un chemin minimal de bout en bout : charger l'interface, créer une session invitée, envoyer une question, persister la conversation et réserver le dashboard à l'administrateur. Les stories US01 à US03 ont été prioritaires.
+
+\subsection{Réalisation}
+Le backend Flask s'exécute derrière Gunicorn. Une fabrique initialise CORS, Redis, les sessions, la limitation de débit et les blueprints. L'identité invitée utilise un token aléatoire ; son mot de passe est désactivé. React affiche directement le chat sur \texttt{/chat}. Les routes \texttt{/admin/*} sont protégées dans le frontend, mais cette protection ergonomique est doublée par le décorateur serveur.
+
+Les conversations ont été migrées vers une structure message par message. Cette granularité permet le feedback ciblé, les citations et une future réponse en streaming. Les endpoints vérifient que l'identifiant demandé appartient à la session.
+
+\subsection{Validation et rétrospective}
+La validation couvre la connexion administrateur, le refus anonyme des API admin, l'accès croisé à une conversation et la fermeture de session. Un défaut a été détecté : la session invitée pouvait être considérée comme une authentification classique sur la page de connexion. La correction distingue explicitement le rôle \texttt{guest} et efface la session lors du clic sur l'espace administrateur.
+
+\captureplaceholder{login-admin.png}{Page de connexion de l'espace administrateur}
+
+\clearpage
+\section{Sprint 2 -- Scraping et RAG hybride}
+\subsection{Objectif et backlog}
+Le deuxième sprint devait rendre les réponses vérifiables. Il inclut la collecte, la publication atomique, l'indexation MySQL/Qdrant, la recherche hybride, les citations et le refus contrôlé.
+
+\subsection{Réalisation du pipeline}
+La découverte filtre les chemins correspondant aux familles d'offres. Selenium charge les pages dynamiques. Le parser extrait titre, description, catégorie, avantages, prix et URL. Le dataset est écrit dans un staging propre à l'exécution. Les offres incomplètes sont rejetées et la publication exige au moins cinq offres avec un ratio de validité supérieur à 50\,\%.
+
+L'indisponibilité temporaire du site Tunisie Telecom a montré l'importance de la résilience. Des tentatives avec backoff ont été ajoutées. Une exécution échouée conserve le dernier corpus valide et l'interface remplace l'exception technique par un statut compréhensible.
+
+\subsection{Recherche et citations}
+Les résultats lexicaux et sémantiques sont fusionnés. Le service renvoie pour chaque passage le document, la section, le titre, l'URL, l'extrait, le canal et le score. Le prompt interdit l'invention d'offres ou de prix. Pour l'arabe tunisien, il exige un texte en alphabet arabe et recommande des formes dialectales comme « شنوّة », « تنجّم » et « يلزم », tout en conservant les noms officiels.
+
+\captureplaceholder{chat-citations.png}{Réponse TounBot avec citations et extraits justificatifs}
+
+\subsection{Validation et rétrospective}
+Les cas incluent français, arabe, tunisien latin et arabe, fautes, tokens courts, contexte multi-tour, absence de réponse et injection de prompt. La rétrospective a conduit à conserver les questions refusées dans une file administrable plutôt que de perdre cette information.
+
+\clearpage
+\section{Sprint 3 -- Voix et multilinguisme}
+\subsection{Objectif}
+Le troisième sprint transforme l'assistant textuel en expérience multimodale sans introduire une API TTS payante. L'utilisateur doit garder le contrôle du texte reconnu.
+
+\subsection{Transcription}
+Le navigateur enregistre en WebM/Opus lorsque ce format est disponible. L'API vérifie la taille et le type, crée un fichier temporaire et publie une tâche dans la file \texttt{voice}. FFmpeg normalise le signal ; faster-whisper active la détection d'activité vocale. L'état est interrogé via \texttt{/jobs/\{id\}}. Lorsque la tâche réussit, une zone d'édition affiche la transcription et sa confiance.
+
+\subsection{Synthèse}
+XTTS-v2 est isolé dans une image Docker compatible avec ses dépendances. Le modèle est chargé une fois. La concurrence vaut un afin de respecter les 12 Go de RAM. Le texte français utilise la voix française ; l'arabe standard et tunisien utilisent la chaîne arabe. La limite actuelle est explicitée : sans enregistrement de référence autorisé et modèle tunisien spécialisé, la prononciation peut rester proche de l'arabe standard.
+
+\captureplaceholder{voice-review.png}{Confirmation de la transcription vocale avant envoi}
+
+\subsection{Internationalisation}
+Les textes de l'interface sont séparés pour \texttt{fr-FR}, \texttt{ar} et \texttt{ar-TN}. Les deux variantes arabes activent RTL, mais n'emploient pas le même vocabulaire. Les messages de refus, d'assistance et de chargement suivent la langue choisie. Le changement de langue influence aussi la transcription et la synthèse.
+
+\subsection{Validation}
+Les fixtures prévues couvrent parole propre et bruitée, silence, audio corrompu, dépassement de taille et mélange de langues. L'audio temporaire est vérifié comme supprimé après traitement. La santé HTTP reste disponible pendant une transcription.
+
+\clearpage
+\section{Sprint 4 -- Administration, qualité et déploiement}
+\subsection{Objectif et backlog}
+Le dernier sprint rend l'application exploitable. Il regroupe le redesign, les KPI, l'évaluation RAG, le workflow des questions sans réponse, Docker Compose et le déploiement.
+
+\subsection{Interface client et espace admin}
+Le design reprend l'identité visuelle bleue et cyan de Tunisie Telecom. Le logo officiel remplace les marques « TT » textuelles. Le chat présente une barre de conversations, des suggestions, les sources et les commandes vocales. Le dashboard est séparé et affiche les utilisateurs actifs, conversations, messages, note moyenne, fraîcheur du dataset, documents MySQL, vecteurs Qdrant, files Celery et réponses à revoir.
+
+\captureplaceholder{dashboard-kpi.png}{Dashboard administrateur et indicateurs opérationnels}
+
+\subsection{Qualité RAG}
+Une exécution d'évaluation persiste chaque cas et ses documents retrouvés. Les seuils de recette sont rappel à 5 supérieur ou égal à 0,85, correction des citations supérieure ou égale à 0,95, refus correct supérieur ou égal à 0,90 et aucun prix inventé. Les questions sans réponse sont regroupées par texte normalisé et passent par les états ouvert, planifié, résolu ou rejeté.
+
+\captureplaceholder{rag-quality.png}{Évaluation RAG et workflow des questions sans réponse}
+
+\subsection{Déploiement}
+Le fichier \texttt{compose.vps.yaml} réutilise le Redis, Nginx et le réseau partagé déjà présents. Il crée MySQL, Qdrant, l'application, le worker maintenance, le worker vocal et le worker TTS. Alembic s'exécute au démarrage. Les services possèdent une politique de redémarrage et des healthchecks.
+
+\subsection{Rétrospective}
+La contrainte principale fut la coexistence de modèles locaux lourds et du trafic texte. La séparation en files et la concurrence unitaire ont évité de bloquer l'API. La mise en cache Docker et des modèles a réduit le temps des redéploiements suivants.
+
+\clearpage
+\section{Bilan des sprints}
+\begin{table}[H]\centering
+\caption{Bilan des incréments}
+\begin{tabularx}{\textwidth}{p{0.10\textwidth}YYp{0.18\textwidth}}
+\toprule\textbf{Sprint}&\textbf{Valeur livrée}&\textbf{Difficulté principale}&\textbf{Décision}\\\midrule
+1&Chat public sécurisé&Session invitée&Séparer guest/admin\\
+2&Réponses justifiées&Source Web instable&Corpus atomique\\
+3&Interaction vocale locale&CPU et dialecte&Workers dédiés\\
+4&Exploitation VPS&Services existants&Overlay Compose\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}
+Les quatre incréments ont construit successivement un accès, une connaissance, une interaction et une exploitation. Le dernier chapitre évalue la qualité obtenue et les limites mesurables.
+\clearpage

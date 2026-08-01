@@ -1,0 +1,22 @@
+@startuml
+!include style.puml
+top to bottom direction
+rectangle "Frontend React / Vite\nChat invité - Administration" as FE
+rectangle "API Flask / Gunicorn\nSchémas - Sécurité - Autorisation" as API
+rectangle "Services métier\nChat - RAG - Ingestion - Voix" as SVC
+rectangle "Workers Celery\nmaintenance | voice | tts" as CEL
+database "MySQL\nDonnées canoniques" as DB
+database "Qdrant\nVecteurs" as QD
+database "Redis\nSessions + files" as RD
+cloud "Groq\nLLM" as G
+FE --> API : HTTPS / JSON
+API --> SVC
+API --> RD
+SVC --> DB
+SVC --> QD
+SVC --> G
+SVC --> CEL : tâches
+CEL --> RD
+CEL --> DB
+CEL --> QD
+@enduml

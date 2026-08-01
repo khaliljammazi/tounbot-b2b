@@ -1,0 +1,31 @@
+@startuml
+!include style.puml
+node "VPS OVH - 6 CPU / 12 Go" {
+  node "Réseau partagé" {
+    component Nginx
+    component Redis
+    component "TounBot App" as App
+  }
+  node "Réseau backend interne" {
+    database MySQL
+    database Qdrant
+    component "Worker maintenance" as WM
+  }
+  component "Worker Whisper" as WV
+  component "Worker XTTS" as WT
+  folder "Volumes persistants" as VOL
+}
+cloud Internet
+Internet --> Nginx : HTTPS
+Nginx --> App
+App --> MySQL
+App --> Qdrant
+App --> Redis
+Redis --> WM
+Redis --> WV
+Redis --> WT
+MySQL --> VOL
+Qdrant --> VOL
+WV --> VOL : audio éphémère
+WT --> VOL : WAV éphémère
+@enduml

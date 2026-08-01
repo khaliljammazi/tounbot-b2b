@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Offres Tunisie Telecom Entreprise</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        body { background-color: #f8f9fa; }
+        .card-stat { border-left: 5px solid #0d6efd; }
+        .section-title { margin-top: 2rem; margin-bottom: 1rem; }
+        .table-container { max-height: 500px; overflow-y: auto; }
+
+        .feedback-cell {
+            white-space: nowrap;
+            text-align: center;
+            min-width: 140px;
+            vertical-align: middle !important;
+        }
+        .feedback-btn {
+            border: 2px solid #dee2e6;
+            background: #fff;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            padding: 6px 14px;
+            border-radius: 10px;
+            margin: 0 3px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .feedback-btn:hover { transform: scale(1.08); }
+        .feedback-btn:active { transform: scale(0.95); }
+        .feedback-btn.thumb-up { color: #6c757d; }
+        .feedback-btn.thumb-up:hover { color: #198754; border-color: #198754; background: #d1e7dd; }
+        .feedback-btn.thumb-up.active { 
+            color: #fff; background: #198754; border-color: #198754;
+            box-shadow: 0 2px 10px rgba(25, 135, 84, 0.4);
+        }
+        .feedback-btn.thumb-down { color: #6c757d; }
+        .feedback-btn.thumb-down:hover { color: #dc3545; border-color: #dc3545; background: #f8d7da; }
+        .feedback-btn.thumb-down.active { 
+            color: #fff; background: #dc3545; border-color: #dc3545;
+            box-shadow: 0 2px 10px rgba(220, 53, 69, 0.4);
+        }
+        .feedback-count {
+            font-size: 0.85rem; font-weight: 700; min-width: 20px; display: inline-block;
+        }
+        .feedback-summary-card { border-left: 5px solid #6f42c1; }
+
+        .toast-container {
+            position: fixed; bottom: 20px; right: 20px; z-index: 9999;
+        }
+        .toast-custom {
+            background: #fff; border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            padding: 14px 20px; display: flex; align-items: center; gap: 12px;
+            animation: slideIn 0.3s ease; border-left: 4px solid #0d6efd;
+            min-width: 280px;
+        }
+        .toast-custom.success { border-left-color: #198754; }
+        .toast-custom.error { border-left-color: #dc3545; }
+        .toast-custom.info { border-left-color: #0dcaf0; }
+        @keyframes slideIn {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes fadeOut {
+            from { opacity: 1; transform: translateX(0); }
+            to { opacity: 0; transform: translateX(100%); }
+        }
+
+        .user-badge {
+            background: linear-gradient(135deg, #0d6efd, #6610f2);
+            color: white; padding: 6px 16px; border-radius: 20px;
+            font-size: 0.85rem; font-weight: 600;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+
+        .avg-rating {
+            display: inline-flex; align-items: center; gap: 4px;
+            font-size: 0.75rem; font-weight: 600;
+            padding: 2px 8px; border-radius: 10px; margin-left: 6px;
+        }
+        .avg-rating.positive { background: #d1e7dd; color: #0f5132; }
+        .avg-rating.negative { background: #f8d7da; color: #842029; }
+        .avg-rating.neutral { background: #e2e3e5; color: #41464b; }
+
+        #authModal {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.7); display: flex;
+            align-items: center; justify-content: center;
+            z-index: 10000; backdrop-filter: blur(8px);
+        }
+        #authModal .auth-box {
+            background: white; border-radius: 24px;
+            padding: 48px 40px; max-width: 440px; width: 90%;
+            box-shadow: 0 30px 100px rgba(0,0,0,0.4);
+            text-align: center; position: relative; z-index: 10001;
+        }
+        #authModal .auth-box .logo-icon {
+            width: 70px; height: 70px; border-radius: 20px;
+            background: linear-gradient(135deg, #0d6efd, #6610f2);
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 20px; color: white; font-size: 2rem;
+        }
+        #authModal .auth-box h3 { color: #212529; margin-bottom: 6px; font-weight: 700; font-size: 1.5rem; }
+        #authModal .auth-box p { color: #6c757d; margin-bottom: 28px; font-size: 0.95rem; }
+        #authModal .auth-box .form-group {
+            text-align: left; margin-bottom: 16px;
+        }
+        #authModal .auth-box .form-group label {
+            display: block; font-size: 0.85rem; font-weight: 600;
+            color: #495057; margin-bottom: 6px;
+        }
+        #authModal .auth-box input {
+            width: 100%; padding: 14px 18px;
+            border: 2px solid #e9ecef; border-radius: 12px;
+            font-size: 1rem; transition: all 0.2s; box-sizing: border-box;
+        }
+        #authModal .auth-box input:focus {
+            outline: none; border-color: #0d6efd;
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.1);
+        }
+        #authModal .auth-box input.error { border-color: #dc3545 !important; }
+        #authModal .auth-box .password-wrapper {
+            position: relative;
+        }
+        #authModal .auth-box .password-wrapper input {
+            padding-right: 45px;
+        }
+        #authModal .auth-box .password-toggle {
+            position: absolute; right: 14px; top: 50%;
+            transform: translateY(-50%); background: none;
+            border: none; color: #6c757d; cursor: pointer;
+            font-size: 1.1rem; padding: 4px;
+        }
+        #authModal .auth-box button[type="submit"] {
+            width: 100%; padding: 14px; background: #0d6efd;
+            color: white; border: none; border-radius: 12px;
+            font-size: 1rem; font-weight: 600; cursor: pointer;
+            transition: all 0.2s; box-sizing: border-box; margin-top: 8px;
+        }
+        #authModal .auth-box button[type="submit"]:hover { background: #0b5ed7; transform: translateY(-1px); }
+        #authModal .auth-box button[type="submit"]:active { transform: translateY(0); }
+        #authModal .auth-box .auth-toggle {
+            margin-top: 20px; color: #6c757d; font-size: 0.9rem;
+        }
+        #authModal .auth-box .auth-toggle a {
+            color: #0d6efd; font-weight: 600; cursor: pointer; text-decoration: none;
+        }
+        #authModal .auth-box .auth-toggle a:hover { text-decoration: underline; }
+        #authModal .auth-box .auth-error {
+            background: #f8d7da; color: #842029; padding: 10px 14px;
+            border-radius: 10px; font-size: 0.85rem; margin-bottom: 16px;
+            display: none; text-align: left;
+        }
+        #authModal .auth-box .auth-error.show { display: block; }
+
+        .auth-tabs {
+            display: flex; gap: 0; margin-bottom: 24px;
+            background: #f8f9fa; border-radius: 12px; padding: 4px;
+        }
+        .auth-tab {
+            flex: 1; padding: 10px; border: none; background: transparent;
+            color: #6c757d; font-weight: 600; cursor: pointer;
+            border-radius: 10px; transition: all 0.2s; font-size: 0.9rem;
+        }
+        .auth-tab:hover { color: #495057; }
+        .auth-tab.active { background: white; color: #0d6efd; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+
+        .admin-panel {
+            background: #fff; border: 1px solid #dee2e6; border-radius: 16px;
+            padding: 24px; margin-bottom: 24px;
+        }
+        .admin-panel h4 {
+            color: #212529; margin-bottom: 16px; font-weight: 700;
+        }
+        .db-status {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 6px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+        }
+        .db-status.online { background: #d1e7dd; color: #0f5132; }
+        .db-status.offline { background: #f8d7da; color: #842029; }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <!-- Authentication Modal -->
+    <div id="authModal">
+        <div class="auth-box">
+            <div class="logo-icon"><i class="bi bi-shield-lock-fill"></i></div>
+            <h3 id="authTitle">Connexion</h3>
+            <p id="authSubtitle">Connectez-vous pour acceder au dashboard</p>
+
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" id="tabLogin" onclick="switchAuthTab('login')">Connexion</button>
+                <button type="button" class="auth-tab" id="tabRegister" onclick="switchAuthTab('register')">Inscription</button>
+            </div>
+
+            <div class="auth-error" id="authError">
+                <i class="bi bi-exclamation-triangle-fill"></i> <span id="authErrorText"></span>
+            </div>
+
+            <form id="authForm" onsubmit="return false;">
+                <div class="form-group">
+                    <label for="authUsername">Nom d'utilisateur</label>
+                    <input type="text" id="authUsername" placeholder="votre_nom" maxlength="30" autocomplete="username">
+                </div>
+                <div class="form-group">
+                    <label for="authPassword">Mot de passe</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="authPassword" placeholder="••••••••" autocomplete="current-password">
+                        <button type="button" class="password-toggle" onclick="togglePassword()">
+                            <i class="bi bi-eye" id="passwordEye"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="form-group" id="confirmPasswordGroup" style="display:none;">
+                    <label for="authConfirmPassword">Confirmer le mot de passe</label>
+                    <div class="password-wrapper">
+                        <input type="password" id="authConfirmPassword" placeholder="••••••••" autocomplete="new-password">
+                    </div>
+                </div>
+                <button type="submit" id="authSubmitBtn" onclick="handleAuthSubmit()">Se connecter</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="container-fluid p-4">
+        <div class="header-dashboard d-flex gap-3 align-items-center justify-content-between flex-wrap">
+            <div class="d-flex gap-3 align-items-center">
+                <img class="logo-tt mr-2" src="https://www.tunisietelecom.tn/assets/svg/logo.svg" alt="Tunisie Telecom Logo" style="height: 50px; margin-bottom: 20px;">
+                <h1 class="mb-4">Offres Tunisie Telecom Entreprise</h1>
+            </div>
+            <div id="userDisplay" style="display:none;">
+                <span class="user-badge">
+                    <i class="bi bi-person-fill"></i>
+                    <span id="currentUserName"></span>
+                    <button type="button" onclick="logout()" style="background:none;border:none;color:white;cursor:pointer;padding:0;margin-left:8px;" title="Deconnexion">
+                        <i class="bi bi-box-arrow-right" style="font-size:0.8rem;"></i>
+                    </button>
+                </span>
+            </div>
+        </div>
+
+        <div class="admin-panel" id="adminPanel" style="display:none;">
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                <div>
+                    <h4><i class="bi bi-database-fill"></i> Base de donnees</h4>
+                    <div class="d-flex gap-3 align-items-center">
+                        <span class="db-status online" id="dbStatus">
+                            <i class="bi bi-circle-fill" style="font-size:0.5rem;"></i> En ligne
+                        </span>
+                        <span class="text-muted" style="font-size:0.85rem;">
+                            <i class="bi bi-people-fill"></i> <span id="dbUserCount">0</span> utilisateurs
+                            &nbsp;|&nbsp;
+                            <i class="bi bi-chat-square-text-fill"></i> <span id="dbVoteCount">0</span> avis
+                        </span>
+                    </div>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-outline-primary btn-sm" onclick="exportDB()">
+                        <i class="bi bi-download"></i> Exporter DB
+                    </button>
+                    <button type="button" class="btn btn-outline-danger btn-sm" onclick="clearDB()">
+                        <i class="bi bi-trash"></i> Reinitialiser
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" onclick="importDB()">
+                        <i class="bi bi-upload"></i> Importer
+                    </button>
+                    <input type="file" id="dbImportInput" accept=".json" style="display:none;" onchange="handleDBImport(event)">
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card card-stat shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-muted">Offres</h5>
+                        <p class="card-text display-6" id="total-offers">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stat shadow-sm h-100" style="border-left-color: #198754;">
+                    <div class="card-body">
+                        <h5 class="card-title text-muted">Forfaits / Options</h5>
+                        <p class="card-text display-6" id="total-plans">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stat shadow-sm h-100" style="border-left-color: #dc3545;">
+                    <div class="card-body">
+                        <h5 class="card-title text-muted">Forfaits tarifes</h5>
+                        <p class="card-text display-6" id="priced-plans">-</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card card-stat shadow-sm h-100" style="border-left-color: #fd7e14;">
+                    <div class="card-body">
+                        <h5 class="card-title text-muted">Prix moyen (DT HT)</h5>
+                        <p class="card-text display-6" id="avg-price">-</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div class="card feedback-summary-card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-muted"><i class="bi bi-hand-thumbs-up-fill text-success"></i> Avis positifs</h5>
+                        <p class="card-text display-6" id="total-up">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card feedback-summary-card shadow-sm h-100" style="border-left-color: #dc3545;">
+                    <div class="card-body">
+                        <h5 class="card-title text-muted"><i class="bi bi-hand-thumbs-down-fill text-danger"></i> Avis negatifs</h5>
+                        <p class="card-text display-6" id="total-down">0</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card feedback-summary-card shadow-sm h-100" style="border-left-color: #fd7e14;">
+                    <div class="card-body">
+                        <h5 class="card-title text-muted"><i class="bi bi-bar-chart-fill text-warning"></i> Score global</h5>
+                        <p class="card-text display-6" id="global-score">0%</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 d-flex align-items-center justify-content-center">
+                <button type="button" class="btn btn-primary btn-lg w-100 h-100 d-flex flex-column align-items-center justify-content-center gap-2" onclick="downloadFeedbackJSON()">
+                    <i class="bi bi-download fs-2"></i>
+                    <span>Exporter JSON</span>
+                    <small class="text-white-50" style="font-size:0.7rem;">feedback_data.json</small>
+                </button>
+            </div>
+        </div>
+
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-header fw-bold">Repartition par categorie</div>
+                    <div class="card-body"><canvas id="catChart"></canvas></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-header fw-bold">Distribution des prix (DT HT)</div>
+                    <div class="card-body"><canvas id="priceChart"></canvas></div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-header fw-bold">Repartition des avis</div>
+                    <div class="card-body"><canvas id="feedbackChart"></canvas></div>
+                </div>
+            </div>
+        </div>
+
+        <h2 class="section-title">🔍 Offres <small class="text-muted fs-6">— Connectez-vous pour donner votre avis</small></h2>
+        <div class="mb-3 row">
+            <div class="col-md-4">
+                <input type="text" id="offerSearch" class="form-control" placeholder="Rechercher une offre...">
+            </div>
+            <div class="col-md-3">
+                <select id="categoryFilter" class="form-select"><option value="">Toutes les categories</option></select>
+            </div>
+        </div>
+        <div class="table-container">
+            <table class="table table-striped table-hover" id="offersTable">
+                <thead class="table-dark"><tr>
+                    <th>Categorie</th><th>Sous-categorie</th><th>Offre</th>
+                    <th>Description</th><th>Avantages</th><th>URL</th>
+                    <th style="min-width:150px;text-align:center;">Mon avis</th>
+                </tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+
+        <h2 class="section-title">💶 Forfaits & Options <small class="text-muted fs-6">— Connectez-vous pour donner votre avis</small></h2>
+        <div class="mb-3 row">
+            <div class="col-md-4">
+                <input type="text" id="planSearch" class="form-control" placeholder="Rechercher un forfait...">
+            </div>
+        </div>
+        <div class="table-container">
+            <table class="table table-striped table-hover" id="plansTable">
+                <thead class="table-dark"><tr>
+                    <th>Offre</th><th>Categorie</th><th>Prix</th>
+                    <th>Voix</th><th>Data</th><th>SMS</th><th>Details</th>
+                    <th style="min-width:150px;text-align:center;">Mon avis</th>
+                </tr></thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        const summary = {"total_offers": 32, "total_plans": 64, "priced_plans": 39, "avg_price": 492.62, "category_counts": {"Advanced Solutions": 6, "Business Solutions": 23, "Smart Solutions": 3}, "subcategory_counts": {"Advanced Solutions - Iaas": 3, "Advanced Solutions - Saas": 2, "Advanced Solutions - Securite": 1, "Business Solutions - Data Internet": 6, "Business Solutions - Fixe": 8, "Business Solutions - Mobile": 9, "Smart Solutions - Smart Solutions": 3}};
+        const offers = [{"offer_id": "Advanced_Solutions_Iaas_Advanced_Cloud_Services", "title": "Advanced Cloud Services", "slogan": "", "category": "Advanced Solutions", "subcategory": "Iaas", "sub_subcategory": "Acs", "description": "Des solutions de Cloud computing de type IaaS (Infrastructure as a Service) Flexibles, évolutives et personnalisables qui permettent aux Entreprises de louer une infrastructure Informatique telle que Serveurs Virtuels, machines Virtuelles (VM), Stockage et Systèmes d’exploitation, afin de répondre à leurs exigences élevées de performance et de sécurité.", "advantages": "Economie des couts : évitez le coût et la complexité liés à l'achat et à la gestion de serveurs physiques et d'infrastructures. | Evolutivité & Flexibilité : Ajoutez et supprimez des ressources selon votre besoin et ne payez que ce que vous avez consommé. | Pérennité : Minimisez la perte de vos données et accédez à la haute disponibilité, la continuité et la reprise des activités après un sinistre. | Sécurité : profitez de la sécurité des informations et transactions sensibles grâce au cryptage et compression de données. | Service managé : concentrez-vous sur votre activité principale et externalisez la gestion de vos infrastructures pour gagner du temps et progresser.", "advantages_count": 5, "extra_options": "Economie des couts : évitez le coût et la complexité liés à l'achat et à la gestion de serveurs physiques et d'infrastructures. | Evolutivité & Flexibilité : Ajoutez et supprimez des ressources selon votre besoin et ne payez que ce que vous avez consommé. | Pérennité : Minimisez la perte de vos données et accédez à la haute disponibilité, la continuité et la reprise des activités après un sinistre. | Sécurité : profitez de la sécurité des informations et transactions sensibles grâce au cryptage et compression de données. | Service managé : concentrez-vous sur votre activité principale et externalisez la gestion de vos infrastructures pour gagner du temps et progresser. | Des frais initiaux facturés one shot liés à la création et/ou migration de ressources. | Frais mensuels par type de licence, services (support, service managé, sécurité), ressources et Bande Passante.", "url": "https://www.tunisietelecom.tn/entreprise/advanced-solutions/iaas/acs/"}, {"offer_id": "Advanced_Solutions_Iaas_Cloud_VDC", "title": "Cloud VDC", "slogan": "", "category": "Advanced Solutions", "subcategory": "Iaas", "sub_subcategory": "Cloudvdc", "description": "Le VDC est un Datacenter virtuel sous forme de ressources virtuelles composées de capacité de calcul, de mémoire, d'espace de stockage, de Virtual Private Cloud et de Virtuel Firewall.", "advantages": "Le VDC est un Datacenter virtuel sous forme de ressources virtuelles composées de capacité de calcul, de mémoire, d'espace de stockage, de Virtual Private Cloud et de Virtuel Firewall. | Offre hautement sécurisée : avec plusieurs niveaux de sécurité proposés (Le VPC « Virtual private cloud » /Le VFW « Virtuelle Firewall » /Le Groupe de Sécurité) | Donner le contrôle au client : Les solutions de Virtual Data Center permettent aux entreprises de migrer au Cloud sans avoir à investir dans des infrastructures. | Permettre plus d'agilité dans la gestion des ressources : l'administrateur peut créer des instances virtuelles en fonction des usages et provisionner autant de machines virtuelles qu'il souhaite tant qu'il reste dans son pool de ressources. | Adapter les règles de sécurité aux besoins de l'entreprise : l'administrateur peu répondre avec agilité à toutes les demandes et également s'engager sur la localisation des données. | Solutions clé en main packagées et facturées selon un forfait | Contrôler son infrastructure sans investir : bénéficier de tous les avantages d'un propriétaire infrastructure Cloud Privé sans avoir à réaliser les investissements conséquents que représentent les équipements physiques et les couches logicielles. | Bénéficier des ressources personnalisables : le client peut personnaliser ces ressources conformément à son besoin pour créer des (Machines Virtuelles VMs, VPCs, réseaux, etc.). | Maitrise les dépenses : grâce au forfait établit à l'avance les dépenses sont maitrisées contrairement au pay per use qui fait courir le risque d'une envolée des frais en cas d'usage non contrôlé. | Gérer un catalogue de services à destination des clients, prestataires et collaborateurs : En créant leurs propres catalogues de servies à destination de leurs organisations internes ou de leurs clients et les opérer eux-mêmes.", "advantages_count": 10, "extra_options": "Offre hautement sécurisée : avec plusieurs niveaux de sécurité proposés (Le VPC « Virtual private cloud » /Le VFW « Virtuelle Firewall » /Le Groupe de Sécurité) | Donner le contrôle au client : Les solutions de Virtual Data Center permettent aux entreprises de migrer au Cloud sans avoir à investir dans des infrastructures. | Permettre plus d'agilité dans la gestion des ressources : l'administrateur peut créer des instances virtuelles en fonction des usages et provisionner autant de machines virtuelles qu'il souhaite tant qu'il reste dans son pool de ressources. | Adapter les règles de sécurité aux besoins de l'entreprise : l'administrateur peu répondre avec agilité à toutes les demandes et également s'engager sur la localisation des données. | Solutions clé en main packagées et facturées selon un forfait | Contrôler son infrastructure sans investir : bénéficier de tous les avantages d'un propriétaire infrastructure Cloud Privé sans avoir à réaliser les investissements conséquents que représentent les équipements physiques et les couches logicielles. | Bénéficier des ressources personnalisables : le client peut personnaliser ces ressources conformément à son besoin pour créer des (Machines Virtuelles VMs, VPCs, réseaux, etc.). | Maitrise les dépenses : grâce au forfait établit à l'avance les dépenses sont maitrisées contrairement au pay per use qui fait courir le risque d'une envolée des frais en cas d'usage non contrôlé. | Gérer un catalogue de services à destination des clients, prestataires et collaborateurs : En créant leurs propres catalogues de servies à destination de leurs organisations internes ou de leurs clients et les opérer eux-mêmes.", "url": "https://www.tunisietelecom.tn/entreprise/advanced-solutions/iaas/cloudvdc/"}, {"offer_id": "Advanced_Solutions_Iaas_Housing", "title": "Housing", "slogan": "", "category": "Advanced Solutions", "subcategory": "Iaas", "sub_subcategory": "Housing", "description": "Le Housing est une offre d'hébergement qui consiste à louer des baies (dédiées ou mutualisées) pour l'installation des équipements clients.", "advantages": "Le Housing est une offre d'hébergement qui consiste à louer des baies (dédiées ou mutualisées) pour l'installation des équipements clients. | Un Espace d'hébergement des équipements et qui peut être sous forme de Baie mutualisée, de Baie dédiée dans un espace mutualisée ou dédié selon le besoin du client. | @IP incluse selon l'offre | Bande Passante incluse | Connectivité supérieure qui peut atteindre les 2Gb/s | Bénéficier d'un hébergement de qualité, dans une infrastructure sécurisée. | Bénéficier d'une offre utilisant une technologie de pointe. | Disposer d'une solution simple et évolutive. | Réduire les coûts de stockage, de maintenance et d'administration des systèmes IT. | La garantie d'un accès fiable et performant.", "advantages_count": 10, "extra_options": "Un Espace d'hébergement des équipements et qui peut être sous forme de Baie mutualisée, de Baie dédiée dans un espace mutualisée ou dédié selon le besoin du client. | @IP incluse selon l'offre | Bande Passante incluse | Connectivité supérieure qui peut atteindre les 2Gb/s | Bénéficier d'un hébergement de qualité, dans une infrastructure sécurisée. | Bénéficier d'une offre utilisant une technologie de pointe. | Disposer d'une solution simple et évolutive. | Réduire les coûts de stockage, de maintenance et d'administration des systèmes IT. | La garantie d'un accès fiable et performant.", "url": "https://www.tunisietelecom.tn/entreprise/advanced-solutions/iaas/housing/"}, {"offer_id": "Advanced_Solutions_Saas_Easy_Saff", "title": "Easy Saff", "slogan": "", "category": "Advanced Solutions", "subcategory": "Saas", "sub_subcategory": "Easysaff", "description": "Easy saff by TT est une solution de gestion de file d’attente et de prise de rendez-vous à distance qui permet aux entreprises de contrôler l’activité de leurs services clientèle et de digitaliser leurs parcours client à travers une interface de gestion dédiée.", "advantages": "• Plus de visibilité pour la prise de décision : à travers les statistiques journalières par type de service vendu et par agent... | • Plus de productivité : à travers le contrôle de la performance, productivité et disponibilité du staff en service. | • Expérience client Améliorée : à travers la diminution de l’encombrement des salles d’attente qui permet aux clients d’attendre moins, de rejoindre la file d’attente à distance et de laisser leurs feedbacks sur la qualité du service reçu via une application mobile « easysaff by TT » | • Contribue à la digitalisation : des process des services d’accueil", "advantages_count": 4, "extra_options": "", "url": "https://www.tunisietelecom.tn/entreprise/advanced-solutions/saas/easysaff/"}, {"offer_id": "Advanced_Solutions_Saas_Microsoft_Office_365", "title": "Microsoft Office 365", "slogan": "", "category": "Advanced Solutions", "subcategory": "Saas", "sub_subcategory": "Microsoftoffice365", "description": "Microsoft Office 365 allie les versions en ligne des outils de communication et de collaboration avec la dernière version de Microsoft Office. Office 365 est conçu pour répondre aux besoins des entreprises de toutes tailles et leur permettre de gagner du temps, d'économiser de l'argent et de libérer de précieuses ressources.", "advantages": "Microsoft Office 365 allie les versions en ligne des outils de communication et de collaboration avec la dernière version de Microsoft Office. Office 365 est conçu pour répondre aux besoins des entreprises de toutes tailles et leur permettre de gagner du temps, d'économiser de l'argent et de libérer de précieuses ressources. | La suite Office peut-être installée sur plusieurs appareils (PC/Mac, Smartphones, Tablettes...) et permet le travail en mode déconnecté. | La synchronisation des documents avec le compte Office 365 dans le Cloud est effectuée dès le rétablissement de la connexion. | Office 365 propose une panoplie des solutions software qui répond à tous les besoins Entreprise : | Toutes les fonctionnalités de Business Essentials et Business intégrées dans une seule offre : | Toutes les fonctionnalités de ProPlus et E1 ainsi que la conformité des outils, de la protection de l'information, et l'intégration de la messagerie vocale | Les réunions d'affaires et des capacités vocales | La souscription à l'offre Office 365 se fait à travers : | Messagerie électronique avec une boîte aux lettres de 50 Go | 1 To d'espace pour le stockage et le partage des fichiers | Vidéoconférence HD | Office Online | Outlook (messagerie électronique professionnelle non incluse) | Logiciels Office complets installés sur PC/Mac | Logiciels Office sur les tablettes et téléphones | Suite Office complète sur PC/Mac avec des applications pour les téléphones et tablettes | Messagerie électronique non incluse | Self-service BI sur Excel | Logiciels Office en ligne | Sites d'équipe | Stockage de courriel illimité pour les archives sur place | e-mail avancée avec l'archivage et la conservation légale | Centre Unifie de Discovery | La gestion des droits, la prévention des pertes de données, et le chiffrement | Prise en charge de la messagerie vocale Hébergé | Conférence PSTN pour assister aux réunions Skype de partout | Gestion des appels basée sur le Cloud avec l'option d'ajouter des appels PSTN | Analyse avancée avec Power BI et Delve Analytics | eDiscovery avancée sur place | Sécurité avancée avec protection contre les menaces avancées et Lockbox client | Accès à la messagerie, aux contacts, aux calendriers et aux documents, depuis presque n'importe quel appareil | Collaboration simple et sécurisée entre collègues et partenaires | Fonctionnalités avancées, notamment : support technique, disponibilité 99,9%, réplication des données, récupération d'urgence, système de sécurité performant et politique stricte de confidentialité | Solutions complètes incluant des applications de bureautique et des solutions de communication et de collaboration (messagerie électronique, messagerie instantanée, messagerie vocale, conférence audio/vidéo et conférences virtuelles, portails intranet et extranet), et un site Web externe | Abonnement par utilisateur, paiement annuel ou mensuel, pour apporter flexibilité et prévisibilité à l'entreprise | Mobilité : Accès à la messagerie, aux contacts, aux calendriers et aux documents, depuis n'importe quel appareil et n'importe quel lieu de travail ; | Facilité d'utilisation : tout le paramétrage se fait depuis une seule console d'administration de paramétrage, pas de formation supplémentaire nécessaire pour les utilisateurs ; | Mises à jour des solutions software incluses dans l'offre. | La Direction Marché Entreprises | Les Espaces Entreprises", "advantages_count": 40, "extra_options": "Messagerie électronique avec une boîte aux lettres de 50 Go | 1 To d'espace pour le stockage et le partage des fichiers | Vidéoconférence HD | Office Online | Outlook (messagerie électronique professionnelle non incluse) | Logiciels Office complets installés sur PC/Mac | Logiciels Office sur les tablettes et téléphones | Suite Office complète sur PC/Mac avec des applications pour les téléphones et tablettes | Messagerie électronique non incluse | Self-service BI sur Excel | Logiciels Office en ligne | Sites d'équipe | Stockage de courriel illimité pour les archives sur place | e-mail avancée avec l'archivage et la conservation légale | Centre Unifie de Discovery | La gestion des droits, la prévention des pertes de données, et le chiffrement | Prise en charge de la messagerie vocale Hébergé | Conférence PSTN pour assister aux réunions Skype de partout | Gestion des appels basée sur le Cloud avec l'option d'ajouter des appels PSTN | Analyse avancée avec Power BI et Delve Analytics | eDiscovery avancée sur place | Sécurité avancée avec protection contre les menaces avancées et Lockbox client | Accès à la messagerie, aux contacts, aux calendriers et aux documents, depuis presque n'importe quel appareil | Collaboration simple et sécurisée entre collègues et partenaires | Fonctionnalités avancées, notamment : support technique, disponibilité 99,9%, réplication des données, récupération d'urgence, système de sécurité performant et politique stricte de confidentialité | Solutions complètes incluant des applications de bureautique et des solutions de communication et de collaboration (messagerie électronique, messagerie instantanée, messagerie vocale, conférence audio/vidéo et conférences virtuelles, portails intranet et extranet), et un site Web externe | Abonnement par utilisateur, paiement annuel ou mensuel, pour apporter flexibilité et prévisibilité à l'entreprise | Mobilité : Accès à la messagerie, aux contacts, aux calendriers et aux documents, depuis n'importe quel appareil et n'importe quel lieu de travail ; | Facilité d'utilisation : tout le paramétrage se fait depuis une seule console d'administration de paramétrage, pas de formation supplémentaire nécessaire pour les utilisateurs ; | Mises à jour des solutions software incluses dans l'offre. | La Direction Marché Entreprises | Les Espaces Entreprises", "url": "https://www.tunisietelecom.tn/entreprise/advanced-solutions/saas/microsoftoffice365/"}, {"offer_id": "Advanced_Solutions_Securite_Anti_DDOS", "title": "Anti DDOS", "slogan": "", "category": "Advanced Solutions", "subcategory": "Securite", "sub_subcategory": "Antiddos", "description": "Une attaque par déni de service distribué (DDoS) vise à saturer la bande passante, les infrastructures et les applications métier de votre entreprise par un trafic illégitime ayant pour but de dégrader vos services ou à les mettre complètement hors ligne.", "advantages": "", "advantages_count": 0, "extra_options": "Protection maîtrisée end to end de vos adresses IP contre tous types d’attaque DDoS qui peuvent paralyser votre activité. | Détection proactive et permanente des attaques DDoS quel que soit le volume de l’attaque | Mitigation rapide du trafic malveillant | Rapports périodiques et post attaque standards ou personnalisés détaillant le trafic, les attaques DDOS détectées et les évènements de mitigation déclenchés. | Accès à une interface de suivi en temps réel du trafic | Option de mitigation applicative et 100% sur-mesure | Accompagnement par nos experts pour adapter les règles de sécurisation à l’environnement de votre entreprise", "url": "https://www.tunisietelecom.tn/entreprise/advanced-solutions/securite/antiddos/"}, {"offer_id": "Business_Solutions_Data_Internet_Box_5GTT_Pro", "title": "Box 5GTT Pro", "slogan": "", "category": "Business Solutions", "subcategory": "Data Internet", "sub_subcategory": "Internet", "description": "Vous avez besoin d’une solution très haut débit sans fil et rapide à déployer, Tunisie Telecom vous propose la solution «Box 5GTT Pro » pour assurer la continuité de vos usages professionnels et l’accès à vos applications en toute sécurité et avec une latence faible.", "advantages": "Rapidité et simplicité de déploiement : Profitez d’une installation rapide et simple en mode Plug & Play avec une connexion immédiate ; | Haute performance : Grâce à la 5G, la BOX 5GTT vous permet de bénéficier d’une expérience améliorée via des débits allant à 100 Mb/s et une latence faible. | Gestion simple : Bénéficiez d’une interface de Gestion très détaillée permettant la configuration et la gestion de votre Box, ainsi que la vérification de la qualité des services Internet | Accès aux applications : Rendez vos équipements, serveurs ou applications accessibles à distance d’une manière sécurisée et continue avec l’option IP fixe.", "advantages_count": 4, "extra_options": "Rapidité et simplicité de déploiement : Profitez d’une installation rapide et simple en mode Plug & Play avec une connexion immédiate ; | Haute performance : Grâce à la 5G, la BOX 5GTT vous permet de bénéficier d’une expérience améliorée via des débits allant à 100 Mb/s et une latence faible. | Gestion simple : Bénéficiez d’une interface de Gestion très détaillée permettant la configuration et la gestion de votre Box, ainsi que la vérification de la qualité des services Internet | Accès aux applications : Rendez vos équipements, serveurs ou applications accessibles à distance d’une manière sécurisée et continue avec l’option IP fixe.", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/data-internet/internet/box5gttpro/"}, {"offer_id": "Business_Solutions_Data_Internet_FAST_LINK", "title": "FAST LINK", "slogan": "", "category": "Business Solutions", "subcategory": "Data Internet", "sub_subcategory": "Internet", "description": "L’offre Fast Link est une offre d’accès Internet sur fibre optique qui permet aux clients Entreprise de bénéficier d’une connexion très haut débit allant de 30 Mb/s jusqu’à 1 Gb/s ainsi que des services professionnels tels que l’adresse IP Fixe.", "advantages": "Très haut débit pouvant atteindre 1000 Mb/s ; | Une large gamme de débits ajustée à tous les besoins ; | Connexion sécurisée et fiable grâce aux caractéristiques de la fibre optique ; | Equipement d’extrémité fourni et géré par TUNISIE TELECOM. | Un vis-à-vis unique : Tunisie Telecom est le seul interlocuteur du client; | Edition d’une seule facture : le client reçoit une seule facture englobant les frais relatifs à l’accès FO internet et des services internet; | Offre complète : l’offre Guichet uniqueTT est une offre «Tout en Un » couvrant l’accès Fast Link ainsi que les services internet.", "advantages_count": 7, "extra_options": "Très haut débit pouvant atteindre 1000 Mb/s ; | Une large gamme de débits ajustée à tous les besoins ; | Connexion sécurisée et fiable grâce aux caractéristiques de la fibre optique ; | Equipement d’extrémité fourni et géré par TUNISIE TELECOM. | Un vis-à-vis unique : Tunisie Telecom est le seul interlocuteur du client; | Edition d’une seule facture : le client reçoit une seule facture englobant les frais relatifs à l’accès FO internet et des services internet; | Offre complète : l’offre Guichet uniqueTT est une offre «Tout en Un » couvrant l’accès Fast Link ainsi que les services internet. | Un centre d’appel Entreprise disponible 7j/7 ; | Des responsables grands comptes hautement qualifiés; | Des ingénieurs Technico-commerciaux pour assister les clients à la détermination précise de leurs besoins et le dimensionnement du réseau.", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/data-internet/internet/fastlink/"}, {"offer_id": "Business_Solutions_Data_Internet_One_Connect", "title": "One Connect", "slogan": "", "category": "Business Solutions", "subcategory": "Data Internet", "sub_subcategory": "Internet", "description": "Découvrez la notion du Forfait Global avec notre nouvelle offre « One Connect » et profitez de plusieurs forfaits internet mobile avec une flexibilité et une autonomie dans la gestion de votre flotte.", "advantages": "Une flexibilité professionnelle permettant une meilleure qualité du travail à distance et embarquant l’entreprise dans une nouvelle ère de modernisation. | Une amélioration et une digitalisation du parcours clients adaptées à ses besoins | Gain du temps en achetant en gros un volume Data convenu au lieu d’effectuer plusieurs achats ce qui permet d'assurer la continuité du travail tout en gardant la joignabilité et l'accès aux outils du travail. | Une tarification avantageuse qui permet au client une maîtrise du budget et une réduction des coûts", "advantages_count": 4, "extra_options": "", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/data-internet/internet/oneconnect/"}, {"offer_id": "Business_Solutions_Data_Internet_Rapido_Pro", "title": "Rapido Pro", "slogan": "", "category": "Business Solutions", "subcategory": "Data Internet", "sub_subcategory": "Internet", "description": "L’offre Rapido Pro permet aux clients Entreprise de bénéficier de :", "advantages": "Un accès très haut débit pour échanger les données plus rapidement et plus efficacement. | Une large gamme de débit et de services professionnels adaptés à l'évolution de vos besoins et de vos activités. | Un vis-à-vis unique pour la souscription et la gestion de votre abonnement | Une tarification mensuelle forfaitaire. | La durée de l'engagement de l'offre Rapido Pro est 24 mois. | La souscription à l'offre Rapido Pro se fait à travers : | La Direction Marché Entreprises ; | Les Espaces Entreprises ; | Les Espaces TT", "advantages_count": 9, "extra_options": "Un accès Internet très haut débit pouvant atteindre 1 Gb/s ; | Un forfait de communication VoIP en option vers tous les réseaux nationaux ; | Une large gamme de services Internet : Adresse IP, l’hébergement, nom de domaine …. | La Direction Marché Entreprises ; | Les Espaces Entreprises ; | Les Espaces TT", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/data-internet/internet/rapidopro/"}, {"offer_id": "Business_Solutions_Data_Internet_VPN_International", "title": "VPN International", "slogan": "", "category": "Business Solutions", "subcategory": "Data Internet", "sub_subcategory": "International", "description": "La solution VPN International permet de relier un (ou plusieurs) site(s) localisé(s) à l’étranger au réseau MPLS de Tunisie Telecom ou de relier un (ou plusieurs) site(s) localisé(s) en Tunisie à un VPN à l’étranger", "advantages": "La solution VPN International permet de relier un (ou plusieurs) site(s) localisé(s) à l’étranger au réseau MPLS de Tunisie Telecom ou de relier un (ou plusieurs) site(s) localisé(s) en Tunisie à un VPN à l’étranger | La structure tarifaire de l’offre VPN INTERNATIONAL est composée de : | La souscription à l’offre VPN INTERNATIONAL se fait à travers la Direction Marché Entreprises : | Un service sécurisé : VPN International vous offre la possibilité de créer un réseau entreprise virtuel totalement sécurisé ; | Gestion optimisée du trafic : séparation des trafics (Voix, data, vidéo…) et priorisation des flux ; | Gestion de la qualité de service : attribution de classes de services aux applications (4 classes de service) ; | Solution managée : TUNISIE TELECOM gère et supervise à distance l’ensemble des CPE | Accès Haut Débit : Tunisie Telecom met à votre disposition une large gamme de débit selon votre besoin. | Réseau MPLS Fiable et sécurisé : vous pouvez raccorder un ou plusieurs sites à l’étranger au réseau MPLS de Tunisie Telecom, ce qui implique l’extension de votre VPN National à l’étranger via les partenaires de Tunisie Telecom. | Un seul Interlocuteur :Tunisie Telecom sera votre seul vis-à-vis | Option Multi VRF : vous permet d’accéder à plusieurs VRF nationaux et internationaux simultanément. | Frais de raccordement : payables une seule fois et dépendent du type d’accès choisi. | Redevances mensuelles : dépendent du type d’accès et du type de prise choisis. | Des responsables grands comptes hautement qualifiés sont à votre écoute. | Des ingénieurs Technico-commerciaux sont à votre disposition pour vous conseiller. | Un centre d’appels Entreprises dédié 24 h/24 et 7j/7 est à votre disposition pour vous apporter l’assistance nécessaire.", "advantages_count": 16, "extra_options": "Un service sécurisé : VPN International vous offre la possibilité de créer un réseau entreprise virtuel totalement sécurisé ; | Gestion optimisée du trafic : séparation des trafics (Voix, data, vidéo…) et priorisation des flux ; | Gestion de la qualité de service : attribution de classes de services aux applications (4 classes de service) ; | Solution managée : TUNISIE TELECOM gère et supervise à distance l’ensemble des CPE | Accès Haut Débit : Tunisie Telecom met à votre disposition une large gamme de débit selon votre besoin. | Réseau MPLS Fiable et sécurisé : vous pouvez raccorder un ou plusieurs sites à l’étranger au réseau MPLS de Tunisie Telecom, ce qui implique l’extension de votre VPN National à l’étranger via les partenaires de Tunisie Telecom. | Un seul Interlocuteur :Tunisie Telecom sera votre seul vis-à-vis | Option Multi VRF : vous permet d’accéder à plusieurs VRF nationaux et internationaux simultanément. | Frais de raccordement : payables une seule fois et dépendent du type d’accès choisi. | Redevances mensuelles : dépendent du type d’accès et du type de prise choisis. | Des responsables grands comptes hautement qualifiés sont à votre écoute. | Des ingénieurs Technico-commerciaux sont à votre disposition pour vous conseiller. | Un centre d’appels Entreprises dédié 24 h/24 et 7j/7 est à votre disposition pour vous apporter l’assistance nécessaire.", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/data-internet/international/vpninternational/"}, {"offer_id": "Business_Solutions_Data_Internet_VPN_National", "title": "VPN National", "slogan": "", "category": "Business Solutions", "subcategory": "Data Internet", "sub_subcategory": "Reseaux", "description": "L’offre VPN National est une solution destinée aux entreprises multi-sites qui souhaitent se doter d’un réseau privé virtuel IP souple, sécurisé et performant pour interconnecter leurs sites distants situés en Tunisie. Ce service s’appuie sur un réseau IP sur MPLS de nouvelle génération.", "advantages": "L’offre VPN National est une solution destinée aux entreprises multi-sites qui souhaitent se doter d’un réseau privé virtuel IP souple, sécurisé et performant pour interconnecter leurs sites distants situés en Tunisie. Ce service s’appuie sur un réseau IP sur MPLS de nouvelle génération. | La structure tarifaire de l’offre VPN NATIONAL est composée de : | La souscription à l’offre VPN NATIONAL se fait à travers la Direction Marché Entreprises : | Un service sécurisé : VPN National vous offre la possibilité de créer un réseau entreprise virtuel totalement sécurisé ; | Gestion optimisée du trafic : séparation des trafics (Voix, data, vidéo…) et priorisation des flux ; | Gestion de la qualité de service : attribution de classes de services aux applications (4 classes de service) ; | Accès clients maillés : Visibilité Any to Any ; | Solution managée : TUNISIE TELECOM met en œuvre le réseau, gère et supervise à distance l’ensemble des CPE | Outil de Monitoring : Tunisie Telecom met votre disposition un outil de monitoring qui vous permet d’analyser les performances de vos réseaux VPN (WAN et CPE) et de générer des statistiques chiffrées et des Graphiques d’une façon journalière, hebdomadaire, Mensuelle, etc. | Une large gamme d’accès : Tunisie Telecom met à votre disposition et selon votre besoin une multitude d’accès filaire (xDSL), fibre optique, Radio (FH& VSAT) et Mobile (4G) avec des débits pouvant atteindre 1Gb/s. | Maîtrise des coûts : VPN NATIONAL est une solution convergente qui permet à l’entreprise d’optimiser l’ensemble des coûts relatifs à son réseau. | Vis-à-vis unique : TUNISIE TELECOM accompagne de bout en bout l’entreprise de la conception de la solution jusqu’au déploiement et gestion du réseau. | Frais de raccordement : Payables une seule fois et dépendent du type d’accès choisi (Filaire, Fibre Optique). | Redevances mensuelles : dépendent du débit associé, du type d’accès et de prise choisis (Gold ou Platinium). | Des responsables grands comptes hautement qualifiés sont à votre écoute. | Des ingénieurs Technico-commerciaux sont à votre disposition pour vous conseiller | Un centre d’appels Entreprises dédié 24 h/24 et 7j/7 est à votre disposition pour vous apporter l’assistance nécessaire.", "advantages_count": 17, "extra_options": "Un service sécurisé : VPN National vous offre la possibilité de créer un réseau entreprise virtuel totalement sécurisé ; | Gestion optimisée du trafic : séparation des trafics (Voix, data, vidéo…) et priorisation des flux ; | Gestion de la qualité de service : attribution de classes de services aux applications (4 classes de service) ; | Accès clients maillés : Visibilité Any to Any ; | Solution managée : TUNISIE TELECOM met en œuvre le réseau, gère et supervise à distance l’ensemble des CPE | Outil de Monitoring : Tunisie Telecom met votre disposition un outil de monitoring qui vous permet d’analyser les performances de vos réseaux VPN (WAN et CPE) et de générer des statistiques chiffrées et des Graphiques d’une façon journalière, hebdomadaire, Mensuelle, etc. | Une large gamme d’accès : Tunisie Telecom met à votre disposition et selon votre besoin une multitude d’accès filaire (xDSL), fibre optique, Radio (FH& VSAT) et Mobile (4G) avec des débits pouvant atteindre 1Gb/s. | Maîtrise des coûts : VPN NATIONAL est une solution convergente qui permet à l’entreprise d’optimiser l’ensemble des coûts relatifs à son réseau. | Vis-à-vis unique : TUNISIE TELECOM accompagne de bout en bout l’entreprise de la conception de la solution jusqu’au déploiement et gestion du réseau. | Frais de raccordement : Payables une seule fois et dépendent du type d’accès choisi (Filaire, Fibre Optique). | Redevances mensuelles : dépendent du débit associé, du type d’accès et de prise choisis (Gold ou Platinium). | Des responsables grands comptes hautement qualifiés sont à votre écoute. | Des ingénieurs Technico-commerciaux sont à votre disposition pour vous conseiller | Un centre d’appels Entreprises dédié 24 h/24 et 7j/7 est à votre disposition pour vous apporter l’assistance nécessaire.", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/data-internet/reseaux/vpnnational/"}, {"offer_id": "Business_Solutions_Fixe_Cloud_PBX", "title": "Cloud PBX", "slogan": "", "category": "Business Solutions", "subcategory": "Fixe", "sub_subcategory": "Professionnel", "description": "Solution de communication en mode voix sur IP et clé en main qui permet à l'entreprise de bénéficier de tous les avantages et de toutes les fonctionnalités d'un IPBX local sans les coûts et les soucis que peuvent impliquer l'achat et la gestion d'un serveur de communication par l'entreprise.", "advantages": "Solution de communication en mode voix sur IP et clé en main qui permet à l'entreprise de bénéficier de tous les avantages et de toutes les fonctionnalités d'un IPBX local sans les coûts et les soucis que peuvent impliquer l'achat et la gestion d'un serveur de communication par l'entreprise. | Bénéficier de toutes les fonctionnalités d'un IPBX : SVI, Renvoi d'appels, confcall…. | Gratuité des frais d’activation | Gratuité des communications internes de l'entreprise | Rapidité de la mise en place de la solution | Interface de gestion fournie BÉNÉFICES CLIENT : | Economie sur les couts | Elimine les frontières de son bureau | avoir une meilleure visibilité sur toutes les communications internes et externe de son entreprise | Avoir une solution évolutive | Avoir une solution facile à utiliser", "advantages_count": 11, "extra_options": "Bénéficier de toutes les fonctionnalités d'un IPBX : SVI, Renvoi d'appels, confcall…. | Gratuité des frais d’activation | Gratuité des communications internes de l'entreprise | Rapidité de la mise en place de la solution | Interface de gestion fournie BÉNÉFICES CLIENT : | Economie sur les couts | Elimine les frontières de son bureau | avoir une meilleure visibilité sur toutes les communications internes et externe de son entreprise | Avoir une solution évolutive | Avoir une solution facile à utiliser", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/fixe/professionnel/cloudpbx/"}, {"offer_id": "Business_Solutions_Fixe_Forfait_partagé", "title": "Forfait partagé", "slogan": "", "category": "Business Solutions", "subcategory": "Fixe", "sub_subcategory": "Corporate", "description": "L’offre «FORFAITS PARTAGES» est une gamme de forfaits fixe permettant de bénéficier de volumes d’heures de communications valables vers tous les réseaux nationaux et pouvant être partagées entre les lignes fixes souscrites à l’offre.", "advantages": "L’offre «FORFAITS PARTAGES» est une gamme de forfaits fixe permettant de bénéficier de volumes d’heures de communications valables vers tous les réseaux nationaux et pouvant être partagées entre les lignes fixes souscrites à l’offre. | Le forfait est valable vers tous les réseaux nationaux fixe et mobile. | Le forfait peut être partagé entre les différentes lignes fixes inscrites à l’offre. | Les minutes non consommées durant le mois sont reportées une seule fois au mois suivant. | Flexibilité de l’offre : une large gamme de forfaits est proposée pour un choix plus adapté en fonction de vos besoins. | Tarification unique et avantageuse des communications vers tous les réseaux nationaux pouvant atteindre 83 millimes la minute. | Maîtrise du budget : vous pouvez faire des économies sur votre facture grâce à une tarification forfaitaire et un prix minute avantageux. | Optimisation de la consommation : vous pouvez optimiser votre consommation grâce au partage des forfaits entre vos différentes lignes fixes.", "advantages_count": 8, "extra_options": "Le forfait est valable vers tous les réseaux nationaux fixe et mobile. | Le forfait peut être partagé entre les différentes lignes fixes inscrites à l’offre. | Les minutes non consommées durant le mois sont reportées une seule fois au mois suivant. | Flexibilité de l’offre : une large gamme de forfaits est proposée pour un choix plus adapté en fonction de vos besoins. | Tarification unique et avantageuse des communications vers tous les réseaux nationaux pouvant atteindre 83 millimes la minute. | Maîtrise du budget : vous pouvez faire des économies sur votre facture grâce à une tarification forfaitaire et un prix minute avantageux. | Optimisation de la consommation : vous pouvez optimiser votre consommation grâce au partage des forfaits entre vos différentes lignes fixes. | La Direction Marché Entreprises. | Les Agences Commerciales.", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/fixe/corporate/forfaitpartage/"}, {"offer_id": "Business_Solutions_Fixe_Numéro_Bleu", "title": "Numéro Bleu", "slogan": "", "category": "Business Solutions", "subcategory": "Fixe", "sub_subcategory": "Services", "description": "Le NUMERO BLEU est un numéro de téléphone non géographique à coût partagé entre l’appelant et l’appelé. Le Numéro Bleu permet à l’entreprise de proposer à ses clients et prospects un numéro d’appel à un tarif réduit pour tous ses correspondants Fixe et Mobiles nationaux.", "advantages": "Le NUMERO BLEU est un numéro de téléphone non géographique à coût partagé entre l’appelant et l’appelé. Le Numéro Bleu permet à l’entreprise de proposer à ses clients et prospects un numéro d’appel à un tarif réduit pour tous ses correspondants Fixe et Mobiles nationaux. | Les communications sont dirigées vers des destinations différentes selon l’heure, le jour et la date, selon la plage horaire, vous déterminez le numéro de destination, vous pouvez établir jusqu'à six plages horaire par jour. | Permet de diriger les appels vers une autre destination dans le cas où la destination initiale est occupée ou ne répond pas. | Permet de recevoir avec votre facture un état statistique comportant les données suivantes: | Cette option vous donne la possibilité de choisir librement votre numéro: | NB : Les frais associés à la ligne support sont facturés selon la tarification en vigueur sauf en cas de demande de restriction d’émission d’appel. | (*) Selon disponibilité | A votre service : | Pour bénéficier de ce service, merci de déposer les imprimés, dûment remplis, auprès de : | Un seul numéro visible pour tous les correspondants | Donner une image de proximité à l’entreprise | Maîtrise des coûts | Réduction du taux des communications de plaisantins | Instaurer une relation de proximité | Améliorer la qualité de vos appels | Limiter le nombre d’appels de plaisantins | Maitriser votre facture téléphonique | Concentrer votre effort marketing | Fidélisation de vos clients ; SVA, hotline, renseignement : | Assistance de vos clients : service clientèles, service consommateur | Nombre d’appel reçus selon l’origine (fixe, Gsm ou international) | Nombre total d’appel reçus | Durée cumulée selon l’origine (fixe, Gsm ou international) ; | Durée cumulée passée par l’ensemble des appelants | Temps moyen des communications… | Le choix de tout numéro hors « Numéros Gold » est gratuit | Le choix d’un « Numéro Gold » est facturé | Un centre d’appel Entreprise disponible 7j/7. | Des responsables grands comptes hautement qualifiés à votre écoute. | Des ingénieurs Technico-Commerciaux opérationnels. | La Direction Marché Entreprises | Les Espaces Entreprises | Les agences commerciales", "advantages_count": 33, "extra_options": "Un seul numéro visible pour tous les correspondants | Donner une image de proximité à l’entreprise | Maîtrise des coûts | Réduction du taux des communications de plaisantins | Instaurer une relation de proximité | Améliorer la qualité de vos appels | Limiter le nombre d’appels de plaisantins | Maitriser votre facture téléphonique | Concentrer votre effort marketing | Fidélisation de vos clients ; SVA, hotline, renseignement : | Assistance de vos clients : service clientèles, service consommateur | Nombre d’appel reçus selon l’origine (fixe, Gsm ou international) | Nombre total d’appel reçus | Durée cumulée selon l’origine (fixe, Gsm ou international) ; | Durée cumulée passée par l’ensemble des appelants | Temps moyen des communications… | Le choix de tout numéro hors « Numéros Gold » est gratuit | Le choix d’un « Numéro Gold » est facturé | Un centre d’appel Entreprise disponible 7j/7. | Des responsables grands comptes hautement qualifiés à votre écoute. | Des ingénieurs Technico-Commerciaux opérationnels. | La Direction Marché Entreprises | Les Espaces Entreprises | Les agences commerciales", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/fixe/services/numerobleu/"}, {"offer_id": "Business_Solutions_Fixe_Numéro_Platine+", "title": "Numéro Platine+", "slogan": "", "category": "Business Solutions", "subcategory": "Fixe", "sub_subcategory": "Services", "description": "Le Numéro Platine + est un numéro non géographique destiné aux centres d’appels nationaux. Il est associé à une ou plusieurs lignes supports adaptées.", "advantages": "Le Numéro Platine + est un numéro non géographique destiné aux centres d’appels nationaux. Il est associé à une ou plusieurs lignes supports adaptées. | Le Numéro Platine + permet de recevoir et d’émettre des appels à partir d'un réseau fixe ou mobile sous une plage de numérotation unique dédiée : 81 10 XX XX. | Différents types de services peuvent être proposés par l’intermédiaire du Numéro Platine + notamment : | Vos clients sont orientés sur un site national unique ou sont dirigés vers un site spécifique à sa région d’appel ou répartis entre vos différents sites de réception. | La répartition de vos appels entre vos différents sites de réception peut être modulée librement selon le jour ,l’heure et la date en fonction de la disponibilité de vos équipes. | Vos appels sont renvoyés vers une autre destination dans le cas où la destination initiale est occupée ou débordée ou ne répond pas. | Vous pouvez obtenir avec votre facture un état statistique complet de vos appels par jour et par origine qui constitue un véritable outil d’analyse de l’effort marketing de votre société. | * Sans ristourne pour le Centre d’appels national. T : Coût de la communication normale avec T=0,050 DT TTC par minute pour les appels reçus d’un réseau Fixe national et T=0,121 DT TTC par minute pour les appels reçus d’un réseau mobile national. | La souscription au service « Numéro Platine +» se fait uniquement à travers la Direction Marché Entreprises. | Numéro unique pour vos appels entrants et sortants. | Appels entrants : possibilité de bénéficier d’une ristourne de 65% sur chaque minute d’appel reçu. | Numéro non géographique avec des options de routage intelligent des appels. | Instaurer une image rassurante en renforçant votre relation client à travers un accueil téléphonique professionnel. | Proposer à votre clientèle une panoplie de services : service consommateur, SAV, informations génériques et informations personnalisées. | Améliorer la productivité de l’entreprise par des compagnes d’appels sortants de télémarketing (vente à distance, enquêtes et sondages, etc…)* | Des informations génériques indépendantes de l’identité de l’appelant telle que des prévisions météorologiques, astrologiques, des renseignements téléphoniques ou encore des petites annonces. | Des informations personnalisées en fonction de l’identité de l’appelant telle que l’assistance client, la vente à distance ou encore l’accès à des services administratifs.", "advantages_count": 17, "extra_options": "Numéro unique pour vos appels entrants et sortants. | Appels entrants : possibilité de bénéficier d’une ristourne de 65% sur chaque minute d’appel reçu. | Numéro non géographique avec des options de routage intelligent des appels. | Instaurer une image rassurante en renforçant votre relation client à travers un accueil téléphonique professionnel. | Proposer à votre clientèle une panoplie de services : service consommateur, SAV, informations génériques et informations personnalisées. | Améliorer la productivité de l’entreprise par des compagnes d’appels sortants de télémarketing (vente à distance, enquêtes et sondages, etc…)* | Des informations génériques indépendantes de l’identité de l’appelant telle que des prévisions météorologiques, astrologiques, des renseignements téléphoniques ou encore des petites annonces. | Des informations personnalisées en fonction de l’identité de l’appelant telle que l’assistance client, la vente à distance ou encore l’accès à des services administratifs.", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/fixe/services/numeroplatine/"}, {"offer_id": "Business_Solutions_Fixe_Pack_Pro", "title": "Pack Pro", "slogan": "", "category": "Business Solutions", "subcategory": "Fixe", "sub_subcategory": "Corporate", "description": "Profitez d’une solution de communication unifiée avec le « PACK PRO » basée sur la technologie IP permettant d'accéder à moindre coût et sans contrainte budgétaire aux technologies avancées d'accueil téléphonique et d'échange d'information.", "advantages": "Profitez d’une solution de communication unifiée avec le « PACK PRO » basée sur la technologie IP permettant d'accéder à moindre coût et sans contrainte budgétaire aux technologies avancées d'accueil téléphonique et d'échange d'information. | 1. Equipements : | 2. Fourniture, installation et mise en service de la solution : | TUNISIE TELECOM fournit un accompagnement de bout en bout en assurant la fourniture, la mise en service, le déploiement des équipements et des applications ainsi que la formation du personnel de l'entreprise. | 3. Garantie : | L'offre est proposée selon deux modes de paiement : | La souscription à l’offre PACK PRO se fait à travers : | Plusieurs types de plateformes de communication sont proposées selon la capacité en nombre d'utilisateurs à partir de 20 utilisateurs jusqu'à 3000 utilisateurs | Une large gamme de terminaux est proposée répondant aux différents besoins d'utilisation (Top management, Manager, assistant, etc.) | Pour le paiement échelonné : Tunisie Telecom garantit tous les équipements IPBX et téléphones IP pendant toute la période d'engagement du client ; à savoir : 12 mois, 24 mois ou 36 mois à partir de la date de livraison et ce sans frais supplémentaires. | Pour le paiement au comptant : Tunisie Telecom garantit tous les équipements IPBX et téléphones IP pendant 12 mois à partir de la date de livraison et ce sans frais supplémentaires. | Offre complète: PACK PRO est une offre \"tout en un\" couvrant la fourniture de la plateforme de communication et l'accès réseau nécessaires à son raccordement ainsi que les prestations d'installation et de maintenance de la solution pendant toute la durée d'engagement du client. | Facilité d'utilisation : Solution rapide à déployer et simple à administrer. | Solution évolutive : la plateforme de communication est extensible en capacité et en service selon les besoins client. | Solution sécurisée : la solution intègre des mécanismes de sécurité empêchant l'intrusion d'utilisateurs non autorisés sur le réseau de l'entreprise. | Interlocuteur unique : TUNISIE TELECOM est le vis-à-vis unique du client pour l'ensemble des composantes de l'offre, de la fourniture jusqu'à la maintenance de la solution. | Economie : l'offre propose des facilités de paiement sur 12 ou 24 mois ou 36 mois permettant ainsi de réaliser des économies immédiates sans investissement à l'achat. | Sérénité : Garantie de toute la solution pendant toute la durée d'engagement sans frais supplémentaires. | Productivité : PACK PRO permet d'améliorer l'efficacité opérationnelle de l'entreprise en permettant une meilleure collaboration entre les employés avec des mises en relation plus rapides. | Service client qualitatif : PACK PRO améliore la relation client grâce aux technologies avancées d'accueil téléphonique et d'échange d'informations. | Compétitivité : PACK PRO supporte des applications et services managés à forte valeur ajoutée (messagerie unifiée, intégration avec CRM, etc.) qui procurent un avantage concurrentiel à l'entreprise et lui permettent d'améliorer sa compétitivité. | Paiement échelonné sur 12 mois ou 24 mois ou 36 mois. | Paiement au comptant. | La Direction Marché Entreprises | Les Espaces Entreprises | Réseaux de distribution indirecte", "advantages_count": 26, "extra_options": "Plusieurs types de plateformes de communication sont proposées selon la capacité en nombre d'utilisateurs à partir de 20 utilisateurs jusqu'à 3000 utilisateurs | Une large gamme de terminaux est proposée répondant aux différents besoins d'utilisation (Top management, Manager, assistant, etc.) | Pour le paiement échelonné : Tunisie Telecom garantit tous les équipements IPBX et téléphones IP pendant toute la période d'engagement du client ; à savoir : 12 mois, 24 mois ou 36 mois à partir de la date de livraison et ce sans frais supplémentaires. | Pour le paiement au comptant : Tunisie Telecom garantit tous les équipements IPBX et téléphones IP pendant 12 mois à partir de la date de livraison et ce sans frais supplémentaires. | Offre complète: PACK PRO est une offre \"tout en un\" couvrant la fourniture de la plateforme de communication et l'accès réseau nécessaires à son raccordement ainsi que les prestations d'installation et de maintenance de la solution pendant toute la durée d'engagement du client. | Facilité d'utilisation : Solution rapide à déployer et simple à administrer. | Solution évolutive : la plateforme de communication est extensible en capacité et en service selon les besoins client. | Solution sécurisée : la solution intègre des mécanismes de sécurité empêchant l'intrusion d'utilisateurs non autorisés sur le réseau de l'entreprise. | Interlocuteur unique : TUNISIE TELECOM est le vis-à-vis unique du client pour l'ensemble des composantes de l'offre, de la fourniture jusqu'à la maintenance de la solution. | Economie : l'offre propose des facilités de paiement sur 12 ou 24 mois ou 36 mois permettant ainsi de réaliser des économies immédiates sans investissement à l'achat. | Sérénité : Garantie de toute la solution pendant toute la durée d'engagement sans frais supplémentaires. | Productivité : PACK PRO permet d'améliorer l'efficacité opérationnelle de l'entreprise en permettant une meilleure collaboration entre les employés avec des mises en relation plus rapides. | Service client qualitatif : PACK PRO améliore la relation client grâce aux technologies avancées d'accueil téléphonique et d'échange d'informations. | Compétitivité : PACK PRO supporte des applications et services managés à forte valeur ajoutée (messagerie unifiée, intégration avec CRM, etc.) qui procurent un avantage concurrentiel à l'entreprise et lui permettent d'améliorer sa compétitivité. | Paiement échelonné sur 12 mois ou 24 mois ou 36 mois. | Paiement au comptant. | La Direction Marché Entreprises | Les Espaces Entreprises | Réseaux de distribution indirecte", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/fixe/corporate/packpro/"}, {"offer_id": "Business_Solutions_Fixe_Profix", "title": "Profix", "slogan": "", "category": "Business Solutions", "subcategory": "Fixe", "sub_subcategory": "Corporate", "description": "ProFix est une offre qui vous permet de bénéficier d’un nombre d’heures de communications valable vers des destinations fixe & mobile* moyennant le paiement d’une redevance mensuelle.", "advantages": "Une gamme variée de forfaits Fixe qui s’adapte à vos besoins | Un tarif minute hors forfait avantageux | La gratuité de la souscription | La gratuité de la redevance mensuelle d’entretien | La gratuité des services supplémentaires « CLIP » et « appels en attente » | La gratuité de modification du forfait choisi", "advantages_count": 6, "extra_options": "Une gamme variée de forfaits Fixe qui s’adapte à vos besoins | Un tarif minute hors forfait avantageux | La gratuité de la souscription | La gratuité de la redevance mensuelle d’entretien | La gratuité des services supplémentaires « CLIP » et « appels en attente » | La gratuité de modification du forfait choisi | La Direction Marché Entreprises | Les Espaces Entreprises | Les Espaces TT", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/fixe/corporate/profix-1/"}, {"offer_id": "Business_Solutions_Fixe_Profix", "title": "Profix", "slogan": "", "category": "Business Solutions", "subcategory": "Fixe", "sub_subcategory": "Professionnel", "description": "ProFix est une offre qui vous permet de bénéficier d’un nombre d’heures de communications valable vers des destinations fixe & mobile* moyennant le paiement d’une redevance mensuelle.", "advantages": "Une gamme variée de forfaits Fixe qui s’adapte à vos besoins | Un tarif minute hors forfait avantageux | La gratuité de la souscription | La gratuité de la redevance mensuelle d’entretien | La gratuité des services supplémentaires « CLIP » et « appels en attente » | La gratuité de modification du forfait choisi", "advantages_count": 6, "extra_options": "Une gamme variée de forfaits Fixe qui s’adapte à vos besoins | Un tarif minute hors forfait avantageux | La gratuité de la souscription | La gratuité de la redevance mensuelle d’entretien | La gratuité des services supplémentaires « CLIP » et « appels en attente » | La gratuité de modification du forfait choisi | La Direction Marché Entreprises | Les Espaces Entreprises | Les Espaces TT", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/fixe/professionnel/profix-1/"}, {"offer_id": "Business_Solutions_Fixe_Suivi_Conso", "title": "Suivi Conso", "slogan": "", "category": "Business Solutions", "subcategory": "Fixe", "sub_subcategory": "Services", "description": "Afin de mieux répondre à vos besoins, Tunisie Telecom met à votre disposition un nouveau service qui vous permet de suivre votre consommation du forfait et hors forfait via un mode simple et efficace.", "advantages": "Afin de mieux répondre à vos besoins, Tunisie Telecom met à votre disposition un nouveau service qui vous permet de suivre votre consommation du forfait et hors forfait via un mode simple et efficace. | Vous désirez activer Le service suivi conso, vous êtes invité à enregistrer votre mot de passe pour l’authentification de votre ligne fixe à travers la commande USSD suivante: | *132*2*N° fixe *4 derniers digits du code client* mot de passe# | Après avoir enregistré le mot de passe depuis le GSM TT, Le suivi Conso peut se faire en toute sécurité en utilisant la commande USSD suivante: | *132*1*numéro de La ligne Fixe*un mot de passe# | Tous les clients post payé du fixe corporate (Liberty pro, Liberty RNIS accès de base, Liberty RNIS accès primaire, Post-payé pro, Post payé corporate, Millenium Max, Profix post-payé, RNIS accès de base, RNIS accès primaire). | Suivre la consommation du forfait et hors forfait à distance et instantanément. | Un service gratuit | Gérer le compte Fixe Post payé depuis un GSM TT", "advantages_count": 9, "extra_options": "Suivre la consommation du forfait et hors forfait à distance et instantanément. | Un service gratuit | Gérer le compte Fixe Post payé depuis un GSM TT", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/fixe/services/suiviconso/"}, {"offer_id": "Business_Solutions_Mobile_Dim@Connect", "title": "Dim@Connect", "slogan": "", "category": "Business Solutions", "subcategory": "Mobile", "sub_subcategory": "Professionnel", "description": "DIM@CONNECT est une offre mobile Corporate Data Centric destinée aux entreprises ayant un usage intensif en internet mobile.DIM@CONNECT est proposée en deux formules hybride et post payée et présente une gamme de quatre forfaits internet mobile et voix valables vers toutes les destinations nationales, vers l'international et en roaming", "advantages": "DIM@CONNECT est une offre mobile Corporate Data Centric destinée aux entreprises ayant un usage intensif en internet mobile.DIM@CONNECT est proposée en deux formules hybride et post payée et présente une gamme de quatre forfaits internet mobile et voix valables vers toutes les destinations nationales, vers l'international et en roaming | Avec Dim@Connect, vous bénéficiez des avantages suivants : | Une gamme de quatre forfaits allant jusqu'au 50 Go d'internet mobile 4G | Des forfaits voix valables vers toutes les destinations nationales, international et roaming . | Tarification avantageuse en national | Jusqu'à 200 % de Bonus voix sur toute opération de recharge par carte ou électronique.", "advantages_count": 6, "extra_options": "Une gamme de quatre forfaits allant jusqu'au 50 Go d'internet mobile 4G | Des forfaits voix valables vers toutes les destinations nationales, international et roaming . | Tarification avantageuse en national | Jusqu'à 200 % de Bonus voix sur toute opération de recharge par carte ou électronique. | Un forfait voix illimité* valable vers le réseau TT (fixe, mobile et Elissa) facturé à 50 DT TTC | Un forfait illimité* valable vers tous les réseaux nationaux facturé à 101 DT TTC vers 4 destinations fixe de l'Europe facturé à 151 DT TTC (France, Italie, Royaume Uni, Espagne )", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/professionnel/dimconnect/"}, {"offer_id": "Business_Solutions_Mobile_E_SIM", "title": "E-SIM", "slogan": "", "category": "Business Solutions", "subcategory": "Mobile", "sub_subcategory": "Services", "description": "La E-SIM est une technologie révolutionnaire qui remplace la carte SIM physique traditionnelle par un module numérique intégré directement dans des smartphones compatibles.", "advantages": "", "advantages_count": 0, "extra_options": "", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/services/esimb2b/"}, {"offer_id": "Business_Solutions_Mobile_Forfaits_Internet_Mobiles", "title": "Forfaits Internet Mobiles", "slogan": "", "category": "Business Solutions", "subcategory": "Mobile", "sub_subcategory": "Services", "description": "Avec les nouveaux forfaits internet mobiles, consommez en liberté avec des prix maitrisés.", "advantages": "Business Solutions | Mobile | Services", "advantages_count": 3, "extra_options": "La validité des forfaits internet mobile est de 1mois | Les forfaits internet mobile sont valables en local. | A l'épuisement de son forfait internet mobile, le client peut acheter un nouveau forfait via « mon espace entreprise » et qui sera facturé une seule fois. A Défaut, il sera facturé en mode PAYG | La Direction Marché Entreprises | Les Espaces TT | Mon espace entreprise", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/services/forfaitsinternetmobiles/"}, {"offer_id": "Business_Solutions_Mobile_Optimum_Plus", "title": "Optimum Plus", "slogan": "", "category": "Business Solutions", "subcategory": "Mobile", "sub_subcategory": "Corporate", "description": "OPTIMUM + est une large gamme de forfaits virés mensuellement sur les comptes des lignes mobiles prépayées des employés de l’entreprise.", "advantages": "OPTIMUM + est une large gamme de forfaits virés mensuellement sur les comptes des lignes mobiles prépayées des employés de l’entreprise. | Ces derniers ont également la possibilité de recharger leurs lignes via les moyens de recharge TUNISIE TELECOM disponibles et de gagner un Bonus sur chaque recharge effectuée. | OPTIMUM + permet à l'entreprise de bénéficier d’un tarif unique et privilégié à l’intérieur et au delà du forfait*. | Une large gamme de forfaits allant de 10 à 200 DT par palier de 10. | Tarification avantageuse et unique à l’intérieur du forfait. | Possibilité de recharge du solde via tous les types de recharge disponibles | Bonus systématique sur toute opération de recharge par carte ou électronique | Bonus sur forfait progressif en fonction de la valeur du forfait pouvant atteindre 50% et valable vers toutes les destinations nationales. | Trois Options de communication sont proposées en fonction du besoin du client : l’illimité vers le réseau TUNISIE TELECOM, l’illimité vers toutes les destinations locales et l’illimité vers 4 pays de l’Europe.", "advantages_count": 9, "extra_options": "Une large gamme de forfaits allant de 10 à 200 DT par palier de 10. | Tarification avantageuse et unique à l’intérieur du forfait. | Possibilité de recharge du solde via tous les types de recharge disponibles | Bonus systématique sur toute opération de recharge par carte ou électronique | Bonus sur forfait progressif en fonction de la valeur du forfait pouvant atteindre 50% et valable vers toutes les destinations nationales. | Trois Options de communication sont proposées en fonction du besoin du client : l’illimité vers le réseau TUNISIE TELECOM, l’illimité vers toutes les destinations locales et l’illimité vers 4 pays de l’Europe. | 100% pour une valeur de 5 DT et plus valable vers toutes les destinations nationales 24H/24 et 7j/7. | 35% pour une valeur inférieure à 5 DT valable vers le réseau TT (Fixe, Mobile, Elissa) 24H/24 et 7j/7. | Un forfait voix illimité* valable vers le réseau TT (fixe, mobile et Elissa) facturé à 50 DT TTC | Un forfait illimité* valable vers tous les réseaux nationaux facturé à 101 DT TTC | vers 4 destinations fixe de l’Europe facturé à 151 DT TTC (France, Italie, Royaume Uni, Espagne ) | La Direction Marché Entreprises | Les Espaces Entreprises | Les Agences Commerciales", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/corporate/optimumplus/"}, {"offer_id": "Business_Solutions_Mobile_Optimum_Plus", "title": "Optimum Plus", "slogan": "", "category": "Business Solutions", "subcategory": "Mobile", "sub_subcategory": "Professionnel", "description": "OPTIMUM + est une large gamme de forfaits virés mensuellement sur les comptes des lignes mobiles prépayées des employés de l’entreprise.", "advantages": "OPTIMUM + est une large gamme de forfaits virés mensuellement sur les comptes des lignes mobiles prépayées des employés de l’entreprise. | Ces derniers ont également la possibilité de recharger leurs lignes via les moyens de recharge TUNISIE TELECOM disponibles et de gagner un Bonus sur chaque recharge effectuée. | OPTIMUM + permet à l'entreprise de bénéficier d’un tarif unique et privilégié à l’intérieur et au delà du forfait*. | Une large gamme de forfaits allant de 10 à 200 DT par palier de 10. | Tarification avantageuse et unique à l’intérieur du forfait. | Possibilité de recharge du solde via tous les types de recharge disponibles | Bonus systématique sur toute opération de recharge par carte ou électronique | Bonus sur forfait progressif en fonction de la valeur du forfait pouvant atteindre 50% et valable vers toutes les destinations nationales. | Trois Options de communication sont proposées en fonction du besoin du client : l’illimité vers le réseau TUNISIE TELECOM, l’illimité vers toutes les destinations locales et l’illimité vers 4 pays de l’Europe.", "advantages_count": 9, "extra_options": "Une large gamme de forfaits allant de 10 à 200 DT par palier de 10. | Tarification avantageuse et unique à l’intérieur du forfait. | Possibilité de recharge du solde via tous les types de recharge disponibles | Bonus systématique sur toute opération de recharge par carte ou électronique | Bonus sur forfait progressif en fonction de la valeur du forfait pouvant atteindre 50% et valable vers toutes les destinations nationales. | Trois Options de communication sont proposées en fonction du besoin du client : l’illimité vers le réseau TUNISIE TELECOM, l’illimité vers toutes les destinations locales et l’illimité vers 4 pays de l’Europe. | 100% pour une valeur de 5 DT et plus valable vers toutes les destinations nationales 24H/24 et 7j/7. | 35% pour une valeur inférieure à 5 DT valable vers le réseau TT (Fixe, Mobile, Elissa) 24H/24 et 7j/7. | Un forfait voix illimité* valable vers le réseau TT (fixe, mobile et Elissa) facturé à 50 DT TTC | Un forfait illimité* valable vers tous les réseaux nationaux facturé à 101 DT TTC | vers 4 destinations fixe de l’Europe facturé à 151 DT TTC (France, Italie, Royaume Uni, Espagne ) | La Direction Marché Entreprises | Les Espaces Entreprises | Les Agences Commerciales", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/professionnel/optimumplus/"}, {"offer_id": "Business_Solutions_Mobile_Privilege", "title": "Privilege", "slogan": "", "category": "Business Solutions", "subcategory": "Mobile", "sub_subcategory": "Corporate", "description": "Vous avez un grand usage de voix à l’intérieur de votre flotte ?", "advantages": "Avec l’offre « Privilège » vous bénéficiez d’une tarification avantageuse hors forfait, d’un forfait Internet Mobile, SMS/MMS gratuits pour tous les forfaits ainsi que des communications gratuites* vers cinq (05) numéros favoris appartenant au réseau de TUNISIE TELECOM. | * Les communications sont plafonnées à 100 heures par mois.", "advantages_count": 2, "extra_options": "La Direction Marché Entreprises | Les Espaces Entreprises | Les Espaces TT.", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/corporate/privilege/"}, {"offer_id": "Business_Solutions_Mobile_Select_Plus", "title": "Select Plus", "slogan": "", "category": "Business Solutions", "subcategory": "Mobile", "sub_subcategory": "Corporate", "description": "SELECT+ est une large gamme de forfaits mobiles qui fait bénéficier les employés d'une entreprise d'un forfait de communication versé mensuellement sur les comptes de leurs lignes mobiles prépayées.", "advantages": "SELECT+ est une large gamme de forfaits mobiles qui fait bénéficier les employés d'une entreprise d'un forfait de communication versé mensuellement sur les comptes de leurs lignes mobiles prépayées. | Il est possible également de recharger les lignes SELECT+ via les moyens de recharge mobiles disponibles sur le marché et de bénéficier d'un Bonus sur chaque recharge effectuée. | Avec SELECT+, vous bénéficiez des avantages suivants : | Une large gamme de forfaits allant de 10 à 200 DT par palier de 10. | Des heures de communications gratuites selon la valeur du forfait choisi | Une tarification avantageuse et unique à l'intérieur du forfait. | Un forfait Internet mobile 4G offert gratuitement selon la valeur du forfait choisi. | Bonus sur recharge pouvant atteindre 300 % valable vers toutes les destinations nationales. | Des options de communication variées proposées en fonction du besoin du client : l'illimité vers le réseau TUNISIE TELECOM, l'illimité vers toutes les destinations locales et l'illimité vers Cinq (05) pays de l'Europe.", "advantages_count": 9, "extra_options": "Une large gamme de forfaits allant de 10 à 200 DT par palier de 10. | Des heures de communications gratuites selon la valeur du forfait choisi | Une tarification avantageuse et unique à l'intérieur du forfait. | Un forfait Internet mobile 4G offert gratuitement selon la valeur du forfait choisi. | Bonus sur recharge pouvant atteindre 300 % valable vers toutes les destinations nationales. | Des options de communication variées proposées en fonction du besoin du client : l'illimité vers le réseau TUNISIE TELECOM, l'illimité vers toutes les destinations locales et l'illimité vers Cinq (05) pays de l'Europe. | La Direction Marché Entreprises | Les Espaces Entreprises | Les Espaces TT", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/corporate/selecteplus/"}, {"offer_id": "Business_Solutions_Mobile_Select_Plus", "title": "Select Plus", "slogan": "", "category": "Business Solutions", "subcategory": "Mobile", "sub_subcategory": "Professionnel", "description": "SELECT+ est une large gamme de forfaits mobiles qui fait bénéficier les employés d'une entreprise d'un forfait de communication versé mensuellement sur les comptes de leurs lignes mobiles prépayées.", "advantages": "SELECT+ est une large gamme de forfaits mobiles qui fait bénéficier les employés d'une entreprise d'un forfait de communication versé mensuellement sur les comptes de leurs lignes mobiles prépayées. | Il est possible également de recharger les lignes SELECT+ via les moyens de recharge mobiles disponibles sur le marché et de bénéficier d'un Bonus sur chaque recharge effectuée. | Avec SELECT+, vous bénéficiez des avantages suivants : | Une large gamme de forfaits allant de 10 à 200 DT par palier de 10. | Des heures de communications gratuites selon la valeur du forfait choisi | Une tarification avantageuse et unique à l'intérieur du forfait. | Un forfait Internet mobile 4G offert gratuitement selon la valeur du forfait choisi. | Bonus sur recharge pouvant atteindre 300 % valable vers toutes les destinations nationales. | Des options de communication variées proposées en fonction du besoin du client : l'illimité vers le réseau TUNISIE TELECOM, l'illimité vers toutes les destinations locales et l'illimité vers 4 pays de l'Europe.", "advantages_count": 9, "extra_options": "Une large gamme de forfaits allant de 10 à 200 DT par palier de 10. | Des heures de communications gratuites selon la valeur du forfait choisi | Une tarification avantageuse et unique à l'intérieur du forfait. | Un forfait Internet mobile 4G offert gratuitement selon la valeur du forfait choisi. | Bonus sur recharge pouvant atteindre 300 % valable vers toutes les destinations nationales. | Des options de communication variées proposées en fonction du besoin du client : l'illimité vers le réseau TUNISIE TELECOM, l'illimité vers toutes les destinations locales et l'illimité vers 4 pays de l'Europe. | La Direction Marché Entreprises | Les Espaces Entreprises | Les Espaces TT", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/professionnel/selecteplus/"}, {"offer_id": "Business_Solutions_Mobile_TT_Presse", "title": "TT Presse", "slogan": "", "category": "Business Solutions", "subcategory": "Mobile", "sub_subcategory": "Services", "description": "TT PRESSE est une application de lecture offrant l'accès à un catalogue riche et varié de magazines et journaux tunisiens et internationaux avec :", "advantages": "", "advantages_count": 0, "extra_options": "Lecture adaptée à tous les écrans ; | Consultation du sommaire et des extraits des revues ; | Lecture en mode article ; | Téléchargement et lecture en mode hors connexion quand vous le souhaitez et où vous le souhaitez. | Android : Téléchargement depuis Play Store | iOS : Téléchargement depuis Apple Store | Et en Streaming sur le site ttpresse.tunisietelecom.tn | Le lien de téléchargement de l'application | Vos identifiants : Login et mot de passe | Le lien de streaming TT PRESSE ttpresse.tunisietelecom.tn", "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/services/ttpresse1/"}, {"offer_id": "Smart_Solutions_Smart_Solutions_Smart_Energy", "title": "Smart Energy", "slogan": "", "category": "Smart Solutions", "subcategory": "Smart Solutions", "sub_subcategory": "Smartenergy", "description": "Smart ENERGY by Tunisie Telecom est une Solution d’optimisation de la gestion énergétique à travers le suivi instantané, le relevé à distance de la consommation énergétique et la détection des équipements énergivores.", "advantages": "", "advantages_count": 0, "extra_options": "Maitriser la consommation d'énergie via des capteurs énergétiques connectés | Commander et superviser à distance et en temps réels vos équipements énergivores et défectueux | Contrôler à distance votre consommation via une interface web IOT simple | Optimiser l'envoi de main-d'œuvre afin de réduire les couts opérationnels", "url": "https://www.tunisietelecom.tn/entreprise/smart-solutions/smart-solutions/smartenergy/"}, {"offer_id": "Smart_Solutions_Smart_Solutions_Smart_Freeze", "title": "Smart Freeze", "slogan": "", "category": "Smart Solutions", "subcategory": "Smart Solutions", "sub_subcategory": "Smartfreeze", "description": "Smart FREEZE by Tunisie Telecom est une solution compacte qui vous permet de connecter et de maîtriser votre chaîne de froid (Température, Humidité et Luminosité) et vos marchandises dans des entrepôts ou des frigos fixes ou en mobilité en temps réel et à distance.", "advantages": "", "advantages_count": 0, "extra_options": "Réaliser des économies financières grâce à des capteurs THL sans fil à l'intérieur des chambres froides | Contrôler à distance et en temps réel la chaine de froid via une application web simple et facile à utiliser | Maitriser les ruptures de la chaine de froid qui vous évite la perte des marchandises | Superviser et Commander à distance les frigos, les humidificateurs et l'éclairage via des boitiers de commande et un boitier GPS dans les camions frigorifiques.", "url": "https://www.tunisietelecom.tn/entreprise/smart-solutions/smart-solutions/smartfreeze/"}, {"offer_id": "Smart_Solutions_Smart_Solutions_Smart_Lights", "title": "Smart Lights", "slogan": "", "category": "Smart Solutions", "subcategory": "Smart Solutions", "sub_subcategory": "Smartlights", "description": "Smart LIGHTS by Tunisie Telecom est une solution d'éclairage public intelligent qui repose sur des technologies avancées permettant d'actionner l'éclairage, de moduler l'intensité de la luminosité et de détecter en temps réel les lampadaires non fonctionnels", "advantages": "", "advantages_count": 0, "extra_options": "Superviser et commander à distance et en temps réel via des boitiers de commande pour actionner / arrêter l’éclairage. | Contrôler à distance les lampadaires via une application web | Economiser de l'énergie jusqu'à 70% pour une optimisation du budget | Obtenir plus de visibilité sur l'historique de la consommation électrique", "url": "https://www.tunisietelecom.tn/entreprise/smart-solutions/smart-solutions/smartlights/"}];
+        const plans = [{"offer_id": "Advanced_Solutions_Iaas_Advanced_Cloud_Services", "offer_title": "Advanced Cloud Services", "category": "Advanced Solutions", "subcategory": "Iaas", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Advanced_Solutions_Iaas_Cloud_VDC", "offer_title": "Cloud VDC", "category": "Advanced Solutions", "subcategory": "Iaas", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Advanced_Solutions_Iaas_Housing", "offer_title": "Housing", "category": "Advanced Solutions", "subcategory": "Iaas", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Advanced_Solutions_Saas_Easy_Saff", "offer_title": "Easy Saff", "category": "Advanced Solutions", "subcategory": "Saas", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Advanced_Solutions_Saas_Microsoft_Office_365", "offer_title": "Microsoft Office 365", "category": "Advanced Solutions", "subcategory": "Saas", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Advanced_Solutions_Securite_Anti_DDOS", "offer_title": "Anti DDOS", "category": "Advanced Solutions", "subcategory": "Securite", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Business_Solutions_Data_Internet_Box_5GTT_Pro", "offer_title": "Box 5GTT Pro", "category": "Business Solutions", "subcategory": "Data Internet", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Business_Solutions_Data_Internet_FAST_LINK", "offer_title": "FAST LINK", "category": "Business Solutions", "subcategory": "Data Internet", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Business_Solutions_Data_Internet_One_Connect", "offer_title": "One Connect", "category": "Business Solutions", "subcategory": "Data Internet", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Business_Solutions_Data_Internet_Rapido_Pro", "offer_title": "Rapido Pro", "category": "Business Solutions", "subcategory": "Data Internet", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Business_Solutions_Data_Internet_VPN_International", "offer_title": "VPN International", "category": "Business Solutions", "subcategory": "Data Internet", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Business_Solutions_Data_Internet_VPN_National", "offer_title": "VPN National", "category": "Business Solutions", "subcategory": "Data Internet", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Business_Solutions_Fixe_Cloud_PBX", "offer_title": "Cloud PBX", "category": "Business Solutions", "subcategory": "Fixe", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Business_Solutions_Fixe_Forfait_partagé", "offer_title": "Forfait partagé", "category": "Business Solutions", "subcategory": "Fixe", "price": "315 DT", "price_value": 315.0, "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "Tarif mensuel du forfait | 315 DTHT | Tarifs minute | 0.105 DTHT", "has_plan": true}, {"offer_id": "Business_Solutions_Fixe_Forfait_partagé", "offer_title": "Forfait partagé", "category": "Business Solutions", "subcategory": "Fixe", "price": "609 DT", "price_value": 609.0, "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "Tarif mensuel du forfait | 609 DTHT | Tarifs minute | 0.102 DTHT", "has_plan": true}, {"offer_id": "Business_Solutions_Fixe_Forfait_partagé", "offer_title": "Forfait partagé", "category": "Business Solutions", "subcategory": "Fixe", "price": "2940 DT", "price_value": 2940.0, "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "Tarif mensuel du forfait | 2940 DTHT | Tarifs minute | 0.098 DTHT", "has_plan": true}, {"offer_id": "Business_Solutions_Fixe_Forfait_partagé", "offer_title": "Forfait partagé", "category": "Business Solutions", "subcategory": "Fixe", "price": "5565 DT", "price_value": 5565.0, "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "Tarif mensuel du forfait | 5565 DTHT | Tarifs minute | 0.092 DTHT", "has_plan": true}, {"offer_id": "Business_Solutions_Fixe_Forfait_partagé", "offer_title": "Forfait partagé", "category": "Business Solutions", "subcategory": "Fixe", "price": "7875 DT", "price_value": 7875.0, "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "Tarif mensuel du forfait | 7875 DTHT | Tarifs minute | 0.087 DTHT", "has_plan": true}, {"offer_id": "Business_Solutions_Fixe_Numéro_Bleu", "offer_title": "Numéro Bleu", "category": "Business Solutions", "subcategory": "Fixe", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Business_Solutions_Fixe_Numéro_Platine+", "offer_title": "Numéro Platine+", "category": "Business Solutions", "subcategory": "Fixe", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Business_Solutions_Fixe_Pack_Pro", "offer_title": "Pack Pro", "category": "Business Solutions", "subcategory": "Fixe", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Business_Solutions_Fixe_Profix", "offer_title": "Profix", "category": "Business Solutions", "subcategory": "Fixe", "price": "21 DT HT", "price_value": 21.0, "data": "", "data_gb": "", "voice": "Forfait en heure", "voice_min": "", "sms": "", "details": "Forfait en heure | 12H | Tarif minute hors Forfait | 0.039 DT TTC", "has_plan": true}, {"offer_id": "Business_Solutions_Fixe_Profix", "offer_title": "Profix", "category": "Business Solutions", "subcategory": "Fixe", "price": "31.5 DT HT", "price_value": 31.5, "data": "", "data_gb": "", "voice": "Forfait en heure", "voice_min": "", "sms": "", "details": "Forfait en heure | 18H | Tarif minute hors Forfait | 0.039 DT TTC", "has_plan": true}, {"offer_id": "Business_Solutions_Fixe_Profix", "offer_title": "Profix", "category": "Business Solutions", "subcategory": "Fixe", "price": "52.5 DT HT", "price_value": 52.5, "data": "", "data_gb": "", "voice": "Forfait en heure", "voice_min": "", "sms": "", "details": "Forfait en heure | 30H | Tarif minute hors Forfait | 0.039 DT TTC", "has_plan": true}, {"offer_id": "Business_Solutions_Fixe_Profix", "offer_title": "Profix", "category": "Business Solutions", "subcategory": "Fixe", "price": "105 DT HT", "price_value": 105.0, "data": "", "data_gb": "", "voice": "Forfait en heure", "voice_min": "", "sms": "", "details": "Forfait en heure | 60H | Tarif minute hors Forfait | 0.039 DT TTC", "has_plan": true}, {"offer_id": "Business_Solutions_Fixe_Profix", "offer_title": "Profix", "category": "Business Solutions", "subcategory": "Fixe", "price": "157.5 DT HT", "price_value": 157.5, "data": "", "data_gb": "", "voice": "Forfait en heure", "voice_min": "", "sms": "", "details": "Forfait en heure | 90H | Tarif minute hors Forfait | 0.039 DT TTC", "has_plan": true}, {"offer_id": "Business_Solutions_Fixe_Profix", "offer_title": "Profix", "category": "Business Solutions", "subcategory": "Fixe", "price": "21 DT HT", "price_value": 21.0, "data": "", "data_gb": "", "voice": "Forfait en heure", "voice_min": "", "sms": "", "details": "Forfait en heure | 12H | Tarif minute hors Forfait | 0.039 DT TTC", "has_plan": true}, {"offer_id": "Business_Solutions_Fixe_Profix", "offer_title": "Profix", "category": "Business Solutions", "subcategory": "Fixe", "price": "31.5 DT HT", "price_value": 31.5, "data": "", "data_gb": "", "voice": "Forfait en heure", "voice_min": "", "sms": "", "details": "Forfait en heure | 18H | Tarif minute hors Forfait | 0.039 DT TTC", "has_plan": true}, {"offer_id": "Business_Solutions_Fixe_Profix", "offer_title": "Profix", "category": "Business Solutions", "subcategory": "Fixe", "price": "52.5 DT HT", "price_value": 52.5, "data": "", "data_gb": "", "voice": "Forfait en heure", "voice_min": "", "sms": "", "details": "Forfait en heure | 30H | Tarif minute hors Forfait | 0.039 DT TTC", "has_plan": true}, {"offer_id": "Business_Solutions_Fixe_Profix", "offer_title": "Profix", "category": "Business Solutions", "subcategory": "Fixe", "price": "105 DT HT", "price_value": 105.0, "data": "", "data_gb": "", "voice": "Forfait en heure", "voice_min": "", "sms": "", "details": "Forfait en heure | 60H | Tarif minute hors Forfait | 0.039 DT TTC", "has_plan": true}, {"offer_id": "Business_Solutions_Fixe_Profix", "offer_title": "Profix", "category": "Business Solutions", "subcategory": "Fixe", "price": "157.5 DT HT", "price_value": 157.5, "data": "", "data_gb": "", "voice": "Forfait en heure", "voice_min": "", "sms": "", "details": "Forfait en heure | 90H | Tarif minute hors Forfait | 0.039 DT TTC", "has_plan": true}, {"offer_id": "Business_Solutions_Fixe_Suivi_Conso", "offer_title": "Suivi Conso", "category": "Business Solutions", "subcategory": "Fixe", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Business_Solutions_Mobile_Dim@Connect", "offer_title": "Dim@Connect", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 20", "price_value": 20.0, "data": "​Forfait Data EN Go*: 7​", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "​Forfait Data EN Go*: 7​ | ​Forfait voix en DT**: ​2.5 | Tarif minute national dans le forfait TTC: ​0.040 | Tarif minute hors forfait TTC: 0.130 | Bonus sur recharge ≤ 5 TND: 50 % All net ​ ​ ​ ​ ​ | Bonus sur recharge 5< R ≤ 20: 100 % All net ​ ​ ​ ​ ​ | Bonus sur recharge > 20: 200% All net ​ ​ ​ ​ ​", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Dim@Connect", "offer_title": "Dim@Connect", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 30", "price_value": 30.0, "data": "​Forfait Data EN Go*: 25​", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "​Forfait Data EN Go*: 25​ | ​Forfait voix en DT**: 5​", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Dim@Connect", "offer_title": "Dim@Connect", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 50", "price_value": 50.0, "data": "​Forfait Data EN Go*: 40​", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "​Forfait Data EN Go*: 40​ | ​Forfait voix en DT**: 12​", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Dim@Connect", "offer_title": "Dim@Connect", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 100", "price_value": 100.0, "data": "​Forfait Data EN Go*: 50​", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "​Forfait Data EN Go*: 50​ | ​Forfait voix en DT**: 54​", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Dim@Connect", "offer_title": "Dim@Connect", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 20", "price_value": 20.0, "data": "​Forfait Data EN Go*: 7​", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "​Forfait Data EN Go*: 7​ | ​Forfait voix en DT**: ​2.5 | Tarif minute national en DT TTC: 0.055 | : Commander", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Dim@Connect", "offer_title": "Dim@Connect", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 30", "price_value": 30.0, "data": "​Forfait Data EN Go*: 25​", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "​Forfait Data EN Go*: 25​ | ​Forfait voix en DT**: 5​", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Dim@Connect", "offer_title": "Dim@Connect", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 50", "price_value": 50.0, "data": "​Forfait Data EN Go*: 40​", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "​Forfait Data EN Go*: 40​ | ​Forfait voix en DT**: 12​", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Dim@Connect", "offer_title": "Dim@Connect", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 100", "price_value": 100.0, "data": "​Forfait Data EN Go*: 50​", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "​Forfait Data EN Go*: 50​ | ​Forfait voix en DT**: 54​", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_E_SIM", "offer_title": "E-SIM", "category": "Business Solutions", "subcategory": "Mobile", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Business_Solutions_Mobile_Forfaits_Internet_Mobiles", "offer_title": "Forfaits Internet Mobiles", "category": "Business Solutions", "subcategory": "Mobile", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Business_Solutions_Mobile_Optimum_Plus", "offer_title": "Optimum Plus", "category": "Business Solutions", "subcategory": "Mobile", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Business_Solutions_Mobile_Optimum_Plus", "offer_title": "Optimum Plus", "category": "Business Solutions", "subcategory": "Mobile", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Business_Solutions_Mobile_Privilege", "offer_title": "Privilege", "category": "Business Solutions", "subcategory": "Mobile", "price": "21 DT HT", "price_value": 21.0, "data": "1 Go", "data_gb": 1.0, "voice": "10 H", "voice_min": 600.0, "sms": "100 SMS/MMS", "details": "10 H | 1 Go | 100 SMS/MMS | Tarif unique hors Forfait | 0.055 DT TTC", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Privilege", "offer_title": "Privilege", "category": "Business Solutions", "subcategory": "Mobile", "price": "42 DT HT", "price_value": 42.0, "data": "4 Go", "data_gb": 4.0, "voice": "25 H", "voice_min": 1500.0, "sms": "100 SMS/MMS", "details": "25 H | 4 Go | 100 SMS/MMS | Tarif unique hors Forfait | 0.055 DT TTC", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Privilege", "offer_title": "Privilege", "category": "Business Solutions", "subcategory": "Mobile", "price": "84 DT HT", "price_value": 84.0, "data": "8 Go", "data_gb": 8.0, "voice": "60 H", "voice_min": 3600.0, "sms": "100 SMS/MMS", "details": "60 H | 8 Go | 100 SMS/MMS | Tarif unique hors Forfait | 0.055 DT TTC", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Privilege", "offer_title": "Privilege", "category": "Business Solutions", "subcategory": "Mobile", "price": "126 DT HT", "price_value": 126.0, "data": "10 Go", "data_gb": 10.0, "voice": "60 H + 5 H vers Fixes International***", "voice_min": 3600.0, "sms": "100 SMS/MMS", "details": "60 H + 5 H vers Fixes International*** | 10 Go | 100 SMS/MMS | Tarif unique hors Forfait | 0.055 DT TTC", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Select_Plus", "offer_title": "Select Plus", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 10", "price_value": 10.0, "data": "Forfait internet Mobile 4G gratuit*: 500 Mo", "data_gb": 0.48828125, "voice": "Tarifs min dans le forfait: 0.080​ ​ ​ ​", "voice_min": "", "sms": "", "details": "Tarifs min dans le forfait: 0.080​ ​ ​ ​ | Tarifs min Hors forfait: 0.161 ​ ​ ​ | Communication Offerte valable vers les réseaux nationaux: 0 H ​ | Forfait internet Mobile 4G gratuit*: 500 Mo | Bonus sur recharge* ≤ 5 TND: 100 % All net ​ ​ ​ ​ ​ | Bonus sur recharge 5< R ≤ 20: 200 % All net ​ ​ ​ ​ ​ | Bonus sur recharge > 20: 300% All net ​ ​ ​ ​ ​", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Select_Plus", "offer_title": "Select Plus", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 20", "price_value": 20.0, "data": "Forfait internet Mobile 4G gratuit*: 700 Mo", "data_gb": 0.68359375, "voice": "Communication Offerte valable vers les réseaux nationaux: 1H", "voice_min": 60.0, "sms": "", "details": "Communication Offerte valable vers les réseaux nationaux: 1H | Forfait internet Mobile 4G gratuit*: 700 Mo", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Select_Plus", "offer_title": "Select Plus", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 30", "price_value": 30.0, "data": "Forfait internet Mobile 4G gratuit*: 1 Go", "data_gb": 1.0, "voice": "Communication Offerte valable vers les réseaux nationaux: 1H", "voice_min": 60.0, "sms": "", "details": "Communication Offerte valable vers les réseaux nationaux: 1H | Forfait internet Mobile 4G gratuit*: 1 Go", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Select_Plus", "offer_title": "Select Plus", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 40", "price_value": 40.0, "data": "Forfait internet Mobile 4G gratuit*: 3 Go", "data_gb": 3.0, "voice": "Communication Offerte valable vers les réseaux nationaux: 2H", "voice_min": 120.0, "sms": "", "details": "Communication Offerte valable vers les réseaux nationaux: 2H | Forfait internet Mobile 4G gratuit*: 3 Go", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Select_Plus", "offer_title": "Select Plus", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 50-90", "price_value": 50.0, "data": "Forfait internet Mobile 4G gratuit*: 6 Go", "data_gb": 6.0, "voice": "Communication Offerte valable vers les réseaux nationaux: 3H", "voice_min": 180.0, "sms": "", "details": "Communication Offerte valable vers les réseaux nationaux: 3H | Forfait internet Mobile 4G gratuit*: 6 Go", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Select_Plus", "offer_title": "Select Plus", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 100-200", "price_value": 100.0, "data": "Forfait internet Mobile 4G gratuit*: 10 Go", "data_gb": 10.0, "voice": "", "voice_min": "", "sms": "", "details": "Forfait internet Mobile 4G gratuit*: 10 Go", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Select_Plus", "offer_title": "Select Plus", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 10", "price_value": 10.0, "data": "", "data_gb": "", "voice": "Tarifs min Hors forfait: 0.161", "voice_min": "", "sms": "", "details": "Tarifs min Hors forfait: 0.161 | Communication Offerte valable vers les réseaux nationaux: 0H | Forfait internet Mobile 4G gratuit*: 500MO | Bonus sur recharge* ≤ 5 TND: 100 % All net ​ | Bonus sur recharge 5< R ≤ 20: 200 % All net ​ | Bonus sur recharge > 20: 300% All net", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Select_Plus", "offer_title": "Select Plus", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 20", "price_value": 20.0, "data": "", "data_gb": "", "voice": "Communication Offerte valable vers les réseaux nationaux: 0H", "voice_min": 0.0, "sms": "", "details": "Communication Offerte valable vers les réseaux nationaux: 0H | Forfait internet Mobile 4G gratuit*: 700MO", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Select_Plus", "offer_title": "Select Plus", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 30", "price_value": 30.0, "data": "", "data_gb": "", "voice": "Communication Offerte valable vers les réseaux nationaux: 1H", "voice_min": 60.0, "sms": "", "details": "Communication Offerte valable vers les réseaux nationaux: 1H | Forfait internet Mobile 4G gratuit*: 1G", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Select_Plus", "offer_title": "Select Plus", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 40", "price_value": 40.0, "data": "", "data_gb": "", "voice": "Communication Offerte valable vers les réseaux nationaux: 1H", "voice_min": 60.0, "sms": "", "details": "Communication Offerte valable vers les réseaux nationaux: 1H | Forfait internet Mobile 4G gratuit*: 3GO", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Select_Plus", "offer_title": "Select Plus", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 50-90", "price_value": 50.0, "data": "", "data_gb": "", "voice": "Communication Offerte valable vers les réseaux nationaux: 2H", "voice_min": 120.0, "sms": "", "details": "Communication Offerte valable vers les réseaux nationaux: 2H | Forfait internet Mobile 4G gratuit*: 6HO", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_Select_Plus", "offer_title": "Select Plus", "category": "Business Solutions", "subcategory": "Mobile", "price": "Forfait 100-200", "price_value": 100.0, "data": "", "data_gb": "", "voice": "Communication Offerte valable vers les réseaux nationaux: 3H", "voice_min": 180.0, "sms": "", "details": "Communication Offerte valable vers les réseaux nationaux: 3H | Forfait internet Mobile 4G gratuit*: 10G", "has_plan": true}, {"offer_id": "Business_Solutions_Mobile_TT_Presse", "offer_title": "TT Presse", "category": "Business Solutions", "subcategory": "Mobile", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Smart_Solutions_Smart_Solutions_Smart_Energy", "offer_title": "Smart Energy", "category": "Smart Solutions", "subcategory": "Smart Solutions", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Smart_Solutions_Smart_Solutions_Smart_Freeze", "offer_title": "Smart Freeze", "category": "Smart Solutions", "subcategory": "Smart Solutions", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}, {"offer_id": "Smart_Solutions_Smart_Solutions_Smart_Lights", "offer_title": "Smart Lights", "category": "Smart Solutions", "subcategory": "Smart Solutions", "price": "", "price_value": "", "data": "", "data_gb": "", "voice": "", "voice_min": "", "sms": "", "details": "", "has_plan": false}];
+
+        // ===== INDEXEDDB DATABASE =====
+        const DB_NAME = 'TT_Dashboard_DB';
+        const DB_VERSION = 1;
+        let db = null;
+        let currentUser = null;
+
+        function initDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+                request.onerror = () => reject(request.error);
+                request.onsuccess = () => { db = request.result; resolve(db); };
+                request.onupgradeneeded = (event) => {
+                    const database = event.target.result;
+                    if (!database.objectStoreNames.contains('users')) {
+                        const userStore = database.createObjectStore('users', { keyPath: 'id' });
+                        userStore.createIndex('username', 'username', { unique: true });
+                    }
+                    if (!database.objectStoreNames.contains('votes')) {
+                        const voteStore = database.createObjectStore('votes', { keyPath: 'id', autoIncrement: true });
+                        voteStore.createIndex('userId', 'userId', { unique: false });
+                        voteStore.createIndex('itemId', 'itemId', { unique: false });
+                        voteStore.createIndex('userItem', ['userId', 'itemId'], { unique: true });
+                    }
+                    if (!database.objectStoreNames.contains('sessions')) {
+                        const sessionStore = database.createObjectStore('sessions', { keyPath: 'id' });
+                        sessionStore.createIndex('userId', 'userId', { unique: false });
+                        sessionStore.createIndex('token', 'token', { unique: true });
+                    }
+                };
+            });
+        }
+
+        function hashPassword(password) {
+            let hash = 0;
+            for (let i = 0; i < password.length; i++) {
+                const char = password.charCodeAt(i);
+                hash = ((hash << 5) - hash) + char;
+                hash = hash & hash;
+            }
+            return 'hash_' + Math.abs(hash).toString(16) + '_' + password.length;
+        }
+
+        function generateId() {
+            return 'id_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+        }
+
+        function generateToken() {
+            return 'tk_' + Date.now() + '_' + Math.random().toString(36).substr(2, 16);
+        }
+
+        function dbAdd(storeName, data) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                const store = tx.objectStore(storeName);
+                const request = store.add(data);
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        function dbPut(storeName, data) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                const store = tx.objectStore(storeName);
+                const request = store.put(data);
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        function dbGet(storeName, key) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readonly');
+                const store = tx.objectStore(storeName);
+                const request = store.get(key);
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        function dbGetByIndex(storeName, indexName, value) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readonly');
+                const store = tx.objectStore(storeName);
+                const index = store.index(indexName);
+                const request = index.get(value);
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        function dbGetAll(storeName) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readonly');
+                const store = tx.objectStore(storeName);
+                const request = store.getAll();
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        function dbDelete(storeName, key) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                const store = tx.objectStore(storeName);
+                const request = store.delete(key);
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        function dbClear(storeName) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(storeName, 'readwrite');
+                const store = tx.objectStore(storeName);
+                const request = store.clear();
+                request.onsuccess = () => resolve();
+                request.onerror = () => reject(request.error);
+            });
+        }
+
+        // ===== AUTHENTICATION =====
+        let authMode = 'login';
+
+        function switchAuthTab(mode) {
+            authMode = mode;
+            document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+            document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
+            document.getElementById('authTitle').textContent = mode === 'login' ? 'Connexion' : 'Inscription';
+            document.getElementById('authSubtitle').textContent = mode === 'login' 
+                ? 'Connectez-vous pour acceder au dashboard' 
+                : 'Creez un compte pour donner votre avis';
+            document.getElementById('confirmPasswordGroup').style.display = mode === 'register' ? 'block' : 'none';
+            document.getElementById('authSubmitBtn').textContent = mode === 'login' ? 'Se connecter' : 'Creer mon compte';
+            hideAuthError();
+        }
+
+        function showAuthError(msg) {
+            document.getElementById('authErrorText').textContent = msg;
+            document.getElementById('authError').classList.add('show');
+        }
+
+        function hideAuthError() {
+            document.getElementById('authError').classList.remove('show');
+        }
+
+        function togglePassword() {
+            const pwd = document.getElementById('authPassword');
+            const eye = document.getElementById('passwordEye');
+            if (pwd.type === 'password') {
+                pwd.type = 'text';
+                eye.className = 'bi bi-eye-slash';
+            } else {
+                pwd.type = 'password';
+                eye.className = 'bi bi-eye';
+            }
+        }
+
+        async function handleAuthSubmit() {
+            const username = document.getElementById('authUsername').value.trim().toLowerCase();
+            const password = document.getElementById('authPassword').value;
+            const confirmPassword = document.getElementById('authConfirmPassword').value;
+
+            if (!username || !password) {
+                showAuthError('Veuillez remplir tous les champs');
+                return;
+            }
+            if (username.length < 3) {
+                showAuthError('Le nom d\'utilisateur doit faire au moins 3 caracteres');
+                return;
+            }
+            if (password.length < 4) {
+                showAuthError('Le mot de passe doit faire au moins 4 caracteres');
+                return;
+            }
+
+            if (authMode === 'register') {
+                if (password !== confirmPassword) {
+                    showAuthError('Les mots de passe ne correspondent pas');
+                    return;
+                }
+                await registerUser(username, password);
+            } else {
+                await loginUser(username, password);
+            }
+        }
+
+        async function registerUser(username, password) {
+            try {
+                const existing = await dbGetByIndex('users', 'username', username);
+                if (existing) {
+                    showAuthError('Ce nom d\'utilisateur existe deja');
+                    return;
+                }
+
+                const user = {
+                    id: generateId(),
+                    username: username,
+                    passwordHash: hashPassword(password),
+                    name: username.charAt(0).toUpperCase() + username.slice(1),
+                    createdAt: new Date().toISOString()
+                };
+
+                await dbAdd('users', user);
+                await loginUser(username, password);
+                showToast('Compte cree avec succes !', 'success');
+            } catch (err) {
+                showAuthError('Erreur lors de l\'inscription');
+            }
+        }
+
+        async function loginUser(username, password) {
+            try {
+                const user = await dbGetByIndex('users', 'username', username);
+                if (!user) {
+                    showAuthError('Utilisateur non trouve');
+                    return;
+                }
+                if (user.passwordHash !== hashPassword(password)) {
+                    showAuthError('Mot de passe incorrect');
+                    return;
+                }
+
+                const token = generateToken();
+                const session = {
+                    id: generateId(),
+                    userId: user.id,
+                    token: token,
+                    createdAt: new Date().toISOString()
+                };
+                await dbAdd('sessions', session);
+
+                localStorage.setItem('tt_session_token', token);
+                currentUser = { id: user.id, username: user.username, name: user.name, createdAt: user.createdAt };
+
+                document.getElementById('authModal').style.display = 'none';
+                showUserBadge();
+                document.getElementById('adminPanel').style.display = 'block';
+
+                await updateDBStats();
+                renderOffers();
+                renderPlans();
+                updateFeedbackSummary();
+                updateFeedbackChart();
+
+                showToast('Bienvenue ' + currentUser.name + ' !', 'success');
+            } catch (err) {
+                showAuthError('Erreur lors de la connexion');
+            }
+        }
+
+        async function logout() {
+            const token = localStorage.getItem('tt_session_token');
+            if (token) {
+                try {
+                    const session = await dbGetByIndex('sessions', 'token', token);
+                    if (session) await dbDelete('sessions', session.id);
+                } catch (e) {}
+                localStorage.removeItem('tt_session_token');
+            }
+
+            currentUser = null;
+            document.getElementById('userDisplay').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('authModal').style.display = 'flex';
+
+            document.getElementById('authUsername').value = '';
+            document.getElementById('authPassword').value = '';
+            document.getElementById('authConfirmPassword').value = '';
+            switchAuthTab('login');
+
+            renderOffers();
+            renderPlans();
+            showToast('Deconnecte', 'info');
+        }
+
+        async function checkExistingSession() {
+            const token = localStorage.getItem('tt_session_token');
+            if (!token) return false;
+
+            try {
+                const session = await dbGetByIndex('sessions', 'token', token);
+                if (!session) {
+                    localStorage.removeItem('tt_session_token');
+                    return false;
+                }
+
+                const user = await dbGet('users', session.userId);
+                if (!user) {
+                    localStorage.removeItem('tt_session_token');
+                    return false;
+                }
+
+                currentUser = { id: user.id, username: user.username, name: user.name, createdAt: user.createdAt };
+                document.getElementById('authModal').style.display = 'none';
+                showUserBadge();
+                document.getElementById('adminPanel').style.display = 'block';
+                await updateDBStats();
+                return true;
+            } catch (err) {
+                localStorage.removeItem('tt_session_token');
+                return false;
+            }
+        }
+
+        function showUserBadge() {
+            if (!currentUser) return;
+            document.getElementById('currentUserName').textContent = currentUser.name;
+            document.getElementById('userDisplay').style.display = 'block';
+        }
+
+        // ===== FEEDBACK SYSTEM =====
+        async function vote(itemId, voteType) {
+            if (!currentUser) {
+                document.getElementById('authModal').style.display = 'flex';
+                showToast('Veuillez vous connecter pour voter', 'error');
+                return;
+            }
+
+            try {
+                const tx = db.transaction('votes', 'readwrite');
+                const store = tx.objectStore('votes');
+                const index = store.index('userItem');
+                const request = index.get([currentUser.id, itemId]);
+
+                request.onsuccess = async () => {
+                    const existingVote = request.result;
+
+                    if (existingVote) {
+                        if (existingVote.voteType === voteType) {
+                            await dbDelete('votes', existingVote.id);
+                            showToast('Votre avis a ete supprime', 'success');
+                        } else {
+                            existingVote.voteType = voteType;
+                            existingVote.timestamp = new Date().toISOString();
+                            await dbPut('votes', existingVote);
+                            const msg = voteType === 'up' ? 'Vous aimez cette offre !' : 'Vous n\'aimez pas cette offre';
+                            showToast(msg, 'success');
+                        }
+                    } else {
+                        const newVote = {
+                            id: generateId(),
+                            userId: currentUser.id,
+                            itemId: itemId,
+                            voteType: voteType,
+                            timestamp: new Date().toISOString()
+                        };
+                        await dbAdd('votes', newVote);
+                        const msg = voteType === 'up' ? 'Vous aimez cette offre !' : 'Vous n\'aimez pas cette offre';
+                        showToast(msg, 'success');
+                    }
+
+                    await updateDBStats();
+                    renderOffers();
+                    renderPlans();
+                };
+            } catch (err) {
+                showToast('Erreur lors du vote', 'error');
+            }
+        }
+
+        async function getVoteCounts(itemId) {
+            try {
+                const allVotes = await dbGetAll('votes');
+                const itemVotes = allVotes.filter(v => v.itemId === itemId);
+                const up = itemVotes.filter(v => v.voteType === 'up').length;
+                const down = itemVotes.filter(v => v.voteType === 'down').length;
+                return { up, down, total: up + down };
+            } catch (err) {
+                return { up: 0, down: 0, total: 0 };
+            }
+        }
+
+        async function getMyVote(itemId) {
+            if (!currentUser) return null;
+            try {
+                const tx = db.transaction('votes', 'readonly');
+                const store = tx.objectStore('votes');
+                const index = store.index('userItem');
+                const request = index.get([currentUser.id, itemId]);
+                return new Promise((resolve) => {
+                    request.onsuccess = () => {
+                        const result = request.result;
+                        resolve(result ? result.voteType : null);
+                    };
+                    request.onerror = () => resolve(null);
+                });
+            } catch (err) {
+                return null;
+            }
+        }
+
+        async function getFeedbackHTML(itemId) {
+            const counts = await getVoteCounts(itemId);
+            const myVote = await getMyVote(itemId);
+            const upActive = myVote === 'up' ? 'active' : '';
+            const downActive = myVote === 'down' ? 'active' : '';
+
+            let avgClass = 'neutral';
+            let avgText = '-';
+            if (counts.total > 0) {
+                const ratio = counts.up / counts.total;
+                if (ratio >= 0.6) { avgClass = 'positive'; avgText = '+' + Math.round(ratio * 100) + '%'; }
+                else if (ratio <= 0.4) { avgClass = 'negative'; avgText = '-' + Math.round((1-ratio) * 100) + '%'; }
+                else { avgClass = 'neutral'; avgText = Math.round(ratio * 100) + '%'; }
+            }
+
+            return `
+                <div class="feedback-cell">
+                    <button type="button" class="feedback-btn thumb-up ${upActive}" data-id="${itemId}" data-vote="up" title="J'aime cette offre">
+                        <i class="bi bi-hand-thumbs-up-fill"></i>
+                        <span class="feedback-count">${counts.up}</span>
+                    </button>
+                    <button type="button" class="feedback-btn thumb-down ${downActive}" data-id="${itemId}" data-vote="down" title="Je n'aime pas cette offre">
+                        <i class="bi bi-hand-thumbs-down-fill"></i>
+                        <span class="feedback-count">${counts.down}</span>
+                    </button>
+                    <span class="avg-rating ${avgClass}">${avgText}</span>
+                </div>
+            `;
+        }
+
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('.feedback-btn');
+            if (btn && btn.dataset.id && btn.dataset.vote) {
+                e.preventDefault();
+                e.stopPropagation();
+                vote(btn.dataset.id, btn.dataset.vote);
+            }
+        });
+
+        async function updateFeedbackSummary() {
+            try {
+                const allVotes = await dbGetAll('votes');
+                const totalUp = allVotes.filter(v => v.voteType === 'up').length;
+                const totalDown = allVotes.filter(v => v.voteType === 'down').length;
+                document.getElementById('total-up').textContent = totalUp;
+                document.getElementById('total-down').textContent = totalDown;
+                const total = totalUp + totalDown;
+                const score = total > 0 ? Math.round((totalUp / total) * 100) : 0;
+                document.getElementById('global-score').textContent = score + '%';
+            } catch (err) {}
+        }
+
+        async function updateDBStats() {
+            try {
+                const users = await dbGetAll('users');
+                const votes = await dbGetAll('votes');
+                document.getElementById('dbUserCount').textContent = users.length;
+                document.getElementById('dbVoteCount').textContent = votes.length;
+            } catch (err) {}
+        }
+
+        // ===== DB EXPORT/IMPORT =====
+        async function exportDB() {
+            try {
+                const users = await dbGetAll('users');
+                const votes = await dbGetAll('votes');
+                const sessions = await dbGetAll('sessions');
+
+                const safeUsers = users.map(u => ({
+                    id: u.id, username: u.username, name: u.name, createdAt: u.createdAt
+                }));
+
+                const exportData = {
+                    exportDate: new Date().toISOString(),
+                    version: DB_VERSION,
+                    users: safeUsers,
+                    votes: votes,
+                    sessions: sessions
+                };
+
+                const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'tt_dashboard_db.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('Base de donnees exportee !', 'success');
+            } catch (err) {
+                showToast('Erreur lors de lexport', 'error');
+            }
+        }
+
+        function importDB() {
+            document.getElementById('dbImportInput').click();
+        }
+
+        async function handleDBImport(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            try {
+                const text = await file.text();
+                const data = JSON.parse(text);
+
+                if (!data.users || !data.votes) {
+                    showToast('Fichier invalide', 'error');
+                    return;
+                }
+
+                if (!confirm('Cela remplacera toutes les donnees existantes. Continuer ?')) return;
+
+                await dbClear('users');
+                await dbClear('votes');
+                await dbClear('sessions');
+
+                for (const user of data.users) {
+                    await dbAdd('users', user);
+                }
+                for (const vote of data.votes) {
+                    await dbAdd('votes', vote);
+                }
+
+                await updateDBStats();
+                updateFeedbackSummary();
+                updateFeedbackChart();
+                renderOffers();
+                renderPlans();
+                showToast('Base de donnees importee !', 'success');
+            } catch (err) {
+                showToast('Erreur lors de limport', 'error');
+            }
+            event.target.value = '';
+        }
+
+        async function clearDB() {
+            if (!confirm('ATTENTION : Cela supprimera TOUS les utilisateurs et TOUS les votes. Continuer ?')) return;
+            if (!confirm('Etes-vous VRAIMENT sur ? Cette action est irreversible.')) return;
+
+            try {
+                await dbClear('users');
+                await dbClear('votes');
+                await dbClear('sessions');
+                localStorage.removeItem('tt_session_token');
+
+                currentUser = null;
+                document.getElementById('userDisplay').style.display = 'none';
+                document.getElementById('adminPanel').style.display = 'none';
+                document.getElementById('authModal').style.display = 'flex';
+
+                await updateDBStats();
+                updateFeedbackSummary();
+                updateFeedbackChart();
+                renderOffers();
+                renderPlans();
+                showToast('Base de donnees reinitialisee', 'info');
+            } catch (err) {
+                showToast('Erreur lors de la reinitialisation', 'error');
+            }
+        }
+
+        // ===== JSON EXPORT =====
+        async function downloadFeedbackJSON() {
+            try {
+                const allVotes = await dbGetAll('votes');
+                const allUsers = await dbGetAll('users');
+
+                const feedbackByItem = {};
+
+                offers.forEach(o => {
+                    feedbackByItem[o.offer_id] = { title: o.title, category: o.category, type: 'offer', votes: {} };
+                });
+                plans.forEach((p, idx) => {
+                    const key = p.offer_id + '_plan_' + idx;
+                    feedbackByItem[key] = { title: p.offer_title + ' - ' + (p.price || 'Sans prix'), category: p.category, type: 'plan', votes: {} };
+                });
+
+                allVotes.forEach(v => {
+                    const user = allUsers.find(u => u.id === v.userId);
+                    const userName = user ? user.name : v.userId;
+                    if (feedbackByItem[v.itemId]) {
+                        feedbackByItem[v.itemId].votes[userName] = v.voteType;
+                    }
+                });
+
+                const exportVotes = {};
+                Object.entries(feedbackByItem).forEach(([id, item]) => {
+                    const voteValues = Object.values(item.votes);
+                    const up = voteValues.filter(v => v === 'up').length;
+                    const down = voteValues.filter(v => v === 'down').length;
+                    const total = up + down;
+                    exportVotes[id] = {
+                        title: item.title,
+                        category: item.category,
+                        type: item.type,
+                        total_up: up,
+                        total_down: down,
+                        score_percent: total > 0 ? Math.round((up / total) * 100) : 0,
+                        voters: Object.keys(item.votes),
+                        votes: item.votes
+                    };
+                });
+
+                const totalUp = allVotes.filter(v => v.voteType === 'up').length;
+                const totalDown = allVotes.filter(v => v.voteType === 'down').length;
+
+                const exportData = {
+                    export_info: {
+                        date: new Date().toISOString(),
+                        exported_by: currentUser ? currentUser.name : 'anonyme',
+                        total_users: allUsers.length,
+                        total_votes: allVotes.length,
+                        total_items_with_votes: Object.values(exportVotes).filter(v => v.total_up + v.total_down > 0).length
+                    },
+                    users: allUsers.map(u => ({ id: u.id, username: u.username, name: u.name, createdAt: u.createdAt })),
+                    summary: {
+                        total_up: totalUp,
+                        total_down: totalDown,
+                        global_score: totalUp + totalDown > 0 ? Math.round((totalUp / (totalUp + totalDown)) * 100) + '%' : '0%'
+                    },
+                    feedback: exportVotes
+                };
+
+                const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'feedback_data.json';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                showToast('feedback_data.json telecharge !', 'success');
+            } catch (err) {
+                showToast('Erreur lors de lexport', 'error');
+            }
+        }
+
+        // ===== UI HELPERS =====
+        function showToast(message, type) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast-custom ' + type;
+            const iconMap = { success: 'bi-check-circle-fill text-success', error: 'bi-exclamation-circle-fill text-danger', info: 'bi-info-circle-fill text-info' };
+            const icon = iconMap[type] || iconMap.info;
+            toast.innerHTML = `
+                <i class="bi ${icon}" style="font-size:1.3rem;"></i>
+                <span style="font-weight:500;">${message}</span>
+                <button type="button" onclick="this.parentElement.remove()" style="background:none;border:none;cursor:pointer;margin-left:auto;color:#6c757d;">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            `;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'fadeOut 0.3s ease forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // ===== CHARTS & DASHBOARD =====
+        document.getElementById('total-offers').textContent = summary.total_offers;
+        document.getElementById('total-plans').textContent = summary.total_plans;
+        document.getElementById('priced-plans').textContent = summary.priced_plans;
+        document.getElementById('avg-price').textContent = summary.avg_price;
+
+        const catLabels = Object.keys(summary.category_counts);
+        const catData = Object.values(summary.category_counts);
+        new Chart(document.getElementById('catChart'), {
+            type: 'doughnut',
+            data: {
+                labels: catLabels,
+                datasets: [{
+                    data: catData,
+                    backgroundColor: ['#0d6efd', '#198754', '#dc3545', '#fd7e14', '#6f42c1']
+                }]
+            }
+        });
+
+        const pricedPlans = plans.filter(p => p.price_value);
+        const priceBuckets = {};
+        pricedPlans.forEach(p => {
+            const val = parseFloat(p.price_value);
+            const bucket = Math.floor(val / 20) * 20;
+            const label = bucket + '-' + (bucket + 20) + ' DT';
+            priceBuckets[label] = (priceBuckets[label] || 0) + 1;
+        });
+        new Chart(document.getElementById('priceChart'), {
+            type: 'bar',
+            data: {
+                labels: Object.keys(priceBuckets),
+                datasets: [{
+                    label: 'Nombre de forfaits',
+                    data: Object.values(priceBuckets),
+                    backgroundColor: '#0d6efd'
+                }]
+            },
+            options: { scales: { y: { beginAtZero: true } } }
+        });
+
+        let feedbackChart;
+        async function updateFeedbackChart() {
+            try {
+                const allVotes = await dbGetAll('votes');
+                const totalUp = allVotes.filter(v => v.voteType === 'up').length;
+                const totalDown = allVotes.filter(v => v.voteType === 'down').length;
+                const ctx = document.getElementById('feedbackChart');
+                if (feedbackChart) {
+                    feedbackChart.data.datasets[0].data = [totalUp, totalDown];
+                    feedbackChart.update();
+                } else {
+                    feedbackChart = new Chart(ctx, {
+                        type: 'doughnut',
+                        data: {
+                            labels: ['👍 Positifs', '👎 Negatifs'],
+                            datasets: [{
+                                data: [totalUp, totalDown],
+                                backgroundColor: ['#198754', '#dc3545'],
+                                borderWidth: 2
+                            }]
+                        },
+                        options: {
+                            responsive: true,
+                            plugins: { legend: { position: 'bottom' } }
+                        }
+                    });
+                }
+            } catch (err) {}
+        }
+
+        const catFilter = document.getElementById('categoryFilter');
+        catLabels.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c; opt.textContent = c;
+            catFilter.appendChild(opt);
+        });
+
+        async function renderOffers(filterText, category) {
+            filterText = filterText || '';
+            category = category || '';
+            const tbody = document.querySelector('#offersTable tbody');
+            tbody.innerHTML = '';
+
+            const filtered = offers.filter(o => {
+                const text = (o.title + ' ' + o.description + ' ' + o.advantages).toLowerCase();
+                return text.includes(filterText.toLowerCase()) && (!category || o.category === category);
+            });
+
+            for (const o of filtered) {
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${o.category}</td>
+                    <td>${o.subcategory}</td>
+                    <td><strong>${o.title}</strong></td>
+                    <td>${o.description.substring(0, 150)}${o.description.length > 150 ? '...' : ''}</td>
+                    <td>${o.advantages.substring(0, 200)}${o.advantages.length > 200 ? '...' : ''}</td>
+                    <td><a href="${o.url}" target="_blank">Voir</a></td>
+                    <td>${await getFeedbackHTML(o.offer_id)}</td>
+                `;
+                tbody.appendChild(tr);
+            }
+        }
+
+        async function renderPlans(filterText) {
+            filterText = filterText || '';
+            const tbody = document.querySelector('#plansTable tbody');
+            tbody.innerHTML = '';
+
+            const filtered = plans.filter(p => {
+                const text = (p.offer_title + ' ' + p.details + ' ' + p.price).toLowerCase();
+                return text.includes(filterText.toLowerCase());
+            });
+
+            for (let idx = 0; idx < filtered.length; idx++) {
+                const p = filtered[idx];
+                const planKey = p.offer_id + '_plan_' + idx;
+                const tr = document.createElement('tr');
+                tr.innerHTML = `
+                    <td>${p.offer_title}</td>
+                    <td>${p.category}</td>
+                    <td>${p.price}</td>
+                    <td>${p.voice}</td>
+                    <td>${p.data}</td>
+                    <td>${p.sms}</td>
+                    <td>${p.details}</td>
+                    <td>${await getFeedbackHTML(planKey)}</td>
+                `;
+                tbody.appendChild(tr);
+            }
+        }
+
+        document.getElementById('offerSearch').addEventListener('input', e => renderOffers(e.target.value, catFilter.value));
+        catFilter.addEventListener('change', e => renderOffers(document.getElementById('offerSearch').value, e.target.value));
+        document.getElementById('planSearch').addEventListener('input', e => renderPlans(e.target.value));
+
+        document.getElementById('authPassword').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') handleAuthSubmit();
+        });
+        document.getElementById('authConfirmPassword').addEventListener('keydown', function(e) {
+            if (e.key === 'Enter') handleAuthSubmit();
+        });
+
+        // ===== INITIALIZATION =====
+        async function init() {
+            try {
+                await initDB();
+                const hasSession = await checkExistingSession();
+                if (!hasSession) {
+                    document.getElementById('authModal').style.display = 'flex';
+                }
+                renderOffers();
+                renderPlans();
+                updateFeedbackSummary();
+                updateFeedbackChart();
+            } catch (err) {
+                showToast('Erreur dinitialisation de la base de donnees', 'error');
+            }
+        }
+
+        init();
+    </script>
+</body>
+</html>

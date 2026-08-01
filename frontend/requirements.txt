@@ -1,0 +1,38 @@
+# TounBot B2B Frontend Dependencies
+# Installation: npm install
+
+# ==================== CORE REACT ====================
+react@^18.2.0
+react-dom@^18.2.0
+react-router-dom@^6.8.1
+react-scripts@5.0.1
+
+# ==================== STATE MANAGEMENT ====================
+@testing-library/react@^13.4.0
+@testing-library/jest-dom@^5.16.5
+@testing-library/user-event@^13.5.0
+
+# ==================== HTTP CLIENT ====================
+axios@^1.3.4
+
+# ==================== UI COMPONENTS ====================
+lucide-react@^0.220.0
+
+# ==================== CHARTS & DATA VISUALIZATION ====================
+recharts@^2.5.0
+
+# ==================== STYLING ====================
+tailwindcss@^3.2.7
+clsx@^1.2.1
+
+# ==================== NOTIFICATIONS ====================
+react-hot-toast@^2.4.0
+
+# ==================== MARKDOWN ====================
+react-markdown@^8.0.6
+
+# ==================== ANIMATIONS ====================
+framer-motion@^10.2.4
+
+# ==================== UTILITIES ====================
+web-vitals@^2.1.4

@@ -1,0 +1,32 @@
+groups:
+  - name: tounbot-infrastructure
+    rules:
+      - alert: MonitoringTargetDown
+        expr: up{job=~"prometheus|node-exporter|cadvisor|nginx"} == 0
+        for: 2m
+        labels:
+          severity: critical
+          application: tounbot
+        annotations:
+          summary: "TounBot monitoring target is unavailable"
+          description: "{{ $labels.job }} / {{ $labels.instance }} has been down for more than 2 minutes."
+
+      - alert: HostDiskSpaceLow
+        expr: 100 * node_filesystem_avail_bytes{fstype!~"tmpfs|overlay"} / node_filesystem_size_bytes{fstype!~"tmpfs|overlay"} < 12
+        for: 10m
+        labels:
+          severity: warning
+          application: tounbot
+        annotations:
+          summary: "VPS disk space is low"
+          description: "Less than 12% disk space remains on {{ $labels.mountpoint }}."
+
+      - alert: HostMemoryPressure
+        expr: 100 * (1 - node_memory_MemAvailable_bytes / node_memory_MemTotal_bytes) > 90
+        for: 10m
+        labels:
+          severity: warning
+          application: tounbot
+        annotations:
+          summary: "VPS memory pressure"
+          description: "Memory usage has exceeded 90% for 10 minutes."

@@ -1,0 +1,204 @@
+@startuml
+!pragma layout smetana
+!include style.puml
+left to right direction
+hide circle
+hide empty members
+title Diagramme de classes métier de TounBot
+
+class Utilisateur {
+  - id : Integer
+  - nomUtilisateur : String
+  - email : String
+  - motDePasseHash : String
+  - rôle : RôleUtilisateur
+  - actif : Boolean
+  + authentifier(motDePasse) : Boolean
+  + possèdeRôle(rôle) : Boolean
+}
+
+class SessionUtilisateur {
+  - id : String
+  - langue : CodeLangue
+  - jetonCsrf : String
+  - expireÀ : DateTime
+  + renouveler() : void
+  + fermer() : void
+}
+
+class Conversation {
+  - id : UUID
+  - titre : String
+  - langue : CodeLangue
+  - intention : String
+  - urgence : String
+  - crééeÀ : DateTime
+  + renommer(titre) : void
+  + supprimer() : void
+}
+
+class MessageConversation {
+  - id : UUID
+  - rôle : RôleMessage
+  - contenu : Text
+  - latenceMs : Integer
+  - crééÀ : DateTime
+  + ajouterCitation(citation) : void
+  + enregistrerFeedback(feedback) : void
+}
+
+class FeedbackMessage {
+  - id : UUID
+  - catégorie : String
+  - note : Integer
+  - commentaire : Text
+  - crééÀ : DateTime
+  + valider() : Boolean
+}
+
+class Citation {
+  - id : UUID
+  - titre : String
+  - urlSource : URL
+  - extrait : Text
+  - canal : CanalRecherche
+  - score : Float
+  + justifie(réponse) : Boolean
+}
+
+class DocumentConnaissance {
+  - id : UUID
+  - identifiantOffre : String
+  - titre : String
+  - catégorie : String
+  - urlSource : URL
+  - empreinteContenu : String
+  - actif : Boolean
+  + calculerEmpreinte() : String
+  + désactiver() : void
+}
+
+class FragmentDocument {
+  - id : UUID
+  - section : String
+  - contenu : Text
+  - identifiantVecteur : String
+  - métadonnées : JSON
+  + indexer() : void
+  + calculerScore(requête) : Float
+}
+
+class ExécutionScraping {
+  - id : UUID
+  - statut : StatutExécution
+  - offresDécouvertes : Integer
+  - offresValides : Integer
+  - messageErreur : Text
+  + démarrer() : void
+  + validerRésultats() : Boolean
+  + relancer() : void
+}
+
+class ExecutionIngestion {
+  - id : UUID
+  - statut : StatutExécution
+  - nombreDocuments : Integer
+  - démarréeÀ : DateTime
+  - terminéeÀ : DateTime
+  + synchroniserMySQL() : void
+  + synchroniserQdrant() : void
+  + relancer() : void
+}
+
+class ExécutionÉvaluation {
+  - id : UUID
+  - nom : String
+  - statut : StatutExécution
+  - rappelÀ5 : Float
+  - exactitudeCitations : Float
+  - tauxRefusCorrect : Float
+  + exécuter() : void
+  + exporterCsv() : File
+}
+
+class CasÉvaluation {
+  - clé : String
+  - langue : CodeLangue
+  - question : Text
+  - réponseAttendue : Text
+  - répondable : Boolean
+  - réussi : Boolean
+  + évaluer(réponse) : RésultatÉvaluation
+}
+
+class QuestionSansReponse {
+  - id : UUID
+  - questionNormalisée : Text
+  - intention : String
+  - occurrences : Integer
+  - statut : StatutRevue
+  + affecter(administrateur) : void
+  + résoudre(document) : void
+}
+
+class TâcheAsynchrone {
+  - id : UUID
+  - file : String
+  - statut : StatutExécution
+  - progression : Integer
+  - propriétaireId : UUID
+  + démarrer() : void
+  + échouer(erreur) : void
+  + consulterÉtat() : JSON
+}
+
+class TranscriptionVocale {
+  - id : UUID
+  - texte : Text
+  - langueDétectée : CodeLangue
+  - duréeSecondes : Float
+  - confiance : Float
+  + transcrire(audio) : void
+  + confirmer(texteCorrigé) : MessageConversation
+}
+
+class SynthèseVocale {
+  - id : UUID
+  - langue : CodeLangue
+  - cheminAudio : String
+  - latenceMs : Integer
+  + générer(texte) : void
+  + supprimerAudio() : void
+}
+
+enum RôleUtilisateur {
+  VISITEUR
+  ADMINISTRATEUR
+}
+
+enum RôleMessage {
+  UTILISATEUR
+  ASSISTANT
+}
+
+Utilisateur "0..1" -- "0..*" SessionUtilisateur : ouvre >
+Utilisateur "0..1" -- "0..*" Conversation : possède >
+Conversation "1" *-- "1..*" MessageConversation : contient >
+MessageConversation "1" *-- "0..*" Citation : justifie >
+MessageConversation "1" -- "0..1" FeedbackMessage : reçoit >
+Citation "*" --> "1" FragmentDocument : référence >
+DocumentConnaissance "1" *-- "1..*" FragmentDocument : est découpé en >
+ExécutionScraping "1" --> "0..*" DocumentConnaissance : découvre >
+ExecutionIngestion "1" ..> "0..*" DocumentConnaissance : synchronise >
+ExécutionÉvaluation "1" *-- "1..*" CasÉvaluation : contient >
+CasÉvaluation "0..1" --> "0..1" QuestionSansReponse : crée >
+QuestionSansReponse "*" --> "0..1" DocumentConnaissance : résolue par >
+TâcheAsynchrone <|-- ExécutionScraping
+TâcheAsynchrone <|-- ExecutionIngestion
+TâcheAsynchrone <|-- ExécutionÉvaluation
+TâcheAsynchrone <|-- TranscriptionVocale
+MessageConversation "1" --> "0..1" TranscriptionVocale : provient de >
+MessageConversation "1" --> "0..1" SynthèseVocale : est vocalisé par >
+Utilisateur --> RôleUtilisateur
+MessageConversation --> RôleMessage
+@enduml

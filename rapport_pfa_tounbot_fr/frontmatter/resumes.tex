@@ -1,0 +1,16 @@
+\chapter*{Résumé}
+\addcontentsline{toc}{chapter}{Résumé}
+Ce projet présente la conception et la réalisation de \textbf{TounBot}, un assistant conversationnel intelligent destiné aux clients B2B de Tunisie Telecom. La solution permet à tout visiteur de dialoguer sans création de compte, en français, en arabe standard ou en arabe tunisien. Elle associe un modèle de langage fourni par Groq à un système de génération augmentée par recherche hybride. Les contenus officiels sont conservés dans MySQL, indexés lexicalement et représentés par des vecteurs multilingues dans Qdrant. La fusion des résultats améliore la pertinence tout en imposant des citations et un refus explicite lorsque les preuves sont insuffisantes.
+
+Une chaîne vocale locale complète l'expérience : faster-whisper transcrit les messages audio et XTTS-v2 synthétise les réponses sans dépendre d'une API TTS payante. Un espace d'administration protégé centralise les indicateurs, l'actualisation des connaissances, l'évaluation du RAG, les questions sans réponse et les retours utilisateurs. L'architecture repose sur React, Flask, Redis, Celery, MySQL, Qdrant et Docker Compose. Le déploiement sur un VPS derrière Nginx valide la faisabilité opérationnelle de l'approche.
+
+\textbf{Mots-clés :} assistant conversationnel, RAG, modèle de langage, recherche hybride, Qdrant, Whisper, synthèse vocale, Scrum, Tunisie Telecom.
+
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+This project presents the design and implementation of \textbf{TounBot}, an intelligent conversational assistant for Tunisia Telecom business customers. Any visitor can chat without creating an account, in French, Modern Standard Arabic, or Tunisian Arabic. The solution combines a Groq-hosted large language model with hybrid retrieval-augmented generation. Official content remains in MySQL, while multilingual vectors are stored in Qdrant. Retrieval fusion, evidence thresholds, citations, and explicit refusal rules reduce unsupported answers.
+
+A local voice pipeline uses faster-whisper for speech recognition and XTTS-v2 for speech synthesis. A protected administration workspace manages knowledge refresh, RAG evaluation, unanswered questions, feedback, and operational indicators. React, Flask, Redis, Celery, MySQL, Qdrant, Docker Compose, and Nginx form the technical foundation.
+
+\textbf{Keywords:} conversational assistant, RAG, large language model, hybrid retrieval, Whisper, text-to-speech, Scrum.
+\clearpage

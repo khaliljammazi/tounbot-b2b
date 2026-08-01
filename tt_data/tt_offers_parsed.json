@@ -1,0 +1,1508 @@
+[
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/advanced-solutions/iaas/acs/",
+    "category": "Advanced Solutions",
+    "subcategory": "Iaas",
+    "sub_subcategory": "Acs",
+    "title": "Advanced Cloud Services",
+    "slogan": "",
+    "description": "Des solutions de Cloud computing de type IaaS (Infrastructure as a Service) Flexibles, évolutives et personnalisables qui permettent aux Entreprises de louer une infrastructure Informatique telle que Serveurs Virtuels, machines Virtuelles (VM), Stockage et Systèmes d’exploitation, afin de répondre à leurs exigences élevées de performance et de sécurité.",
+    "advantages": [
+      "Economie des couts : évitez le coût et la complexité liés à l'achat et à la gestion de serveurs physiques et d'infrastructures.",
+      "Evolutivité & Flexibilité : Ajoutez et supprimez des ressources selon votre besoin et ne payez que ce que vous avez consommé.",
+      "Pérennité : Minimisez la perte de vos données et accédez à la haute disponibilité, la continuité et la reprise des activités après un sinistre.",
+      "Sécurité : profitez de la sécurité des informations et transactions sensibles grâce au cryptage et compression de données.",
+      "Service managé : concentrez-vous sur votre activité principale et externalisez la gestion de vos infrastructures pour gagner du temps et progresser."
+    ],
+    "plans": [],
+    "extra_options": [
+      "Economie des couts : évitez le coût et la complexité liés à l'achat et à la gestion de serveurs physiques et d'infrastructures.",
+      "Evolutivité & Flexibilité : Ajoutez et supprimez des ressources selon votre besoin et ne payez que ce que vous avez consommé.",
+      "Pérennité : Minimisez la perte de vos données et accédez à la haute disponibilité, la continuité et la reprise des activités après un sinistre.",
+      "Sécurité : profitez de la sécurité des informations et transactions sensibles grâce au cryptage et compression de données.",
+      "Service managé : concentrez-vous sur votre activité principale et externalisez la gestion de vos infrastructures pour gagner du temps et progresser.",
+      "Des frais initiaux facturés one shot liés à la création et/ou migration de ressources.",
+      "Frais mensuels par type de licence, services (support, service managé, sécurité), ressources et Bande Passante."
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/advanced-solutions/iaas/cloudvdc/",
+    "category": "Advanced Solutions",
+    "subcategory": "Iaas",
+    "sub_subcategory": "Cloudvdc",
+    "title": "Cloud VDC",
+    "slogan": "",
+    "description": "Le VDC est un Datacenter virtuel sous forme de ressources virtuelles composées de capacité de calcul, de mémoire, d'espace de stockage, de Virtual Private Cloud et de Virtuel Firewall.",
+    "advantages": [
+      "Le VDC est un Datacenter virtuel sous forme de ressources virtuelles composées de capacité de calcul, de mémoire, d'espace de stockage, de Virtual Private Cloud et de Virtuel Firewall.",
+      "Offre hautement sécurisée : avec plusieurs niveaux de sécurité proposés (Le VPC « Virtual private cloud » /Le VFW « Virtuelle Firewall » /Le Groupe de Sécurité)",
+      "Donner le contrôle au client : Les solutions de Virtual Data Center permettent aux entreprises de migrer au Cloud sans avoir à investir dans des infrastructures.",
+      "Permettre plus d'agilité dans la gestion des ressources : l'administrateur peut créer des instances virtuelles en fonction des usages et provisionner autant de machines virtuelles qu'il souhaite tant qu'il reste dans son pool de ressources.",
+      "Adapter les règles de sécurité aux besoins de l'entreprise : l'administrateur peu répondre avec agilité à toutes les demandes et également s'engager sur la localisation des données.",
+      "Solutions clé en main packagées et facturées selon un forfait",
+      "Contrôler son infrastructure sans investir : bénéficier de tous les avantages d'un propriétaire infrastructure Cloud Privé sans avoir à réaliser les investissements conséquents que représentent les équipements physiques et les couches logicielles.",
+      "Bénéficier des ressources personnalisables : le client peut personnaliser ces ressources conformément à son besoin pour créer des (Machines Virtuelles VMs, VPCs, réseaux, etc.).",
+      "Maitrise les dépenses : grâce au forfait établit à l'avance les dépenses sont maitrisées contrairement au pay per use qui fait courir le risque d'une envolée des frais en cas d'usage non contrôlé.",
+      "Gérer un catalogue de services à destination des clients, prestataires et collaborateurs : En créant leurs propres catalogues de servies à destination de leurs organisations internes ou de leurs clients et les opérer eux-mêmes."
+    ],
+    "plans": [],
+    "extra_options": [
+      "Offre hautement sécurisée : avec plusieurs niveaux de sécurité proposés (Le VPC « Virtual private cloud » /Le VFW « Virtuelle Firewall » /Le Groupe de Sécurité)",
+      "Donner le contrôle au client : Les solutions de Virtual Data Center permettent aux entreprises de migrer au Cloud sans avoir à investir dans des infrastructures.",
+      "Permettre plus d'agilité dans la gestion des ressources : l'administrateur peut créer des instances virtuelles en fonction des usages et provisionner autant de machines virtuelles qu'il souhaite tant qu'il reste dans son pool de ressources.",
+      "Adapter les règles de sécurité aux besoins de l'entreprise : l'administrateur peu répondre avec agilité à toutes les demandes et également s'engager sur la localisation des données.",
+      "Solutions clé en main packagées et facturées selon un forfait",
+      "Contrôler son infrastructure sans investir : bénéficier de tous les avantages d'un propriétaire infrastructure Cloud Privé sans avoir à réaliser les investissements conséquents que représentent les équipements physiques et les couches logicielles.",
+      "Bénéficier des ressources personnalisables : le client peut personnaliser ces ressources conformément à son besoin pour créer des (Machines Virtuelles VMs, VPCs, réseaux, etc.).",
+      "Maitrise les dépenses : grâce au forfait établit à l'avance les dépenses sont maitrisées contrairement au pay per use qui fait courir le risque d'une envolée des frais en cas d'usage non contrôlé.",
+      "Gérer un catalogue de services à destination des clients, prestataires et collaborateurs : En créant leurs propres catalogues de servies à destination de leurs organisations internes ou de leurs clients et les opérer eux-mêmes."
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/advanced-solutions/iaas/housing/",
+    "category": "Advanced Solutions",
+    "subcategory": "Iaas",
+    "sub_subcategory": "Housing",
+    "title": "Housing",
+    "slogan": "",
+    "description": "Le Housing est une offre d'hébergement qui consiste à louer des baies (dédiées ou mutualisées) pour l'installation des équipements clients.",
+    "advantages": [
+      "Le Housing est une offre d'hébergement qui consiste à louer des baies (dédiées ou mutualisées) pour l'installation des équipements clients.",
+      "Un Espace d'hébergement des équipements et qui peut être sous forme de Baie mutualisée, de Baie dédiée dans un espace mutualisée ou dédié selon le besoin du client.",
+      "@IP incluse selon l'offre",
+      "Bande Passante incluse",
+      "Connectivité supérieure qui peut atteindre les 2Gb/s",
+      "Bénéficier d'un hébergement de qualité, dans une infrastructure sécurisée.",
+      "Bénéficier d'une offre utilisant une technologie de pointe.",
+      "Disposer d'une solution simple et évolutive.",
+      "Réduire les coûts de stockage, de maintenance et d'administration des systèmes IT.",
+      "La garantie d'un accès fiable et performant."
+    ],
+    "plans": [],
+    "extra_options": [
+      "Un Espace d'hébergement des équipements et qui peut être sous forme de Baie mutualisée, de Baie dédiée dans un espace mutualisée ou dédié selon le besoin du client.",
+      "@IP incluse selon l'offre",
+      "Bande Passante incluse",
+      "Connectivité supérieure qui peut atteindre les 2Gb/s",
+      "Bénéficier d'un hébergement de qualité, dans une infrastructure sécurisée.",
+      "Bénéficier d'une offre utilisant une technologie de pointe.",
+      "Disposer d'une solution simple et évolutive.",
+      "Réduire les coûts de stockage, de maintenance et d'administration des systèmes IT.",
+      "La garantie d'un accès fiable et performant."
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/advanced-solutions/saas/easysaff/",
+    "category": "Advanced Solutions",
+    "subcategory": "Saas",
+    "sub_subcategory": "Easysaff",
+    "title": "Easy Saff",
+    "slogan": "",
+    "description": "Easy saff by TT est une solution de gestion de file d’attente et de prise de rendez-vous à distance qui permet aux entreprises de contrôler l’activité de leurs services clientèle et de digitaliser leurs parcours client à travers une interface de gestion dédiée.",
+    "advantages": [
+      "• Plus de visibilité pour la prise de décision : à travers les statistiques journalières par type de service vendu et par agent...",
+      "• Plus de productivité : à travers le contrôle de la performance, productivité et disponibilité du staff en service.",
+      "• Expérience client Améliorée : à travers la diminution de l’encombrement des salles d’attente qui permet aux clients d’attendre moins, de rejoindre la file d’attente à distance et de laisser leurs feedbacks sur la qualité du service reçu via une application mobile « easysaff by TT »",
+      "• Contribue à la digitalisation : des process des services d’accueil"
+    ],
+    "plans": [],
+    "extra_options": []
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/advanced-solutions/saas/microsoftoffice365/",
+    "category": "Advanced Solutions",
+    "subcategory": "Saas",
+    "sub_subcategory": "Microsoftoffice365",
+    "title": "Microsoft Office 365",
+    "slogan": "",
+    "description": "Microsoft Office 365 allie les versions en ligne des outils de communication et de collaboration avec la dernière version de Microsoft Office. Office 365 est conçu pour répondre aux besoins des entreprises de toutes tailles et leur permettre de gagner du temps, d'économiser de l'argent et de libérer de précieuses ressources.",
+    "advantages": [
+      "Microsoft Office 365 allie les versions en ligne des outils de communication et de collaboration avec la dernière version de Microsoft Office. Office 365 est conçu pour répondre aux besoins des entreprises de toutes tailles et leur permettre de gagner du temps, d'économiser de l'argent et de libérer de précieuses ressources.",
+      "La suite Office peut-être installée sur plusieurs appareils (PC/Mac, Smartphones, Tablettes...) et permet le travail en mode déconnecté.",
+      "La synchronisation des documents avec le compte Office 365 dans le Cloud est effectuée dès le rétablissement de la connexion.",
+      "Office 365 propose une panoplie des solutions software qui répond à tous les besoins Entreprise :",
+      "Toutes les fonctionnalités de Business Essentials et Business intégrées dans une seule offre :",
+      "Toutes les fonctionnalités de ProPlus et E1 ainsi que la conformité des outils, de la protection de l'information, et l'intégration de la messagerie vocale",
+      "Les réunions d'affaires et des capacités vocales",
+      "La souscription à l'offre Office 365 se fait à travers :",
+      "Messagerie électronique avec une boîte aux lettres de 50 Go",
+      "1 To d'espace pour le stockage et le partage des fichiers",
+      "Vidéoconférence HD",
+      "Office Online",
+      "Outlook (messagerie électronique professionnelle non incluse)",
+      "Logiciels Office complets installés sur PC/Mac",
+      "Logiciels Office sur les tablettes et téléphones",
+      "Suite Office complète sur PC/Mac avec des applications pour les téléphones et tablettes",
+      "Messagerie électronique non incluse",
+      "Self-service BI sur Excel",
+      "Logiciels Office en ligne",
+      "Sites d'équipe",
+      "Stockage de courriel illimité pour les archives sur place",
+      "e-mail avancée avec l'archivage et la conservation légale",
+      "Centre Unifie de Discovery",
+      "La gestion des droits, la prévention des pertes de données, et le chiffrement",
+      "Prise en charge de la messagerie vocale Hébergé",
+      "Conférence PSTN pour assister aux réunions Skype de partout",
+      "Gestion des appels basée sur le Cloud avec l'option d'ajouter des appels PSTN",
+      "Analyse avancée avec Power BI et Delve Analytics",
+      "eDiscovery avancée sur place",
+      "Sécurité avancée avec protection contre les menaces avancées et Lockbox client",
+      "Accès à la messagerie, aux contacts, aux calendriers et aux documents, depuis presque n'importe quel appareil",
+      "Collaboration simple et sécurisée entre collègues et partenaires",
+      "Fonctionnalités avancées, notamment : support technique, disponibilité 99,9%, réplication des données, récupération d'urgence, système de sécurité performant et politique stricte de confidentialité",
+      "Solutions complètes incluant des applications de bureautique et des solutions de communication et de collaboration (messagerie électronique, messagerie instantanée, messagerie vocale, conférence audio/vidéo et conférences virtuelles, portails intranet et extranet), et un site Web externe",
+      "Abonnement par utilisateur, paiement annuel ou mensuel, pour apporter flexibilité et prévisibilité à l'entreprise",
+      "Mobilité : Accès à la messagerie, aux contacts, aux calendriers et aux documents, depuis n'importe quel appareil et n'importe quel lieu de travail ;",
+      "Facilité d'utilisation : tout le paramétrage se fait depuis une seule console d'administration de paramétrage, pas de formation supplémentaire nécessaire pour les utilisateurs ;",
+      "Mises à jour des solutions software incluses dans l'offre.",
+      "La Direction Marché Entreprises",
+      "Les Espaces Entreprises"
+    ],
+    "plans": [],
+    "extra_options": [
+      "Messagerie électronique avec une boîte aux lettres de 50 Go",
+      "1 To d'espace pour le stockage et le partage des fichiers",
+      "Vidéoconférence HD",
+      "Office Online",
+      "Outlook (messagerie électronique professionnelle non incluse)",
+      "Logiciels Office complets installés sur PC/Mac",
+      "Logiciels Office sur les tablettes et téléphones",
+      "Suite Office complète sur PC/Mac avec des applications pour les téléphones et tablettes",
+      "Messagerie électronique non incluse",
+      "Self-service BI sur Excel",
+      "Logiciels Office en ligne",
+      "Sites d'équipe",
+      "Stockage de courriel illimité pour les archives sur place",
+      "e-mail avancée avec l'archivage et la conservation légale",
+      "Centre Unifie de Discovery",
+      "La gestion des droits, la prévention des pertes de données, et le chiffrement",
+      "Prise en charge de la messagerie vocale Hébergé",
+      "Conférence PSTN pour assister aux réunions Skype de partout",
+      "Gestion des appels basée sur le Cloud avec l'option d'ajouter des appels PSTN",
+      "Analyse avancée avec Power BI et Delve Analytics",
+      "eDiscovery avancée sur place",
+      "Sécurité avancée avec protection contre les menaces avancées et Lockbox client",
+      "Accès à la messagerie, aux contacts, aux calendriers et aux documents, depuis presque n'importe quel appareil",
+      "Collaboration simple et sécurisée entre collègues et partenaires",
+      "Fonctionnalités avancées, notamment : support technique, disponibilité 99,9%, réplication des données, récupération d'urgence, système de sécurité performant et politique stricte de confidentialité",
+      "Solutions complètes incluant des applications de bureautique et des solutions de communication et de collaboration (messagerie électronique, messagerie instantanée, messagerie vocale, conférence audio/vidéo et conférences virtuelles, portails intranet et extranet), et un site Web externe",
+      "Abonnement par utilisateur, paiement annuel ou mensuel, pour apporter flexibilité et prévisibilité à l'entreprise",
+      "Mobilité : Accès à la messagerie, aux contacts, aux calendriers et aux documents, depuis n'importe quel appareil et n'importe quel lieu de travail ;",
+      "Facilité d'utilisation : tout le paramétrage se fait depuis une seule console d'administration de paramétrage, pas de formation supplémentaire nécessaire pour les utilisateurs ;",
+      "Mises à jour des solutions software incluses dans l'offre.",
+      "La Direction Marché Entreprises",
+      "Les Espaces Entreprises"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/advanced-solutions/securite/antiddos/",
+    "category": "Advanced Solutions",
+    "subcategory": "Securite",
+    "sub_subcategory": "Antiddos",
+    "title": "Anti DDOS",
+    "slogan": "",
+    "description": "Une attaque par déni de service distribué (DDoS) vise à saturer la bande passante, les infrastructures et les applications métier de votre entreprise par un trafic illégitime ayant pour but de dégrader vos services ou à les mettre complètement hors ligne.",
+    "advantages": [],
+    "plans": [],
+    "extra_options": [
+      "Protection maîtrisée end to end de vos adresses IP contre tous types d’attaque DDoS qui peuvent paralyser votre activité.",
+      "Détection proactive et permanente des attaques DDoS quel que soit le volume de l’attaque",
+      "Mitigation rapide du trafic malveillant",
+      "Rapports périodiques et post attaque standards ou personnalisés détaillant le trafic, les attaques DDOS détectées et les évènements de mitigation déclenchés.",
+      "Accès à une interface de suivi en temps réel du trafic",
+      "Option de mitigation applicative et 100% sur-mesure",
+      "Accompagnement par nos experts pour adapter les règles de sécurisation à l’environnement de votre entreprise"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/data-internet/internet/box5gttpro/",
+    "category": "Business Solutions",
+    "subcategory": "Data Internet",
+    "sub_subcategory": "Internet",
+    "title": "Box 5GTT Pro",
+    "slogan": "",
+    "description": "Vous avez besoin d’une solution très haut débit sans fil et rapide à déployer, Tunisie Telecom vous propose la solution «Box 5GTT Pro » pour assurer la continuité de vos usages professionnels et l’accès à vos applications en toute sécurité et avec une latence faible.",
+    "advantages": [
+      "Rapidité et simplicité de déploiement : Profitez d’une installation rapide et simple en mode Plug & Play avec une connexion immédiate ;",
+      "Haute performance : Grâce à la 5G, la BOX 5GTT vous permet de bénéficier d’une expérience améliorée via des débits allant à 100 Mb/s et une latence faible.",
+      "Gestion simple : Bénéficiez d’une interface de Gestion très détaillée permettant la configuration et la gestion de votre Box, ainsi que la vérification de la qualité des services Internet",
+      "Accès aux applications : Rendez vos équipements, serveurs ou applications accessibles à distance d’une manière sécurisée et continue avec l’option IP fixe."
+    ],
+    "plans": [],
+    "extra_options": [
+      "Rapidité et simplicité de déploiement : Profitez d’une installation rapide et simple en mode Plug & Play avec une connexion immédiate ;",
+      "Haute performance : Grâce à la 5G, la BOX 5GTT vous permet de bénéficier d’une expérience améliorée via des débits allant à 100 Mb/s et une latence faible.",
+      "Gestion simple : Bénéficiez d’une interface de Gestion très détaillée permettant la configuration et la gestion de votre Box, ainsi que la vérification de la qualité des services Internet",
+      "Accès aux applications : Rendez vos équipements, serveurs ou applications accessibles à distance d’une manière sécurisée et continue avec l’option IP fixe."
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/data-internet/internet/fastlink/",
+    "category": "Business Solutions",
+    "subcategory": "Data Internet",
+    "sub_subcategory": "Internet",
+    "title": "FAST LINK",
+    "slogan": "",
+    "description": "L’offre Fast Link est une offre d’accès Internet sur fibre optique qui permet aux clients Entreprise de bénéficier d’une connexion très haut débit allant de 30 Mb/s jusqu’à 1 Gb/s ainsi que des services professionnels tels que l’adresse IP Fixe.",
+    "advantages": [
+      "Très haut débit pouvant atteindre 1000 Mb/s ;",
+      "Une large gamme de débits ajustée à tous les besoins ;",
+      "Connexion sécurisée et fiable grâce aux caractéristiques de la fibre optique ;",
+      "Equipement d’extrémité fourni et géré par TUNISIE TELECOM.",
+      "Un vis-à-vis unique : Tunisie Telecom est le seul interlocuteur du client;",
+      "Edition d’une seule facture : le client reçoit une seule facture englobant les frais relatifs à l’accès FO internet et des services internet;",
+      "Offre complète : l’offre Guichet uniqueTT est une offre «Tout en Un » couvrant l’accès Fast Link ainsi que les services internet."
+    ],
+    "plans": [],
+    "extra_options": [
+      "Très haut débit pouvant atteindre 1000 Mb/s ;",
+      "Une large gamme de débits ajustée à tous les besoins ;",
+      "Connexion sécurisée et fiable grâce aux caractéristiques de la fibre optique ;",
+      "Equipement d’extrémité fourni et géré par TUNISIE TELECOM.",
+      "Un vis-à-vis unique : Tunisie Telecom est le seul interlocuteur du client;",
+      "Edition d’une seule facture : le client reçoit une seule facture englobant les frais relatifs à l’accès FO internet et des services internet;",
+      "Offre complète : l’offre Guichet uniqueTT est une offre «Tout en Un » couvrant l’accès Fast Link ainsi que les services internet.",
+      "Un centre d’appel Entreprise disponible 7j/7 ;",
+      "Des responsables grands comptes hautement qualifiés;",
+      "Des ingénieurs Technico-commerciaux pour assister les clients à la détermination précise de leurs besoins et le dimensionnement du réseau."
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/data-internet/internet/oneconnect/",
+    "category": "Business Solutions",
+    "subcategory": "Data Internet",
+    "sub_subcategory": "Internet",
+    "title": "One Connect",
+    "slogan": "",
+    "description": "Découvrez la notion du Forfait Global avec notre nouvelle offre « One Connect » et profitez de plusieurs forfaits internet mobile avec une flexibilité et une autonomie dans la gestion de votre flotte.",
+    "advantages": [
+      "Une flexibilité professionnelle permettant une meilleure qualité du travail à distance et embarquant l’entreprise dans une nouvelle ère de modernisation.",
+      "Une amélioration et une digitalisation du parcours clients adaptées à ses besoins",
+      "Gain du temps en achetant en gros un volume Data convenu au lieu d’effectuer plusieurs achats ce qui permet d'assurer la continuité du travail tout en gardant la joignabilité et l'accès aux outils du travail.",
+      "Une tarification avantageuse qui permet au client une maîtrise du budget et une réduction des coûts"
+    ],
+    "plans": [],
+    "extra_options": []
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/data-internet/internet/rapidopro/",
+    "category": "Business Solutions",
+    "subcategory": "Data Internet",
+    "sub_subcategory": "Internet",
+    "title": "Rapido Pro",
+    "slogan": "",
+    "description": "L’offre Rapido Pro permet aux clients Entreprise de bénéficier de :",
+    "advantages": [
+      "Un accès très haut débit pour échanger les données plus rapidement et plus efficacement.",
+      "Une large gamme de débit et de services professionnels adaptés à l'évolution de vos besoins et de vos activités.",
+      "Un vis-à-vis unique pour la souscription et la gestion de votre abonnement",
+      "Une tarification mensuelle forfaitaire.",
+      "La durée de l'engagement de l'offre Rapido Pro est 24 mois.",
+      "La souscription à l'offre Rapido Pro se fait à travers :",
+      "La Direction Marché Entreprises ;",
+      "Les Espaces Entreprises ;",
+      "Les Espaces TT"
+    ],
+    "plans": [],
+    "extra_options": [
+      "Un accès Internet très haut débit pouvant atteindre 1 Gb/s ;",
+      "Un forfait de communication VoIP en option vers tous les réseaux nationaux ;",
+      "Une large gamme de services Internet : Adresse IP, l’hébergement, nom de domaine ….",
+      "La Direction Marché Entreprises ;",
+      "Les Espaces Entreprises ;",
+      "Les Espaces TT"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/data-internet/international/vpninternational/",
+    "category": "Business Solutions",
+    "subcategory": "Data Internet",
+    "sub_subcategory": "International",
+    "title": "VPN International",
+    "slogan": "",
+    "description": "La solution VPN International permet de relier un (ou plusieurs) site(s) localisé(s) à l’étranger au réseau MPLS de Tunisie Telecom ou de relier un (ou plusieurs) site(s) localisé(s) en Tunisie à un VPN à l’étranger",
+    "advantages": [
+      "La solution VPN International permet de relier un (ou plusieurs) site(s) localisé(s) à l’étranger au réseau MPLS de Tunisie Telecom ou de relier un (ou plusieurs) site(s) localisé(s) en Tunisie à un VPN à l’étranger",
+      "La structure tarifaire de l’offre VPN INTERNATIONAL est composée de :",
+      "La souscription à l’offre VPN INTERNATIONAL se fait à travers la Direction Marché Entreprises :",
+      "Un service sécurisé : VPN International vous offre la possibilité de créer un réseau entreprise virtuel totalement sécurisé ;",
+      "Gestion optimisée du trafic : séparation des trafics (Voix, data, vidéo…) et priorisation des flux ;",
+      "Gestion de la qualité de service : attribution de classes de services aux applications (4 classes de service) ;",
+      "Solution managée : TUNISIE TELECOM gère et supervise à distance l’ensemble des CPE",
+      "Accès Haut Débit : Tunisie Telecom met à votre disposition une large gamme de débit selon votre besoin.",
+      "Réseau MPLS Fiable et sécurisé : vous pouvez raccorder un ou plusieurs sites à l’étranger au réseau MPLS de Tunisie Telecom, ce qui implique l’extension de votre VPN National à l’étranger via les partenaires de Tunisie Telecom.",
+      "Un seul Interlocuteur :Tunisie Telecom sera votre seul vis-à-vis",
+      "Option Multi VRF : vous permet d’accéder à plusieurs VRF nationaux et internationaux simultanément.",
+      "Frais de raccordement : payables une seule fois et dépendent du type d’accès choisi.",
+      "Redevances mensuelles : dépendent du type d’accès et du type de prise choisis.",
+      "Des responsables grands comptes hautement qualifiés sont à votre écoute.",
+      "Des ingénieurs Technico-commerciaux sont à votre disposition pour vous conseiller.",
+      "Un centre d’appels Entreprises dédié 24 h/24 et 7j/7 est à votre disposition pour vous apporter l’assistance nécessaire."
+    ],
+    "plans": [],
+    "extra_options": [
+      "Un service sécurisé : VPN International vous offre la possibilité de créer un réseau entreprise virtuel totalement sécurisé ;",
+      "Gestion optimisée du trafic : séparation des trafics (Voix, data, vidéo…) et priorisation des flux ;",
+      "Gestion de la qualité de service : attribution de classes de services aux applications (4 classes de service) ;",
+      "Solution managée : TUNISIE TELECOM gère et supervise à distance l’ensemble des CPE",
+      "Accès Haut Débit : Tunisie Telecom met à votre disposition une large gamme de débit selon votre besoin.",
+      "Réseau MPLS Fiable et sécurisé : vous pouvez raccorder un ou plusieurs sites à l’étranger au réseau MPLS de Tunisie Telecom, ce qui implique l’extension de votre VPN National à l’étranger via les partenaires de Tunisie Telecom.",
+      "Un seul Interlocuteur :Tunisie Telecom sera votre seul vis-à-vis",
+      "Option Multi VRF : vous permet d’accéder à plusieurs VRF nationaux et internationaux simultanément.",
+      "Frais de raccordement : payables une seule fois et dépendent du type d’accès choisi.",
+      "Redevances mensuelles : dépendent du type d’accès et du type de prise choisis.",
+      "Des responsables grands comptes hautement qualifiés sont à votre écoute.",
+      "Des ingénieurs Technico-commerciaux sont à votre disposition pour vous conseiller.",
+      "Un centre d’appels Entreprises dédié 24 h/24 et 7j/7 est à votre disposition pour vous apporter l’assistance nécessaire."
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/data-internet/reseaux/vpnnational/",
+    "category": "Business Solutions",
+    "subcategory": "Data Internet",
+    "sub_subcategory": "Reseaux",
+    "title": "VPN National",
+    "slogan": "",
+    "description": "L’offre VPN National est une solution destinée aux entreprises multi-sites qui souhaitent se doter d’un réseau privé virtuel IP souple, sécurisé et performant pour interconnecter leurs sites distants situés en Tunisie. Ce service s’appuie sur un réseau IP sur MPLS de nouvelle génération.",
+    "advantages": [
+      "L’offre VPN National est une solution destinée aux entreprises multi-sites qui souhaitent se doter d’un réseau privé virtuel IP souple, sécurisé et performant pour interconnecter leurs sites distants situés en Tunisie. Ce service s’appuie sur un réseau IP sur MPLS de nouvelle génération.",
+      "La structure tarifaire de l’offre VPN NATIONAL est composée de :",
+      "La souscription à l’offre VPN NATIONAL se fait à travers la Direction Marché Entreprises :",
+      "Un service sécurisé : VPN National vous offre la possibilité de créer un réseau entreprise virtuel totalement sécurisé ;",
+      "Gestion optimisée du trafic : séparation des trafics (Voix, data, vidéo…) et priorisation des flux ;",
+      "Gestion de la qualité de service : attribution de classes de services aux applications (4 classes de service) ;",
+      "Accès clients maillés : Visibilité Any to Any ;",
+      "Solution managée : TUNISIE TELECOM met en œuvre le réseau, gère et supervise à distance l’ensemble des CPE",
+      "Outil de Monitoring : Tunisie Telecom met votre disposition un outil de monitoring qui vous permet d’analyser les performances de vos réseaux VPN (WAN et CPE) et de générer des statistiques chiffrées et des Graphiques d’une façon journalière, hebdomadaire, Mensuelle, etc.",
+      "Une large gamme d’accès : Tunisie Telecom met à votre disposition et selon votre besoin une multitude d’accès filaire (xDSL), fibre optique, Radio (FH& VSAT) et Mobile (4G) avec des débits pouvant atteindre 1Gb/s.",
+      "Maîtrise des coûts : VPN NATIONAL est une solution convergente qui permet à l’entreprise d’optimiser l’ensemble des coûts relatifs à son réseau.",
+      "Vis-à-vis unique : TUNISIE TELECOM accompagne de bout en bout l’entreprise de la conception de la solution jusqu’au déploiement et gestion du réseau.",
+      "Frais de raccordement : Payables une seule fois et dépendent du type d’accès choisi (Filaire, Fibre Optique).",
+      "Redevances mensuelles : dépendent du débit associé, du type d’accès et de prise choisis (Gold ou Platinium).",
+      "Des responsables grands comptes hautement qualifiés sont à votre écoute.",
+      "Des ingénieurs Technico-commerciaux sont à votre disposition pour vous conseiller",
+      "Un centre d’appels Entreprises dédié 24 h/24 et 7j/7 est à votre disposition pour vous apporter l’assistance nécessaire."
+    ],
+    "plans": [],
+    "extra_options": [
+      "Un service sécurisé : VPN National vous offre la possibilité de créer un réseau entreprise virtuel totalement sécurisé ;",
+      "Gestion optimisée du trafic : séparation des trafics (Voix, data, vidéo…) et priorisation des flux ;",
+      "Gestion de la qualité de service : attribution de classes de services aux applications (4 classes de service) ;",
+      "Accès clients maillés : Visibilité Any to Any ;",
+      "Solution managée : TUNISIE TELECOM met en œuvre le réseau, gère et supervise à distance l’ensemble des CPE",
+      "Outil de Monitoring : Tunisie Telecom met votre disposition un outil de monitoring qui vous permet d’analyser les performances de vos réseaux VPN (WAN et CPE) et de générer des statistiques chiffrées et des Graphiques d’une façon journalière, hebdomadaire, Mensuelle, etc.",
+      "Une large gamme d’accès : Tunisie Telecom met à votre disposition et selon votre besoin une multitude d’accès filaire (xDSL), fibre optique, Radio (FH& VSAT) et Mobile (4G) avec des débits pouvant atteindre 1Gb/s.",
+      "Maîtrise des coûts : VPN NATIONAL est une solution convergente qui permet à l’entreprise d’optimiser l’ensemble des coûts relatifs à son réseau.",
+      "Vis-à-vis unique : TUNISIE TELECOM accompagne de bout en bout l’entreprise de la conception de la solution jusqu’au déploiement et gestion du réseau.",
+      "Frais de raccordement : Payables une seule fois et dépendent du type d’accès choisi (Filaire, Fibre Optique).",
+      "Redevances mensuelles : dépendent du débit associé, du type d’accès et de prise choisis (Gold ou Platinium).",
+      "Des responsables grands comptes hautement qualifiés sont à votre écoute.",
+      "Des ingénieurs Technico-commerciaux sont à votre disposition pour vous conseiller",
+      "Un centre d’appels Entreprises dédié 24 h/24 et 7j/7 est à votre disposition pour vous apporter l’assistance nécessaire."
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/fixe/professionnel/cloudpbx/",
+    "category": "Business Solutions",
+    "subcategory": "Fixe",
+    "sub_subcategory": "Professionnel",
+    "title": "Cloud PBX",
+    "slogan": "",
+    "description": "Solution de communication en mode voix sur IP et clé en main qui permet à l'entreprise de bénéficier de tous les avantages et de toutes les fonctionnalités d'un IPBX local sans les coûts et les soucis que peuvent impliquer l'achat et la gestion d'un serveur de communication par l'entreprise.",
+    "advantages": [
+      "Solution de communication en mode voix sur IP et clé en main qui permet à l'entreprise de bénéficier de tous les avantages et de toutes les fonctionnalités d'un IPBX local sans les coûts et les soucis que peuvent impliquer l'achat et la gestion d'un serveur de communication par l'entreprise.",
+      "Bénéficier de toutes les fonctionnalités d'un IPBX : SVI, Renvoi d'appels, confcall….",
+      "Gratuité des frais d’activation",
+      "Gratuité des communications internes de l'entreprise",
+      "Rapidité de la mise en place de la solution",
+      "Interface de gestion fournie BÉNÉFICES CLIENT :",
+      "Economie sur les couts",
+      "Elimine les frontières de son bureau",
+      "avoir une meilleure visibilité sur toutes les communications internes et externe de son entreprise",
+      "Avoir une solution évolutive",
+      "Avoir une solution facile à utiliser"
+    ],
+    "plans": [],
+    "extra_options": [
+      "Bénéficier de toutes les fonctionnalités d'un IPBX : SVI, Renvoi d'appels, confcall….",
+      "Gratuité des frais d’activation",
+      "Gratuité des communications internes de l'entreprise",
+      "Rapidité de la mise en place de la solution",
+      "Interface de gestion fournie BÉNÉFICES CLIENT :",
+      "Economie sur les couts",
+      "Elimine les frontières de son bureau",
+      "avoir une meilleure visibilité sur toutes les communications internes et externe de son entreprise",
+      "Avoir une solution évolutive",
+      "Avoir une solution facile à utiliser"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/fixe/corporate/forfaitpartage/",
+    "category": "Business Solutions",
+    "subcategory": "Fixe",
+    "sub_subcategory": "Corporate",
+    "title": "Forfait partagé",
+    "slogan": "",
+    "description": "L’offre «FORFAITS PARTAGES» est une gamme de forfaits fixe permettant de bénéficier de volumes d’heures de communications valables vers tous les réseaux nationaux et pouvant être partagées entre les lignes fixes souscrites à l’offre.",
+    "advantages": [
+      "L’offre «FORFAITS PARTAGES» est une gamme de forfaits fixe permettant de bénéficier de volumes d’heures de communications valables vers tous les réseaux nationaux et pouvant être partagées entre les lignes fixes souscrites à l’offre.",
+      "Le forfait est valable vers tous les réseaux nationaux fixe et mobile.",
+      "Le forfait peut être partagé entre les différentes lignes fixes inscrites à l’offre.",
+      "Les minutes non consommées durant le mois sont reportées une seule fois au mois suivant.",
+      "Flexibilité de l’offre : une large gamme de forfaits est proposée pour un choix plus adapté en fonction de vos besoins.",
+      "Tarification unique et avantageuse des communications vers tous les réseaux nationaux pouvant atteindre 83 millimes la minute.",
+      "Maîtrise du budget : vous pouvez faire des économies sur votre facture grâce à une tarification forfaitaire et un prix minute avantageux.",
+      "Optimisation de la consommation : vous pouvez optimiser votre consommation grâce au partage des forfaits entre vos différentes lignes fixes."
+    ],
+    "plans": [
+      {
+        "price": "315 DT",
+        "details": "Tarif mensuel du forfait | 315 DTHT | Tarifs minute | 0.105 DTHT",
+        "data": "",
+        "voice": "",
+        "sms": "",
+        "raw_features": [
+          "Tarif mensuel du forfait",
+          "315 DTHT",
+          "Tarifs minute",
+          "0.105 DTHT"
+        ]
+      },
+      {
+        "price": "609 DT",
+        "details": "Tarif mensuel du forfait | 609 DTHT | Tarifs minute | 0.102 DTHT",
+        "data": "",
+        "voice": "",
+        "sms": "",
+        "raw_features": [
+          "Tarif mensuel du forfait",
+          "609 DTHT",
+          "Tarifs minute",
+          "0.102 DTHT"
+        ]
+      },
+      {
+        "price": "2940 DT",
+        "details": "Tarif mensuel du forfait | 2940 DTHT | Tarifs minute | 0.098 DTHT",
+        "data": "",
+        "voice": "",
+        "sms": "",
+        "raw_features": [
+          "Tarif mensuel du forfait",
+          "2940 DTHT",
+          "Tarifs minute",
+          "0.098 DTHT"
+        ]
+      },
+      {
+        "price": "5565 DT",
+        "details": "Tarif mensuel du forfait | 5565 DTHT | Tarifs minute | 0.092 DTHT",
+        "data": "",
+        "voice": "",
+        "sms": "",
+        "raw_features": [
+          "Tarif mensuel du forfait",
+          "5565 DTHT",
+          "Tarifs minute",
+          "0.092 DTHT"
+        ]
+      },
+      {
+        "price": "7875 DT",
+        "details": "Tarif mensuel du forfait | 7875 DTHT | Tarifs minute | 0.087 DTHT",
+        "data": "",
+        "voice": "",
+        "sms": "",
+        "raw_features": [
+          "Tarif mensuel du forfait",
+          "7875 DTHT",
+          "Tarifs minute",
+          "0.087 DTHT"
+        ]
+      }
+    ],
+    "extra_options": [
+      "Le forfait est valable vers tous les réseaux nationaux fixe et mobile.",
+      "Le forfait peut être partagé entre les différentes lignes fixes inscrites à l’offre.",
+      "Les minutes non consommées durant le mois sont reportées une seule fois au mois suivant.",
+      "Flexibilité de l’offre : une large gamme de forfaits est proposée pour un choix plus adapté en fonction de vos besoins.",
+      "Tarification unique et avantageuse des communications vers tous les réseaux nationaux pouvant atteindre 83 millimes la minute.",
+      "Maîtrise du budget : vous pouvez faire des économies sur votre facture grâce à une tarification forfaitaire et un prix minute avantageux.",
+      "Optimisation de la consommation : vous pouvez optimiser votre consommation grâce au partage des forfaits entre vos différentes lignes fixes.",
+      "La Direction Marché Entreprises.",
+      "Les Agences Commerciales."
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/fixe/services/numerobleu/",
+    "category": "Business Solutions",
+    "subcategory": "Fixe",
+    "sub_subcategory": "Services",
+    "title": "Numéro Bleu",
+    "slogan": "",
+    "description": "Le NUMERO BLEU est un numéro de téléphone non géographique à coût partagé entre l’appelant et l’appelé. Le Numéro Bleu permet à l’entreprise de proposer à ses clients et prospects un numéro d’appel à un tarif réduit pour tous ses correspondants Fixe et Mobiles nationaux.",
+    "advantages": [
+      "Le NUMERO BLEU est un numéro de téléphone non géographique à coût partagé entre l’appelant et l’appelé. Le Numéro Bleu permet à l’entreprise de proposer à ses clients et prospects un numéro d’appel à un tarif réduit pour tous ses correspondants Fixe et Mobiles nationaux.",
+      "Les communications sont dirigées vers des destinations différentes selon l’heure, le jour et la date, selon la plage horaire, vous déterminez le numéro de destination, vous pouvez établir jusqu'à six plages horaire par jour.",
+      "Permet de diriger les appels vers une autre destination dans le cas où la destination initiale est occupée ou ne répond pas.",
+      "Permet de recevoir avec votre facture un état statistique comportant les données suivantes:",
+      "Cette option vous donne la possibilité de choisir librement votre numéro:",
+      "NB : Les frais associés à la ligne support sont facturés selon la tarification en vigueur sauf en cas de demande de restriction d’émission d’appel.",
+      "(*) Selon disponibilité",
+      "A votre service :",
+      "Pour bénéficier de ce service, merci de déposer les imprimés, dûment remplis, auprès de :",
+      "Un seul numéro visible pour tous les correspondants",
+      "Donner une image de proximité à l’entreprise",
+      "Maîtrise des coûts",
+      "Réduction du taux des communications de plaisantins",
+      "Instaurer une relation de proximité",
+      "Améliorer la qualité de vos appels",
+      "Limiter le nombre d’appels de plaisantins",
+      "Maitriser votre facture téléphonique",
+      "Concentrer votre effort marketing",
+      "Fidélisation de vos clients ; SVA, hotline, renseignement :",
+      "Assistance de vos clients : service clientèles, service consommateur",
+      "Nombre d’appel reçus selon l’origine (fixe, Gsm ou international)",
+      "Nombre total d’appel reçus",
+      "Durée cumulée selon l’origine (fixe, Gsm ou international) ;",
+      "Durée cumulée passée par l’ensemble des appelants",
+      "Temps moyen des communications…",
+      "Le choix de tout numéro hors « Numéros Gold » est gratuit",
+      "Le choix d’un « Numéro Gold » est facturé",
+      "Un centre d’appel Entreprise disponible 7j/7.",
+      "Des responsables grands comptes hautement qualifiés à votre écoute.",
+      "Des ingénieurs Technico-Commerciaux opérationnels.",
+      "La Direction Marché Entreprises",
+      "Les Espaces Entreprises",
+      "Les agences commerciales"
+    ],
+    "plans": [],
+    "extra_options": [
+      "Un seul numéro visible pour tous les correspondants",
+      "Donner une image de proximité à l’entreprise",
+      "Maîtrise des coûts",
+      "Réduction du taux des communications de plaisantins",
+      "Instaurer une relation de proximité",
+      "Améliorer la qualité de vos appels",
+      "Limiter le nombre d’appels de plaisantins",
+      "Maitriser votre facture téléphonique",
+      "Concentrer votre effort marketing",
+      "Fidélisation de vos clients ; SVA, hotline, renseignement :",
+      "Assistance de vos clients : service clientèles, service consommateur",
+      "Nombre d’appel reçus selon l’origine (fixe, Gsm ou international)",
+      "Nombre total d’appel reçus",
+      "Durée cumulée selon l’origine (fixe, Gsm ou international) ;",
+      "Durée cumulée passée par l’ensemble des appelants",
+      "Temps moyen des communications…",
+      "Le choix de tout numéro hors « Numéros Gold » est gratuit",
+      "Le choix d’un « Numéro Gold » est facturé",
+      "Un centre d’appel Entreprise disponible 7j/7.",
+      "Des responsables grands comptes hautement qualifiés à votre écoute.",
+      "Des ingénieurs Technico-Commerciaux opérationnels.",
+      "La Direction Marché Entreprises",
+      "Les Espaces Entreprises",
+      "Les agences commerciales"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/fixe/services/numeroplatine/",
+    "category": "Business Solutions",
+    "subcategory": "Fixe",
+    "sub_subcategory": "Services",
+    "title": "Numéro Platine+",
+    "slogan": "",
+    "description": "Le Numéro Platine + est un numéro non géographique destiné aux centres d’appels nationaux. Il est associé à une ou plusieurs lignes supports adaptées.",
+    "advantages": [
+      "Le Numéro Platine + est un numéro non géographique destiné aux centres d’appels nationaux. Il est associé à une ou plusieurs lignes supports adaptées.",
+      "Le Numéro Platine + permet de recevoir et d’émettre des appels à partir d'un réseau fixe ou mobile sous une plage de numérotation unique dédiée : 81 10 XX XX.",
+      "Différents types de services peuvent être proposés par l’intermédiaire du Numéro Platine + notamment :",
+      "Vos clients sont orientés sur un site national unique ou sont dirigés vers un site spécifique à sa région d’appel ou répartis entre vos différents sites de réception.",
+      "La répartition de vos appels entre vos différents sites de réception peut être modulée librement selon le jour ,l’heure et la date en fonction de la disponibilité de vos équipes.",
+      "Vos appels sont renvoyés vers une autre destination dans le cas où la destination initiale est occupée ou débordée ou ne répond pas.",
+      "Vous pouvez obtenir avec votre facture un état statistique complet de vos appels par jour et par origine qui constitue un véritable outil d’analyse de l’effort marketing de votre société.",
+      "* Sans ristourne pour le Centre d’appels national. T : Coût de la communication normale avec T=0,050 DT TTC par minute pour les appels reçus d’un réseau Fixe national et T=0,121 DT TTC par minute pour les appels reçus d’un réseau mobile national.",
+      "La souscription au service « Numéro Platine +» se fait uniquement à travers la Direction Marché Entreprises.",
+      "Numéro unique pour vos appels entrants et sortants.",
+      "Appels entrants : possibilité de bénéficier d’une ristourne de 65% sur chaque minute d’appel reçu.",
+      "Numéro non géographique avec des options de routage intelligent des appels.",
+      "Instaurer une image rassurante en renforçant votre relation client à travers un accueil téléphonique professionnel.",
+      "Proposer à votre clientèle une panoplie de services : service consommateur, SAV, informations génériques et informations personnalisées.",
+      "Améliorer la productivité de l’entreprise par des compagnes d’appels sortants de télémarketing (vente à distance, enquêtes et sondages, etc…)*",
+      "Des informations génériques indépendantes de l’identité de l’appelant telle que des prévisions météorologiques, astrologiques, des renseignements téléphoniques ou encore des petites annonces.",
+      "Des informations personnalisées en fonction de l’identité de l’appelant telle que l’assistance client, la vente à distance ou encore l’accès à des services administratifs."
+    ],
+    "plans": [],
+    "extra_options": [
+      "Numéro unique pour vos appels entrants et sortants.",
+      "Appels entrants : possibilité de bénéficier d’une ristourne de 65% sur chaque minute d’appel reçu.",
+      "Numéro non géographique avec des options de routage intelligent des appels.",
+      "Instaurer une image rassurante en renforçant votre relation client à travers un accueil téléphonique professionnel.",
+      "Proposer à votre clientèle une panoplie de services : service consommateur, SAV, informations génériques et informations personnalisées.",
+      "Améliorer la productivité de l’entreprise par des compagnes d’appels sortants de télémarketing (vente à distance, enquêtes et sondages, etc…)*",
+      "Des informations génériques indépendantes de l’identité de l’appelant telle que des prévisions météorologiques, astrologiques, des renseignements téléphoniques ou encore des petites annonces.",
+      "Des informations personnalisées en fonction de l’identité de l’appelant telle que l’assistance client, la vente à distance ou encore l’accès à des services administratifs."
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/fixe/corporate/packpro/",
+    "category": "Business Solutions",
+    "subcategory": "Fixe",
+    "sub_subcategory": "Corporate",
+    "title": "Pack Pro",
+    "slogan": "",
+    "description": "Profitez d’une solution de communication unifiée avec le « PACK PRO » basée sur la technologie IP permettant d'accéder à moindre coût et sans contrainte budgétaire aux technologies avancées d'accueil téléphonique et d'échange d'information.",
+    "advantages": [
+      "Profitez d’une solution de communication unifiée avec le « PACK PRO » basée sur la technologie IP permettant d'accéder à moindre coût et sans contrainte budgétaire aux technologies avancées d'accueil téléphonique et d'échange d'information.",
+      "1. Equipements :",
+      "2. Fourniture, installation et mise en service de la solution :",
+      "TUNISIE TELECOM fournit un accompagnement de bout en bout en assurant la fourniture, la mise en service, le déploiement des équipements et des applications ainsi que la formation du personnel de l'entreprise.",
+      "3. Garantie :",
+      "L'offre est proposée selon deux modes de paiement :",
+      "La souscription à l’offre PACK PRO se fait à travers :",
+      "Plusieurs types de plateformes de communication sont proposées selon la capacité en nombre d'utilisateurs à partir de 20 utilisateurs jusqu'à 3000 utilisateurs",
+      "Une large gamme de terminaux est proposée répondant aux différents besoins d'utilisation (Top management, Manager, assistant, etc.)",
+      "Pour le paiement échelonné : Tunisie Telecom garantit tous les équipements IPBX et téléphones IP pendant toute la période d'engagement du client ; à savoir : 12 mois, 24 mois ou 36 mois à partir de la date de livraison et ce sans frais supplémentaires.",
+      "Pour le paiement au comptant : Tunisie Telecom garantit tous les équipements IPBX et téléphones IP pendant 12 mois à partir de la date de livraison et ce sans frais supplémentaires.",
+      "Offre complète: PACK PRO est une offre \"tout en un\" couvrant la fourniture de la plateforme de communication et l'accès réseau nécessaires à son raccordement ainsi que les prestations d'installation et de maintenance de la solution pendant toute la durée d'engagement du client.",
+      "Facilité d'utilisation : Solution rapide à déployer et simple à administrer.",
+      "Solution évolutive : la plateforme de communication est extensible en capacité et en service selon les besoins client.",
+      "Solution sécurisée : la solution intègre des mécanismes de sécurité empêchant l'intrusion d'utilisateurs non autorisés sur le réseau de l'entreprise.",
+      "Interlocuteur unique : TUNISIE TELECOM est le vis-à-vis unique du client pour l'ensemble des composantes de l'offre, de la fourniture jusqu'à la maintenance de la solution.",
+      "Economie : l'offre propose des facilités de paiement sur 12 ou 24 mois ou 36 mois permettant ainsi de réaliser des économies immédiates sans investissement à l'achat.",
+      "Sérénité : Garantie de toute la solution pendant toute la durée d'engagement sans frais supplémentaires.",
+      "Productivité : PACK PRO permet d'améliorer l'efficacité opérationnelle de l'entreprise en permettant une meilleure collaboration entre les employés avec des mises en relation plus rapides.",
+      "Service client qualitatif : PACK PRO améliore la relation client grâce aux technologies avancées d'accueil téléphonique et d'échange d'informations.",
+      "Compétitivité : PACK PRO supporte des applications et services managés à forte valeur ajoutée (messagerie unifiée, intégration avec CRM, etc.) qui procurent un avantage concurrentiel à l'entreprise et lui permettent d'améliorer sa compétitivité.",
+      "Paiement échelonné sur 12 mois ou 24 mois ou 36 mois.",
+      "Paiement au comptant.",
+      "La Direction Marché Entreprises",
+      "Les Espaces Entreprises",
+      "Réseaux de distribution indirecte"
+    ],
+    "plans": [],
+    "extra_options": [
+      "Plusieurs types de plateformes de communication sont proposées selon la capacité en nombre d'utilisateurs à partir de 20 utilisateurs jusqu'à 3000 utilisateurs",
+      "Une large gamme de terminaux est proposée répondant aux différents besoins d'utilisation (Top management, Manager, assistant, etc.)",
+      "Pour le paiement échelonné : Tunisie Telecom garantit tous les équipements IPBX et téléphones IP pendant toute la période d'engagement du client ; à savoir : 12 mois, 24 mois ou 36 mois à partir de la date de livraison et ce sans frais supplémentaires.",
+      "Pour le paiement au comptant : Tunisie Telecom garantit tous les équipements IPBX et téléphones IP pendant 12 mois à partir de la date de livraison et ce sans frais supplémentaires.",
+      "Offre complète: PACK PRO est une offre \"tout en un\" couvrant la fourniture de la plateforme de communication et l'accès réseau nécessaires à son raccordement ainsi que les prestations d'installation et de maintenance de la solution pendant toute la durée d'engagement du client.",
+      "Facilité d'utilisation : Solution rapide à déployer et simple à administrer.",
+      "Solution évolutive : la plateforme de communication est extensible en capacité et en service selon les besoins client.",
+      "Solution sécurisée : la solution intègre des mécanismes de sécurité empêchant l'intrusion d'utilisateurs non autorisés sur le réseau de l'entreprise.",
+      "Interlocuteur unique : TUNISIE TELECOM est le vis-à-vis unique du client pour l'ensemble des composantes de l'offre, de la fourniture jusqu'à la maintenance de la solution.",
+      "Economie : l'offre propose des facilités de paiement sur 12 ou 24 mois ou 36 mois permettant ainsi de réaliser des économies immédiates sans investissement à l'achat.",
+      "Sérénité : Garantie de toute la solution pendant toute la durée d'engagement sans frais supplémentaires.",
+      "Productivité : PACK PRO permet d'améliorer l'efficacité opérationnelle de l'entreprise en permettant une meilleure collaboration entre les employés avec des mises en relation plus rapides.",
+      "Service client qualitatif : PACK PRO améliore la relation client grâce aux technologies avancées d'accueil téléphonique et d'échange d'informations.",
+      "Compétitivité : PACK PRO supporte des applications et services managés à forte valeur ajoutée (messagerie unifiée, intégration avec CRM, etc.) qui procurent un avantage concurrentiel à l'entreprise et lui permettent d'améliorer sa compétitivité.",
+      "Paiement échelonné sur 12 mois ou 24 mois ou 36 mois.",
+      "Paiement au comptant.",
+      "La Direction Marché Entreprises",
+      "Les Espaces Entreprises",
+      "Réseaux de distribution indirecte"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/fixe/corporate/profix-1/",
+    "category": "Business Solutions",
+    "subcategory": "Fixe",
+    "sub_subcategory": "Corporate",
+    "title": "Profix",
+    "slogan": "",
+    "description": "ProFix est une offre qui vous permet de bénéficier d’un nombre d’heures de communications valable vers des destinations fixe & mobile* moyennant le paiement d’une redevance mensuelle.",
+    "advantages": [
+      "Une gamme variée de forfaits Fixe qui s’adapte à vos besoins",
+      "Un tarif minute hors forfait avantageux",
+      "La gratuité de la souscription",
+      "La gratuité de la redevance mensuelle d’entretien",
+      "La gratuité des services supplémentaires « CLIP » et « appels en attente »",
+      "La gratuité de modification du forfait choisi"
+    ],
+    "plans": [
+      {
+        "price": "21 DT HT",
+        "details": "Forfait en heure | 12H | Tarif minute hors Forfait | 0.039 DT TTC",
+        "data": "",
+        "voice": "Forfait en heure",
+        "sms": "",
+        "raw_features": [
+          "Forfait en heure",
+          "12H",
+          "Tarif minute hors Forfait",
+          "0.039 DT TTC"
+        ]
+      },
+      {
+        "price": "31.5 DT HT",
+        "details": "Forfait en heure | 18H | Tarif minute hors Forfait | 0.039 DT TTC",
+        "data": "",
+        "voice": "Forfait en heure",
+        "sms": "",
+        "raw_features": [
+          "Forfait en heure",
+          "18H",
+          "Tarif minute hors Forfait",
+          "0.039 DT TTC"
+        ]
+      },
+      {
+        "price": "52.5 DT HT",
+        "details": "Forfait en heure | 30H | Tarif minute hors Forfait | 0.039 DT TTC",
+        "data": "",
+        "voice": "Forfait en heure",
+        "sms": "",
+        "raw_features": [
+          "Forfait en heure",
+          "30H",
+          "Tarif minute hors Forfait",
+          "0.039 DT TTC"
+        ]
+      },
+      {
+        "price": "105 DT HT",
+        "details": "Forfait en heure | 60H | Tarif minute hors Forfait | 0.039 DT TTC",
+        "data": "",
+        "voice": "Forfait en heure",
+        "sms": "",
+        "raw_features": [
+          "Forfait en heure",
+          "60H",
+          "Tarif minute hors Forfait",
+          "0.039 DT TTC"
+        ]
+      },
+      {
+        "price": "157.5 DT HT",
+        "details": "Forfait en heure | 90H | Tarif minute hors Forfait | 0.039 DT TTC",
+        "data": "",
+        "voice": "Forfait en heure",
+        "sms": "",
+        "raw_features": [
+          "Forfait en heure",
+          "90H",
+          "Tarif minute hors Forfait",
+          "0.039 DT TTC"
+        ]
+      }
+    ],
+    "extra_options": [
+      "Une gamme variée de forfaits Fixe qui s’adapte à vos besoins",
+      "Un tarif minute hors forfait avantageux",
+      "La gratuité de la souscription",
+      "La gratuité de la redevance mensuelle d’entretien",
+      "La gratuité des services supplémentaires « CLIP » et « appels en attente »",
+      "La gratuité de modification du forfait choisi",
+      "La Direction Marché Entreprises",
+      "Les Espaces Entreprises",
+      "Les Espaces TT"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/fixe/professionnel/profix-1/",
+    "category": "Business Solutions",
+    "subcategory": "Fixe",
+    "sub_subcategory": "Professionnel",
+    "title": "Profix",
+    "slogan": "",
+    "description": "ProFix est une offre qui vous permet de bénéficier d’un nombre d’heures de communications valable vers des destinations fixe & mobile* moyennant le paiement d’une redevance mensuelle.",
+    "advantages": [
+      "Une gamme variée de forfaits Fixe qui s’adapte à vos besoins",
+      "Un tarif minute hors forfait avantageux",
+      "La gratuité de la souscription",
+      "La gratuité de la redevance mensuelle d’entretien",
+      "La gratuité des services supplémentaires « CLIP » et « appels en attente »",
+      "La gratuité de modification du forfait choisi"
+    ],
+    "plans": [
+      {
+        "price": "21 DT HT",
+        "details": "Forfait en heure | 12H | Tarif minute hors Forfait | 0.039 DT TTC",
+        "data": "",
+        "voice": "Forfait en heure",
+        "sms": "",
+        "raw_features": [
+          "Forfait en heure",
+          "12H",
+          "Tarif minute hors Forfait",
+          "0.039 DT TTC"
+        ]
+      },
+      {
+        "price": "31.5 DT HT",
+        "details": "Forfait en heure | 18H | Tarif minute hors Forfait | 0.039 DT TTC",
+        "data": "",
+        "voice": "Forfait en heure",
+        "sms": "",
+        "raw_features": [
+          "Forfait en heure",
+          "18H",
+          "Tarif minute hors Forfait",
+          "0.039 DT TTC"
+        ]
+      },
+      {
+        "price": "52.5 DT HT",
+        "details": "Forfait en heure | 30H | Tarif minute hors Forfait | 0.039 DT TTC",
+        "data": "",
+        "voice": "Forfait en heure",
+        "sms": "",
+        "raw_features": [
+          "Forfait en heure",
+          "30H",
+          "Tarif minute hors Forfait",
+          "0.039 DT TTC"
+        ]
+      },
+      {
+        "price": "105 DT HT",
+        "details": "Forfait en heure | 60H | Tarif minute hors Forfait | 0.039 DT TTC",
+        "data": "",
+        "voice": "Forfait en heure",
+        "sms": "",
+        "raw_features": [
+          "Forfait en heure",
+          "60H",
+          "Tarif minute hors Forfait",
+          "0.039 DT TTC"
+        ]
+      },
+      {
+        "price": "157.5 DT HT",
+        "details": "Forfait en heure | 90H | Tarif minute hors Forfait | 0.039 DT TTC",
+        "data": "",
+        "voice": "Forfait en heure",
+        "sms": "",
+        "raw_features": [
+          "Forfait en heure",
+          "90H",
+          "Tarif minute hors Forfait",
+          "0.039 DT TTC"
+        ]
+      }
+    ],
+    "extra_options": [
+      "Une gamme variée de forfaits Fixe qui s’adapte à vos besoins",
+      "Un tarif minute hors forfait avantageux",
+      "La gratuité de la souscription",
+      "La gratuité de la redevance mensuelle d’entretien",
+      "La gratuité des services supplémentaires « CLIP » et « appels en attente »",
+      "La gratuité de modification du forfait choisi",
+      "La Direction Marché Entreprises",
+      "Les Espaces Entreprises",
+      "Les Espaces TT"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/fixe/services/suiviconso/",
+    "category": "Business Solutions",
+    "subcategory": "Fixe",
+    "sub_subcategory": "Services",
+    "title": "Suivi Conso",
+    "slogan": "",
+    "description": "Afin de mieux répondre à vos besoins, Tunisie Telecom met à votre disposition un nouveau service qui vous permet de suivre votre consommation du forfait et hors forfait via un mode simple et efficace.",
+    "advantages": [
+      "Afin de mieux répondre à vos besoins, Tunisie Telecom met à votre disposition un nouveau service qui vous permet de suivre votre consommation du forfait et hors forfait via un mode simple et efficace.",
+      "Vous désirez activer Le service suivi conso, vous êtes invité à enregistrer votre mot de passe pour l’authentification de votre ligne fixe à travers la commande USSD suivante:",
+      "*132*2*N° fixe *4 derniers digits du code client* mot de passe#",
+      "Après avoir enregistré le mot de passe depuis le GSM TT, Le suivi Conso peut se faire en toute sécurité en utilisant la commande USSD suivante:",
+      "*132*1*numéro de La ligne Fixe*un mot de passe#",
+      "Tous les clients post payé du fixe corporate (Liberty pro, Liberty RNIS accès de base, Liberty RNIS accès primaire, Post-payé pro, Post payé corporate, Millenium Max, Profix post-payé, RNIS accès de base, RNIS accès primaire).",
+      "Suivre la consommation du forfait et hors forfait à distance et instantanément.",
+      "Un service gratuit",
+      "Gérer le compte Fixe Post payé depuis un GSM TT"
+    ],
+    "plans": [],
+    "extra_options": [
+      "Suivre la consommation du forfait et hors forfait à distance et instantanément.",
+      "Un service gratuit",
+      "Gérer le compte Fixe Post payé depuis un GSM TT"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/professionnel/dimconnect/",
+    "category": "Business Solutions",
+    "subcategory": "Mobile",
+    "sub_subcategory": "Professionnel",
+    "title": "Dim@Connect",
+    "slogan": "",
+    "description": "DIM@CONNECT est une offre mobile Corporate Data Centric destinée aux entreprises ayant un usage intensif en internet mobile.DIM@CONNECT est proposée en deux formules hybride et post payée et présente une gamme de quatre forfaits internet mobile et voix valables vers toutes les destinations nationales, vers l'international et en roaming",
+    "advantages": [
+      "DIM@CONNECT est une offre mobile Corporate Data Centric destinée aux entreprises ayant un usage intensif en internet mobile.DIM@CONNECT est proposée en deux formules hybride et post payée et présente une gamme de quatre forfaits internet mobile et voix valables vers toutes les destinations nationales, vers l'international et en roaming",
+      "Avec Dim@Connect, vous bénéficiez des avantages suivants :",
+      "Une gamme de quatre forfaits allant jusqu'au 50 Go d'internet mobile 4G",
+      "Des forfaits voix valables vers toutes les destinations nationales, international et roaming .",
+      "Tarification avantageuse en national",
+      "Jusqu'à 200 % de Bonus voix sur toute opération de recharge par carte ou électronique."
+    ],
+    "plans": [
+      {
+        "price": "Forfait 20",
+        "details": "​Forfait Data EN Go*: 7​ | ​Forfait voix en DT**: ​2.5 | Tarif minute national dans le forfait TTC: ​0.040 | Tarif minute hors forfait TTC: 0.130 | Bonus sur recharge ≤ 5 TND: 50 % All net ​ ​ ​ ​ ​ | Bonus sur recharge 5< R ≤ 20: 100 % All net ​ ​ ​ ​ ​ | Bonus sur recharge > 20: 200% All net ​ ​ ​ ​ ​",
+        "data": "​Forfait Data EN Go*: 7​",
+        "voice": "",
+        "sms": "",
+        "raw_features": [
+          "​Forfait Data EN Go*: 7​",
+          "​Forfait voix en DT**: ​2.5",
+          "Tarif minute national dans le forfait TTC: ​0.040",
+          "Tarif minute hors forfait TTC: 0.130",
+          "Bonus sur recharge ≤ 5 TND: 50 % All net ​ ​ ​ ​ ​",
+          "Bonus sur recharge 5< R ≤ 20: 100 % All net ​ ​ ​ ​ ​",
+          "Bonus sur recharge > 20: 200% All net ​ ​ ​ ​ ​"
+        ]
+      },
+      {
+        "price": "Forfait 30",
+        "details": "​Forfait Data EN Go*: 25​ | ​Forfait voix en DT**: 5​",
+        "data": "​Forfait Data EN Go*: 25​",
+        "voice": "",
+        "sms": "",
+        "raw_features": [
+          "​Forfait Data EN Go*: 25​",
+          "​Forfait voix en DT**: 5​"
+        ]
+      },
+      {
+        "price": "Forfait 50",
+        "details": "​Forfait Data EN Go*: 40​ | ​Forfait voix en DT**: 12​",
+        "data": "​Forfait Data EN Go*: 40​",
+        "voice": "",
+        "sms": "",
+        "raw_features": [
+          "​Forfait Data EN Go*: 40​",
+          "​Forfait voix en DT**: 12​"
+        ]
+      },
+      {
+        "price": "Forfait 100",
+        "details": "​Forfait Data EN Go*: 50​ | ​Forfait voix en DT**: 54​",
+        "data": "​Forfait Data EN Go*: 50​",
+        "voice": "",
+        "sms": "",
+        "raw_features": [
+          "​Forfait Data EN Go*: 50​",
+          "​Forfait voix en DT**: 54​"
+        ]
+      },
+      {
+        "price": "Forfait 20",
+        "details": "​Forfait Data EN Go*: 7​ | ​Forfait voix en DT**: ​2.5 | Tarif minute national en DT TTC: 0.055 | : Commander",
+        "data": "​Forfait Data EN Go*: 7​",
+        "voice": "",
+        "sms": "",
+        "raw_features": [
+          "​Forfait Data EN Go*: 7​",
+          "​Forfait voix en DT**: ​2.5",
+          "Tarif minute national en DT TTC: 0.055",
+          ": Commander"
+        ]
+      },
+      {
+        "price": "Forfait 30",
+        "details": "​Forfait Data EN Go*: 25​ | ​Forfait voix en DT**: 5​",
+        "data": "​Forfait Data EN Go*: 25​",
+        "voice": "",
+        "sms": "",
+        "raw_features": [
+          "​Forfait Data EN Go*: 25​",
+          "​Forfait voix en DT**: 5​"
+        ]
+      },
+      {
+        "price": "Forfait 50",
+        "details": "​Forfait Data EN Go*: 40​ | ​Forfait voix en DT**: 12​",
+        "data": "​Forfait Data EN Go*: 40​",
+        "voice": "",
+        "sms": "",
+        "raw_features": [
+          "​Forfait Data EN Go*: 40​",
+          "​Forfait voix en DT**: 12​"
+        ]
+      },
+      {
+        "price": "Forfait 100",
+        "details": "​Forfait Data EN Go*: 50​ | ​Forfait voix en DT**: 54​",
+        "data": "​Forfait Data EN Go*: 50​",
+        "voice": "",
+        "sms": "",
+        "raw_features": [
+          "​Forfait Data EN Go*: 50​",
+          "​Forfait voix en DT**: 54​"
+        ]
+      }
+    ],
+    "extra_options": [
+      "Une gamme de quatre forfaits allant jusqu'au 50 Go d'internet mobile 4G",
+      "Des forfaits voix valables vers toutes les destinations nationales, international et roaming .",
+      "Tarification avantageuse en national",
+      "Jusqu'à 200 % de Bonus voix sur toute opération de recharge par carte ou électronique.",
+      "Un forfait voix illimité* valable vers le réseau TT (fixe, mobile et Elissa) facturé à 50 DT TTC",
+      "Un forfait illimité* valable vers tous les réseaux nationaux facturé à 101 DT TTC vers 4 destinations fixe de l'Europe facturé à 151 DT TTC (France, Italie, Royaume Uni, Espagne )"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/services/esimb2b/",
+    "category": "Business Solutions",
+    "subcategory": "Mobile",
+    "sub_subcategory": "Services",
+    "title": "E-SIM",
+    "slogan": "",
+    "description": "La E-SIM est une technologie révolutionnaire qui remplace la carte SIM physique traditionnelle par un module numérique intégré directement dans des smartphones compatibles.",
+    "advantages": [],
+    "plans": [],
+    "extra_options": []
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/services/forfaitsinternetmobiles/",
+    "category": "Business Solutions",
+    "subcategory": "Mobile",
+    "sub_subcategory": "Services",
+    "title": "Forfaits Internet Mobiles",
+    "slogan": "",
+    "description": "Avec les nouveaux forfaits internet mobiles, consommez en liberté avec des prix maitrisés.",
+    "advantages": [
+      "Business Solutions",
+      "Mobile",
+      "Services"
+    ],
+    "plans": [],
+    "extra_options": [
+      "La validité des forfaits internet mobile est de 1mois",
+      "Les forfaits internet mobile sont valables en local.",
+      "A l'épuisement de son forfait internet mobile, le client peut acheter un nouveau forfait via « mon espace entreprise » et qui sera facturé une seule fois. A Défaut, il sera facturé en mode PAYG",
+      "La Direction Marché Entreprises",
+      "Les Espaces TT",
+      "Mon espace entreprise"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/corporate/optimumplus/",
+    "category": "Business Solutions",
+    "subcategory": "Mobile",
+    "sub_subcategory": "Corporate",
+    "title": "Optimum Plus",
+    "slogan": "",
+    "description": "OPTIMUM + est une large gamme de forfaits virés mensuellement sur les comptes des lignes mobiles prépayées des employés de l’entreprise.",
+    "advantages": [
+      "OPTIMUM + est une large gamme de forfaits virés mensuellement sur les comptes des lignes mobiles prépayées des employés de l’entreprise.",
+      "Ces derniers ont également la possibilité de recharger leurs lignes via les moyens de recharge TUNISIE TELECOM disponibles et de gagner un Bonus sur chaque recharge effectuée.",
+      "OPTIMUM + permet à l'entreprise de bénéficier d’un tarif unique et privilégié à l’intérieur et au delà du forfait*.",
+      "Une large gamme de forfaits allant de 10 à 200 DT par palier de 10.",
+      "Tarification avantageuse et unique à l’intérieur du forfait.",
+      "Possibilité de recharge du solde via tous les types de recharge disponibles",
+      "Bonus systématique sur toute opération de recharge par carte ou électronique",
+      "Bonus sur forfait progressif en fonction de la valeur du forfait pouvant atteindre 50% et valable vers toutes les destinations nationales.",
+      "Trois Options de communication sont proposées en fonction du besoin du client : l’illimité vers le réseau TUNISIE TELECOM, l’illimité vers toutes les destinations locales et l’illimité vers 4 pays de l’Europe."
+    ],
+    "plans": [],
+    "extra_options": [
+      "Une large gamme de forfaits allant de 10 à 200 DT par palier de 10.",
+      "Tarification avantageuse et unique à l’intérieur du forfait.",
+      "Possibilité de recharge du solde via tous les types de recharge disponibles",
+      "Bonus systématique sur toute opération de recharge par carte ou électronique",
+      "Bonus sur forfait progressif en fonction de la valeur du forfait pouvant atteindre 50% et valable vers toutes les destinations nationales.",
+      "Trois Options de communication sont proposées en fonction du besoin du client : l’illimité vers le réseau TUNISIE TELECOM, l’illimité vers toutes les destinations locales et l’illimité vers 4 pays de l’Europe.",
+      "100% pour une valeur de 5 DT et plus valable vers toutes les destinations nationales 24H/24 et 7j/7.",
+      "35% pour une valeur inférieure à 5 DT valable vers le réseau TT (Fixe, Mobile, Elissa) 24H/24 et 7j/7.",
+      "Un forfait voix illimité* valable vers le réseau TT (fixe, mobile et Elissa) facturé à 50 DT TTC",
+      "Un forfait illimité* valable vers tous les réseaux nationaux facturé à 101 DT TTC",
+      "vers 4 destinations fixe de l’Europe facturé à 151 DT TTC (France, Italie, Royaume Uni, Espagne )",
+      "La Direction Marché Entreprises",
+      "Les Espaces Entreprises",
+      "Les Agences Commerciales"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/professionnel/optimumplus/",
+    "category": "Business Solutions",
+    "subcategory": "Mobile",
+    "sub_subcategory": "Professionnel",
+    "title": "Optimum Plus",
+    "slogan": "",
+    "description": "OPTIMUM + est une large gamme de forfaits virés mensuellement sur les comptes des lignes mobiles prépayées des employés de l’entreprise.",
+    "advantages": [
+      "OPTIMUM + est une large gamme de forfaits virés mensuellement sur les comptes des lignes mobiles prépayées des employés de l’entreprise.",
+      "Ces derniers ont également la possibilité de recharger leurs lignes via les moyens de recharge TUNISIE TELECOM disponibles et de gagner un Bonus sur chaque recharge effectuée.",
+      "OPTIMUM + permet à l'entreprise de bénéficier d’un tarif unique et privilégié à l’intérieur et au delà du forfait*.",
+      "Une large gamme de forfaits allant de 10 à 200 DT par palier de 10.",
+      "Tarification avantageuse et unique à l’intérieur du forfait.",
+      "Possibilité de recharge du solde via tous les types de recharge disponibles",
+      "Bonus systématique sur toute opération de recharge par carte ou électronique",
+      "Bonus sur forfait progressif en fonction de la valeur du forfait pouvant atteindre 50% et valable vers toutes les destinations nationales.",
+      "Trois Options de communication sont proposées en fonction du besoin du client : l’illimité vers le réseau TUNISIE TELECOM, l’illimité vers toutes les destinations locales et l’illimité vers 4 pays de l’Europe."
+    ],
+    "plans": [],
+    "extra_options": [
+      "Une large gamme de forfaits allant de 10 à 200 DT par palier de 10.",
+      "Tarification avantageuse et unique à l’intérieur du forfait.",
+      "Possibilité de recharge du solde via tous les types de recharge disponibles",
+      "Bonus systématique sur toute opération de recharge par carte ou électronique",
+      "Bonus sur forfait progressif en fonction de la valeur du forfait pouvant atteindre 50% et valable vers toutes les destinations nationales.",
+      "Trois Options de communication sont proposées en fonction du besoin du client : l’illimité vers le réseau TUNISIE TELECOM, l’illimité vers toutes les destinations locales et l’illimité vers 4 pays de l’Europe.",
+      "100% pour une valeur de 5 DT et plus valable vers toutes les destinations nationales 24H/24 et 7j/7.",
+      "35% pour une valeur inférieure à 5 DT valable vers le réseau TT (Fixe, Mobile, Elissa) 24H/24 et 7j/7.",
+      "Un forfait voix illimité* valable vers le réseau TT (fixe, mobile et Elissa) facturé à 50 DT TTC",
+      "Un forfait illimité* valable vers tous les réseaux nationaux facturé à 101 DT TTC",
+      "vers 4 destinations fixe de l’Europe facturé à 151 DT TTC (France, Italie, Royaume Uni, Espagne )",
+      "La Direction Marché Entreprises",
+      "Les Espaces Entreprises",
+      "Les Agences Commerciales"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/corporate/privilege/",
+    "category": "Business Solutions",
+    "subcategory": "Mobile",
+    "sub_subcategory": "Corporate",
+    "title": "Privilege",
+    "slogan": "",
+    "description": "Vous avez un grand usage de voix à l’intérieur de votre flotte ?",
+    "advantages": [
+      "Avec l’offre « Privilège » vous bénéficiez d’une tarification avantageuse hors forfait, d’un forfait Internet Mobile, SMS/MMS gratuits pour tous les forfaits ainsi que des communications gratuites* vers cinq (05) numéros favoris appartenant au réseau de TUNISIE TELECOM.",
+      "* Les communications sont plafonnées à 100 heures par mois."
+    ],
+    "plans": [
+      {
+        "price": "21 DT HT",
+        "details": "10 H | 1 Go | 100 SMS/MMS | Tarif unique hors Forfait | 0.055 DT TTC",
+        "data": "1 Go",
+        "voice": "10 H",
+        "sms": "100 SMS/MMS",
+        "raw_features": [
+          "10 H",
+          "1 Go",
+          "100 SMS/MMS",
+          "Tarif unique hors Forfait",
+          "0.055 DT TTC"
+        ]
+      },
+      {
+        "price": "42 DT HT",
+        "details": "25 H | 4 Go | 100 SMS/MMS | Tarif unique hors Forfait | 0.055 DT TTC",
+        "data": "4 Go",
+        "voice": "25 H",
+        "sms": "100 SMS/MMS",
+        "raw_features": [
+          "25 H",
+          "4 Go",
+          "100 SMS/MMS",
+          "Tarif unique hors Forfait",
+          "0.055 DT TTC"
+        ]
+      },
+      {
+        "price": "84 DT HT",
+        "details": "60 H | 8 Go | 100 SMS/MMS | Tarif unique hors Forfait | 0.055 DT TTC",
+        "data": "8 Go",
+        "voice": "60 H",
+        "sms": "100 SMS/MMS",
+        "raw_features": [
+          "60 H",
+          "8 Go",
+          "100 SMS/MMS",
+          "Tarif unique hors Forfait",
+          "0.055 DT TTC"
+        ]
+      },
+      {
+        "price": "126 DT HT",
+        "details": "60 H + 5 H vers Fixes International*** | 10 Go | 100 SMS/MMS | Tarif unique hors Forfait | 0.055 DT TTC",
+        "data": "10 Go",
+        "voice": "60 H + 5 H vers Fixes International***",
+        "sms": "100 SMS/MMS",
+        "raw_features": [
+          "60 H + 5 H vers Fixes International***",
+          "10 Go",
+          "100 SMS/MMS",
+          "Tarif unique hors Forfait",
+          "0.055 DT TTC"
+        ]
+      }
+    ],
+    "extra_options": [
+      "La Direction Marché Entreprises",
+      "Les Espaces Entreprises",
+      "Les Espaces TT."
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/corporate/selecteplus/",
+    "category": "Business Solutions",
+    "subcategory": "Mobile",
+    "sub_subcategory": "Corporate",
+    "title": "Select Plus",
+    "slogan": "",
+    "description": "SELECT+ est une large gamme de forfaits mobiles qui fait bénéficier les employés d'une entreprise d'un forfait de communication versé mensuellement sur les comptes de leurs lignes mobiles prépayées.",
+    "advantages": [
+      "SELECT+ est une large gamme de forfaits mobiles qui fait bénéficier les employés d'une entreprise d'un forfait de communication versé mensuellement sur les comptes de leurs lignes mobiles prépayées.",
+      "Il est possible également de recharger les lignes SELECT+ via les moyens de recharge mobiles disponibles sur le marché et de bénéficier d'un Bonus sur chaque recharge effectuée.",
+      "Avec SELECT+, vous bénéficiez des avantages suivants :",
+      "Une large gamme de forfaits allant de 10 à 200 DT par palier de 10.",
+      "Des heures de communications gratuites selon la valeur du forfait choisi",
+      "Une tarification avantageuse et unique à l'intérieur du forfait.",
+      "Un forfait Internet mobile 4G offert gratuitement selon la valeur du forfait choisi.",
+      "Bonus sur recharge pouvant atteindre 300 % valable vers toutes les destinations nationales.",
+      "Des options de communication variées proposées en fonction du besoin du client : l'illimité vers le réseau TUNISIE TELECOM, l'illimité vers toutes les destinations locales et l'illimité vers Cinq (05) pays de l'Europe."
+    ],
+    "plans": [
+      {
+        "price": "Forfait 10",
+        "details": "Tarifs min dans le forfait: 0.080​ ​ ​ ​ | Tarifs min Hors forfait: 0.161 ​ ​ ​ | Communication Offerte valable vers les réseaux nationaux: 0 H ​ | Forfait internet Mobile 4G gratuit*: 500 Mo | Bonus sur recharge* ≤ 5 TND: 100 % All net ​ ​ ​ ​ ​ | Bonus sur recharge 5< R ≤ 20: 200 % All net ​ ​ ​ ​ ​ | Bonus sur recharge > 20: 300% All net ​ ​ ​ ​ ​",
+        "data": "Forfait internet Mobile 4G gratuit*: 500 Mo",
+        "voice": "Tarifs min dans le forfait: 0.080​ ​ ​ ​",
+        "sms": "",
+        "raw_features": [
+          "Tarifs min dans le forfait: 0.080​ ​ ​ ​",
+          "Tarifs min Hors forfait: 0.161 ​ ​ ​",
+          "Communication Offerte valable vers les réseaux nationaux: 0 H ​",
+          "Forfait internet Mobile 4G gratuit*: 500 Mo",
+          "Bonus sur recharge* ≤ 5 TND: 100 % All net ​ ​ ​ ​ ​",
+          "Bonus sur recharge 5< R ≤ 20: 200 % All net ​ ​ ​ ​ ​",
+          "Bonus sur recharge > 20: 300% All net ​ ​ ​ ​ ​"
+        ]
+      },
+      {
+        "price": "Forfait 20",
+        "details": "Communication Offerte valable vers les réseaux nationaux: 1H | Forfait internet Mobile 4G gratuit*: 700 Mo",
+        "data": "Forfait internet Mobile 4G gratuit*: 700 Mo",
+        "voice": "Communication Offerte valable vers les réseaux nationaux: 1H",
+        "sms": "",
+        "raw_features": [
+          "Communication Offerte valable vers les réseaux nationaux: 1H",
+          "Forfait internet Mobile 4G gratuit*: 700 Mo"
+        ]
+      },
+      {
+        "price": "Forfait 30",
+        "details": "Communication Offerte valable vers les réseaux nationaux: 1H | Forfait internet Mobile 4G gratuit*: 1 Go",
+        "data": "Forfait internet Mobile 4G gratuit*: 1 Go",
+        "voice": "Communication Offerte valable vers les réseaux nationaux: 1H",
+        "sms": "",
+        "raw_features": [
+          "Communication Offerte valable vers les réseaux nationaux: 1H",
+          "Forfait internet Mobile 4G gratuit*: 1 Go"
+        ]
+      },
+      {
+        "price": "Forfait 40",
+        "details": "Communication Offerte valable vers les réseaux nationaux: 2H | Forfait internet Mobile 4G gratuit*: 3 Go",
+        "data": "Forfait internet Mobile 4G gratuit*: 3 Go",
+        "voice": "Communication Offerte valable vers les réseaux nationaux: 2H",
+        "sms": "",
+        "raw_features": [
+          "Communication Offerte valable vers les réseaux nationaux: 2H",
+          "Forfait internet Mobile 4G gratuit*: 3 Go"
+        ]
+      },
+      {
+        "price": "Forfait 50-90",
+        "details": "Communication Offerte valable vers les réseaux nationaux: 3H | Forfait internet Mobile 4G gratuit*: 6 Go",
+        "data": "Forfait internet Mobile 4G gratuit*: 6 Go",
+        "voice": "Communication Offerte valable vers les réseaux nationaux: 3H",
+        "sms": "",
+        "raw_features": [
+          "Communication Offerte valable vers les réseaux nationaux: 3H",
+          "Forfait internet Mobile 4G gratuit*: 6 Go"
+        ]
+      },
+      {
+        "price": "Forfait 100-200",
+        "details": "Forfait internet Mobile 4G gratuit*: 10 Go",
+        "data": "Forfait internet Mobile 4G gratuit*: 10 Go",
+        "voice": "",
+        "sms": "",
+        "raw_features": [
+          "Forfait internet Mobile 4G gratuit*: 10 Go"
+        ]
+      }
+    ],
+    "extra_options": [
+      "Une large gamme de forfaits allant de 10 à 200 DT par palier de 10.",
+      "Des heures de communications gratuites selon la valeur du forfait choisi",
+      "Une tarification avantageuse et unique à l'intérieur du forfait.",
+      "Un forfait Internet mobile 4G offert gratuitement selon la valeur du forfait choisi.",
+      "Bonus sur recharge pouvant atteindre 300 % valable vers toutes les destinations nationales.",
+      "Des options de communication variées proposées en fonction du besoin du client : l'illimité vers le réseau TUNISIE TELECOM, l'illimité vers toutes les destinations locales et l'illimité vers Cinq (05) pays de l'Europe.",
+      "La Direction Marché Entreprises",
+      "Les Espaces Entreprises",
+      "Les Espaces TT"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/professionnel/selecteplus/",
+    "category": "Business Solutions",
+    "subcategory": "Mobile",
+    "sub_subcategory": "Professionnel",
+    "title": "Select Plus",
+    "slogan": "",
+    "description": "SELECT+ est une large gamme de forfaits mobiles qui fait bénéficier les employés d'une entreprise d'un forfait de communication versé mensuellement sur les comptes de leurs lignes mobiles prépayées.",
+    "advantages": [
+      "SELECT+ est une large gamme de forfaits mobiles qui fait bénéficier les employés d'une entreprise d'un forfait de communication versé mensuellement sur les comptes de leurs lignes mobiles prépayées.",
+      "Il est possible également de recharger les lignes SELECT+ via les moyens de recharge mobiles disponibles sur le marché et de bénéficier d'un Bonus sur chaque recharge effectuée.",
+      "Avec SELECT+, vous bénéficiez des avantages suivants :",
+      "Une large gamme de forfaits allant de 10 à 200 DT par palier de 10.",
+      "Des heures de communications gratuites selon la valeur du forfait choisi",
+      "Une tarification avantageuse et unique à l'intérieur du forfait.",
+      "Un forfait Internet mobile 4G offert gratuitement selon la valeur du forfait choisi.",
+      "Bonus sur recharge pouvant atteindre 300 % valable vers toutes les destinations nationales.",
+      "Des options de communication variées proposées en fonction du besoin du client : l'illimité vers le réseau TUNISIE TELECOM, l'illimité vers toutes les destinations locales et l'illimité vers 4 pays de l'Europe."
+    ],
+    "plans": [
+      {
+        "price": "Forfait 10",
+        "details": "Tarifs min Hors forfait: 0.161 | Communication Offerte valable vers les réseaux nationaux: 0H | Forfait internet Mobile 4G gratuit*: 500MO | Bonus sur recharge* ≤ 5 TND: 100 % All net ​ | Bonus sur recharge 5< R ≤ 20: 200 % All net ​ | Bonus sur recharge > 20: 300% All net",
+        "data": "",
+        "voice": "Tarifs min Hors forfait: 0.161",
+        "sms": "",
+        "raw_features": [
+          "Tarifs min Hors forfait: 0.161",
+          "Communication Offerte valable vers les réseaux nationaux: 0H",
+          "Forfait internet Mobile 4G gratuit*: 500MO",
+          "Bonus sur recharge* ≤ 5 TND: 100 % All net ​",
+          "Bonus sur recharge 5< R ≤ 20: 200 % All net ​",
+          "Bonus sur recharge > 20: 300% All net"
+        ]
+      },
+      {
+        "price": "Forfait 20",
+        "details": "Communication Offerte valable vers les réseaux nationaux: 0H | Forfait internet Mobile 4G gratuit*: 700MO",
+        "data": "",
+        "voice": "Communication Offerte valable vers les réseaux nationaux: 0H",
+        "sms": "",
+        "raw_features": [
+          "Communication Offerte valable vers les réseaux nationaux: 0H",
+          "Forfait internet Mobile 4G gratuit*: 700MO"
+        ]
+      },
+      {
+        "price": "Forfait 30",
+        "details": "Communication Offerte valable vers les réseaux nationaux: 1H | Forfait internet Mobile 4G gratuit*: 1G",
+        "data": "",
+        "voice": "Communication Offerte valable vers les réseaux nationaux: 1H",
+        "sms": "",
+        "raw_features": [
+          "Communication Offerte valable vers les réseaux nationaux: 1H",
+          "Forfait internet Mobile 4G gratuit*: 1G"
+        ]
+      },
+      {
+        "price": "Forfait 40",
+        "details": "Communication Offerte valable vers les réseaux nationaux: 1H | Forfait internet Mobile 4G gratuit*: 3GO",
+        "data": "",
+        "voice": "Communication Offerte valable vers les réseaux nationaux: 1H",
+        "sms": "",
+        "raw_features": [
+          "Communication Offerte valable vers les réseaux nationaux: 1H",
+          "Forfait internet Mobile 4G gratuit*: 3GO"
+        ]
+      },
+      {
+        "price": "Forfait 50-90",
+        "details": "Communication Offerte valable vers les réseaux nationaux: 2H | Forfait internet Mobile 4G gratuit*: 6HO",
+        "data": "",
+        "voice": "Communication Offerte valable vers les réseaux nationaux: 2H",
+        "sms": "",
+        "raw_features": [
+          "Communication Offerte valable vers les réseaux nationaux: 2H",
+          "Forfait internet Mobile 4G gratuit*: 6HO"
+        ]
+      },
+      {
+        "price": "Forfait 100-200",
+        "details": "Communication Offerte valable vers les réseaux nationaux: 3H | Forfait internet Mobile 4G gratuit*: 10G",
+        "data": "",
+        "voice": "Communication Offerte valable vers les réseaux nationaux: 3H",
+        "sms": "",
+        "raw_features": [
+          "Communication Offerte valable vers les réseaux nationaux: 3H",
+          "Forfait internet Mobile 4G gratuit*: 10G"
+        ]
+      }
+    ],
+    "extra_options": [
+      "Une large gamme de forfaits allant de 10 à 200 DT par palier de 10.",
+      "Des heures de communications gratuites selon la valeur du forfait choisi",
+      "Une tarification avantageuse et unique à l'intérieur du forfait.",
+      "Un forfait Internet mobile 4G offert gratuitement selon la valeur du forfait choisi.",
+      "Bonus sur recharge pouvant atteindre 300 % valable vers toutes les destinations nationales.",
+      "Des options de communication variées proposées en fonction du besoin du client : l'illimité vers le réseau TUNISIE TELECOM, l'illimité vers toutes les destinations locales et l'illimité vers 4 pays de l'Europe.",
+      "La Direction Marché Entreprises",
+      "Les Espaces Entreprises",
+      "Les Espaces TT"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/business-solutions/mobile/services/ttpresse1/",
+    "category": "Business Solutions",
+    "subcategory": "Mobile",
+    "sub_subcategory": "Services",
+    "title": "TT Presse",
+    "slogan": "",
+    "description": "TT PRESSE est une application de lecture offrant l'accès à un catalogue riche et varié de magazines et journaux tunisiens et internationaux avec :",
+    "advantages": [],
+    "plans": [],
+    "extra_options": [
+      "Lecture adaptée à tous les écrans ;",
+      "Consultation du sommaire et des extraits des revues ;",
+      "Lecture en mode article ;",
+      "Téléchargement et lecture en mode hors connexion quand vous le souhaitez et où vous le souhaitez.",
+      "Android : Téléchargement depuis Play Store",
+      "iOS : Téléchargement depuis Apple Store",
+      "Et en Streaming sur le site ttpresse.tunisietelecom.tn",
+      "Le lien de téléchargement de l'application",
+      "Vos identifiants : Login et mot de passe",
+      "Le lien de streaming TT PRESSE ttpresse.tunisietelecom.tn"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/smart-solutions/smart-solutions/smartenergy/",
+    "category": "Smart Solutions",
+    "subcategory": "Smart Solutions",
+    "sub_subcategory": "Smartenergy",
+    "title": "Smart Energy",
+    "slogan": "",
+    "description": "Smart ENERGY by Tunisie Telecom est une Solution d’optimisation de la gestion énergétique à travers le suivi instantané, le relevé à distance de la consommation énergétique et la détection des équipements énergivores.",
+    "advantages": [],
+    "plans": [],
+    "extra_options": [
+      "Maitriser la consommation d'énergie via des capteurs énergétiques connectés",
+      "Commander et superviser à distance et en temps réels vos équipements énergivores et défectueux",
+      "Contrôler à distance votre consommation via une interface web IOT simple",
+      "Optimiser l'envoi de main-d'œuvre afin de réduire les couts opérationnels"
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/smart-solutions/smart-solutions/smartfreeze/",
+    "category": "Smart Solutions",
+    "subcategory": "Smart Solutions",
+    "sub_subcategory": "Smartfreeze",
+    "title": "Smart Freeze",
+    "slogan": "",
+    "description": "Smart FREEZE by Tunisie Telecom est une solution compacte qui vous permet de connecter et de maîtriser votre chaîne de froid (Température, Humidité et Luminosité) et vos marchandises dans des entrepôts ou des frigos fixes ou en mobilité en temps réel et à distance.",
+    "advantages": [],
+    "plans": [],
+    "extra_options": [
+      "Réaliser des économies financières grâce à des capteurs THL sans fil à l'intérieur des chambres froides",
+      "Contrôler à distance et en temps réel la chaine de froid via une application web simple et facile à utiliser",
+      "Maitriser les ruptures de la chaine de froid qui vous évite la perte des marchandises",
+      "Superviser et Commander à distance les frigos, les humidificateurs et l'éclairage via des boitiers de commande et un boitier GPS dans les camions frigorifiques."
+    ]
+  },
+  {
+    "url": "https://www.tunisietelecom.tn/entreprise/smart-solutions/smart-solutions/smartlights/",
+    "category": "Smart Solutions",
+    "subcategory": "Smart Solutions",
+    "sub_subcategory": "Smartlights",
+    "title": "Smart Lights",
+    "slogan": "",
+    "description": "Smart LIGHTS by Tunisie Telecom est une solution d'éclairage public intelligent qui repose sur des technologies avancées permettant d'actionner l'éclairage, de moduler l'intensité de la luminosité et de détecter en temps réel les lampadaires non fonctionnels",
+    "advantages": [],
+    "plans": [],
+    "extra_options": [
+      "Superviser et commander à distance et en temps réel via des boitiers de commande pour actionner / arrêter l’éclairage.",
+      "Contrôler à distance les lampadaires via une application web",
+      "Economiser de l'énergie jusqu'à 70% pour une optimisation du budget",
+      "Obtenir plus de visibilité sur l'historique de la consommation électrique"
+    ]
+  }
+]

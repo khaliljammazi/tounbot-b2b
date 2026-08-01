@@ -1,0 +1,57 @@
+\chapter{État de l'art et choix technologiques}
+\section{Assistants conversationnels et modèles de langage}
+Un assistant conversationnel reçoit une expression utilisateur, maintient un contexte et retourne une réponse ou une action. Les architectures historiques reposent sur des intentions prédéfinies. Les LLM basés sur les transformeurs \cite{vaswani2017attention} généralisent mieux aux formulations imprévues, aux fautes et aux conversations multilingues.
+
+Cette capacité n'implique pas que toutes les réponses soient exactes. Un modèle produit le texte le plus plausible selon son entraînement. Dans un domaine commercial, il faut distinguer la qualité linguistique de la validité factuelle. TounBot utilise donc Groq uniquement comme moteur de génération ; le catalogue reste dans les bases contrôlées.
+
+\section{Génération augmentée par recherche}
+Le RAG sépare la récupération des preuves et la rédaction. Une requête est normalisée, transformée en représentation de recherche puis confrontée à un corpus. Les passages retenus accompagnent l'instruction envoyée au LLM. L'approche facilite l'actualisation et l'affichage de citations.
+
+\subsection{Recherche lexicale}
+La recherche FULLTEXT de MySQL valorise les termes présents dans le document. Elle est efficace pour les noms d'offres, les technologies et les expressions exactes. Une stratégie complémentaire est nécessaire pour les tokens courts comme 5G, IP ou VPN, souvent mal pris en compte par les index textuels.
+
+\subsection{Recherche sémantique}
+Une représentation dense rapproche des formulations différentes ayant un sens similaire. Le modèle \texttt{paraphrase-multilingual-MiniLM-L12-v2} produit localement des vecteurs adaptés à plusieurs langues. Qdrant fournit le stockage, les filtres et la recherche par similarité \cite{qdrantdocs}.
+
+\subsection{Fusion et décision de suffisance}
+TounBot utilise la fusion réciproque des rangs. Pour chaque document $d$, le score est :
+\[
+\mathrm{RRF}(d)=\sum_{c \in \{\text{lexical},\text{sémantique}\}}\frac{1}{k+r_c(d)}
+\]
+où $r_c(d)$ est le rang dans le canal $c$ et $k$ une constante de lissage. Cette formule évite de comparer directement deux échelles de score hétérogènes. Après déduplication, trois à cinq passages sont transmis au générateur. Un seuil explicite décide si les preuves sont suffisantes.
+
+\diagram{sequence_rag}{Séquence de traitement d'une question RAG}
+
+\section{Reconnaissance et synthèse vocales}
+Whisper est un modèle de reconnaissance vocale entraîné sur des données multilingues \cite{radford2022whisper}. faster-whisper repose sur CTranslate2 et permet une inférence CPU quantifiée. Le modèle medium en mode int8 constitue un compromis entre précision et consommation sur le VPS.
+
+Pour la synthèse, XTTS-v2 génère localement un signal vocal multilingue. Le coût d'API disparaît, mais le temps de génération et la mémoire augmentent. Un worker unique charge le modèle au démarrage. L'arabe tunisien reste une difficulté : un texte en dialecte ne garantit pas un accent tunisien sans modèle spécialisé et enregistrement de référence autorisé.
+
+\diagram{pipeline_voix}{Pipeline local de traitement vocal}
+
+\section{Choix du socle applicatif}
+\begin{longtable}{p{0.18\textwidth}p{0.27\textwidth}p{0.46\textwidth}}
+\caption{Justification des technologies retenues}\\
+\toprule\textbf{Technologie}&\textbf{Rôle}&\textbf{Justification}\\\midrule
+\endfirsthead
+\toprule\textbf{Technologie}&\textbf{Rôle}&\textbf{Justification}\\\midrule
+\endhead
+React et Vite&Interface Web&Composants, routage, construction rapide et interface responsive \cite{reactdocs}.\\
+Flask et Gunicorn&API&API Python légère, intégration directe des services IA et exécution de production \cite{flaskdocs}.\\
+MySQL 8&Source de vérité&Conservation transactionnelle, FULLTEXT et compatibilité avec les données existantes.\\
+Qdrant&Base vectorielle&Recherche sémantique, métadonnées filtrables et API dédiée.\\
+Redis&Sessions et files&Sessions partagées, limitation de débit et transport Celery \cite{redisdocs}.\\
+Celery&Tâches longues&Isolation du scraping, de l'ingestion, de l'évaluation et de la voix \cite{celerydocs}.\\
+Groq&Génération&Inférence rapide d'un LLM externe sans déléguer les données canoniques.\\
+Docker Compose&Exploitation&Reproductibilité des services et isolation des dépendances \cite{dockerdocs}.\\
+\bottomrule
+\end{longtable}
+
+\section{Sécurité, observabilité et qualité}
+La sécurité combine sessions Redis, cookies sécurisés, protection CSRF, limitation de débit et contrôle de rôle côté API. L'autorisation n'est jamais fondée uniquement sur l'affichage du frontend. Les conversations sont isolées par propriétaire et les fonctions de scraping ou d'indexation exigent le rôle administrateur.
+
+Les métriques exposent la latence HTTP, l'état des composants, la profondeur des files et les indicateurs RAG. Les journaux structurés permettent de relier une erreur à un identifiant de requête. L'évaluation porte sur le rappel, la correction des citations, le refus correct et l'absence de prix inventés.
+
+\section{Conclusion}
+Le socle retenu sépare clairement les responsabilités : comprendre et rédiger avec le LLM, rechercher avec MySQL et Qdrant, exécuter les traitements lourds avec Celery et conserver les données dans MySQL. Cette séparation guide la spécification fonctionnelle.
+\clearpage

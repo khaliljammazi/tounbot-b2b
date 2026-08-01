@@ -1,0 +1,26 @@
+@startuml
+!include style.puml
+left to right direction
+actor Visiteur
+actor Administrateur
+rectangle TounBot {
+  usecase "Dialoguer avec le bot" as UC1
+  usecase "Gérer ses conversations" as UC2
+  usecase "Dicter une question" as UC3
+  usecase "Consulter les citations" as UC4
+  usecase "Évaluer une réponse" as UC5
+  usecase "Consulter le dashboard" as UA1
+  usecase "Scraper et indexer" as UA2
+  usecase "Évaluer le RAG" as UA3
+  usecase "Traiter les questions\nsans réponse" as UA4
+}
+Visiteur --> UC1
+Visiteur --> UC2
+Visiteur --> UC3
+Visiteur --> UC4
+Visiteur --> UC5
+Administrateur --> UA1
+Administrateur --> UA2
+Administrateur --> UA3
+Administrateur --> UA4
+@enduml

@@ -1,0 +1,25 @@
+@startuml
+!include style.puml
+start
+:Créer une exécution de scraping;
+:Découvrir les URLs;
+if (Site accessible ?) then (oui)
+  :Charger les pages;
+  :Parser et normaliser;
+  if (Seuil de validation atteint ?) then (oui)
+    :Publier latest.json atomiquement;
+    :Calculer les hash;
+    :Mettre à jour MySQL;
+    :Synchroniser Qdrant;
+    :Conserver l'historique;
+  else (non)
+    :Marquer l'exécution échouée;
+    :Conserver le corpus actif;
+  endif
+else (non)
+  :Réessayer avec backoff;
+  :Afficher source indisponible;
+  :Conserver le corpus actif;
+endif
+stop
+@enduml

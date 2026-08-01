@@ -1,0 +1,28 @@
+@startuml
+!include style.puml
+actor Visiteur
+participant React
+participant "API Flask" as API
+participant "ChatService" as Chat
+participant MySQL
+participant Qdrant
+participant Groq
+Visiteur -> React : question + langue
+React -> API : POST /api/v1/chat/messages
+API -> Chat : valider et traiter
+par recherche lexicale
+Chat -> MySQL : FULLTEXT + fallback tokens courts
+else recherche sémantique
+Chat -> Qdrant : embedding + top-k
+end
+Chat -> Chat : RRF, déduplication,\nseuil de suffisance
+alt preuves suffisantes
+Chat -> Groq : prompt + 3 à 5 passages
+Groq --> Chat : réponse fondée
+Chat --> API : réponse + citations
+else preuves insuffisantes
+Chat --> API : refus + orientation 1298
+end
+API --> React : JSON
+React --> Visiteur : réponse et sources
+@enduml

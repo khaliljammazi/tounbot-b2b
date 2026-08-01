@@ -1,0 +1,71 @@
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundcorner 0
+skinparam dpi 180
+skinparam defaultFontName Arial
+skinparam defaultFontSize 11
+skinparam defaultFontColor #202020
+skinparam ArrowColor #555555
+skinparam BorderColor #555555
+skinparam linetype ortho
+skinparam nodesep 35
+skinparam ranksep 45
+
+skinparam title {
+  FontName Arial
+  FontSize 14
+  FontStyle bold
+  FontColor #202020
+}
+
+skinparam class {
+  BackgroundColor white
+  BorderColor #555555
+  ArrowColor #555555
+  FontName Arial
+  FontSize 10
+  AttributeFontName Arial
+  AttributeFontSize 9
+  AttributeIconSize 0
+  StereotypeFontSize 9
+}
+
+skinparam rectangle {
+  BackgroundColor white
+  BorderColor #555555
+  FontColor #202020
+}
+skinparam actor {
+  BackgroundColor white
+  BorderColor #555555
+  FontColor #202020
+}
+skinparam database {
+  BackgroundColor #F7F7F7
+  BorderColor #555555
+  FontColor #202020
+}
+skinparam component {
+  BackgroundColor white
+  BorderColor #555555
+  FontColor #202020
+}
+skinparam package {
+  BackgroundColor white
+  BorderColor #777777
+  FontColor #202020
+}
+skinparam activity {
+  BackgroundColor white
+  BorderColor #555555
+  DiamondBackgroundColor #EEEEEE
+  DiamondBorderColor #555555
+}
+skinparam sequence {
+  ArrowColor #555555
+  LifeLineBorderColor #777777
+  LifeLineBackgroundColor white
+  ParticipantBorderColor #555555
+  ParticipantBackgroundColor #EEEEEE
+  ParticipantFontColor #202020
+}

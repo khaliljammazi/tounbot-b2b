@@ -1,0 +1,180 @@
+name: tounbot
+
+# VPS deployment overlay. The host already provides Redis, Nginx, TLS, and the
+# shared `environment_default` network, so this stack only owns TounBot data and
+# application services.
+services:
+  mysql:
+    image: mysql:8.4
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./tt_chatbot_b2b.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u$$MYSQL_USER -p$$MYSQL_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.15.5
+    volumes:
+      - qdrant_data:/qdrant/storage
+    networks: [backend]
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/6333'"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment: &app_environment
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      SECRET_KEY: ${SECRET_KEY}
+      ADMIN_USERNAME: ${ADMIN_USERNAME}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ADMIN_EMAIL: ${ADMIN_EMAIL}
+      LLM_PROVIDER: groq
+      GROQ_API_KEY: ${GROQ_API_KEY}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+      CORS_ORIGINS: ${CORS_ORIGINS}
+      CORS_ALLOW_CREDENTIALS: "true"
+      SESSION_COOKIE_SECURE: "true"
+      SESSION_COOKIE_SAMESITE: Lax
+      TRUST_PROXY: "true"
+      FLASK_PORT: 5000
+      FLASK_DEBUG: "false"
+      GUNICORN_WORKERS: ${GUNICORN_WORKERS:-2}
+      GUNICORN_THREADS: ${GUNICORN_THREADS:-4}
+      GUNICORN_TIMEOUT: ${GUNICORN_TIMEOUT:-120}
+      PRELOAD_RAG_MODEL: "true"
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LOG_FILE: ""
+      VOICE_ENABLED: "true"
+      RAG_RETRIEVAL: hybrid
+      RAG_TOP_K: ${RAG_TOP_K:-5}
+      REDIS_URL: redis://redis-session:6379/2
+      CELERY_BROKER_URL: redis://redis-session:6379/3
+      CELERY_RESULT_BACKEND: redis://redis-session:6379/4
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-tounbot_knowledge}
+      LOCAL_EMBEDDING_MODEL: ${LOCAL_EMBEDDING_MODEL:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}
+      VOICE_SHARED_DIR: /shared/voice
+      SCRAPED_DATA_PATH: /data/latest.json
+    networks:
+      backend:
+      shared:
+        aliases: [tounbot-app]
+    depends_on:
+      mysql:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    volumes:
+      - voice_tmp:/shared/voice
+      - scrape_data:/data:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/api/health', timeout=5)"]
+      interval: 20s
+      timeout: 8s
+      retries: 8
+      start_period: 60s
+    restart: unless-stopped
+
+  voice-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    entrypoint: []
+    command: ["celery", "-A", "backend.extensions.celery_app", "worker", "-Q", "voice", "--concurrency=1", "--loglevel=INFO"]
+    environment:
+      REDIS_URL: redis://redis-session:6379/2
+      CELERY_BROKER_URL: redis://redis-session:6379/3
+      CELERY_RESULT_BACKEND: redis://redis-session:6379/4
+      WHISPER_MODEL: ${WHISPER_MODEL:-small}
+      WHISPER_COMPUTE_TYPE: int8
+      WHISPER_CPU_THREADS: 4
+      WHISPER_BEAM_SIZE: 1
+      VOICE_SHARED_DIR: /shared/voice
+    volumes:
+      - voice_tmp:/shared/voice
+      - model_cache:/home/appuser/.cache
+    networks: [shared]
+    restart: unless-stopped
+
+  tts-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile.tts
+    environment:
+      REDIS_URL: redis://redis-session:6379/2
+      CELERY_BROKER_URL: redis://redis-session:6379/3
+      CELERY_RESULT_BACKEND: redis://redis-session:6379/4
+      VOICE_SHARED_DIR: /shared/voice
+      XTTS_MODEL: ${XTTS_MODEL:-tts_models/multilingual/multi-dataset/xtts_v2}
+      XTTS_SPEAKER: ${XTTS_SPEAKER:-}
+      XTTS_CPU_THREADS: ${XTTS_CPU_THREADS:-6}
+      XTTS_MAX_CHARS: ${XTTS_MAX_CHARS:-220}
+      PRELOAD_XTTS_MODEL: "true"
+      COQUI_TOS_AGREED: "1"
+    volumes:
+      - voice_tmp:/shared/voice
+      - model_cache:/home/appuser/.local/share/tts
+    networks: [shared]
+    restart: unless-stopped
+
+  maintenance-worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    entrypoint: []
+    command: ["celery", "-A", "backend.extensions.celery_app", "worker", "-Q", "maintenance", "--concurrency=1", "--loglevel=INFO"]
+    environment:
+      <<: *app_environment
+      SCRAPE_DATA_DIR: /data
+      CHROMEDRIVER_PATH: /usr/bin/chromedriver
+      CHROME_BINARY: /usr/bin/chromium
+      SCRAPER_PAGE_TIMEOUT_SECONDS: ${SCRAPER_PAGE_TIMEOUT_SECONDS:-30}
+      SCRAPER_MAX_CONSECUTIVE_FAILURES: ${SCRAPER_MAX_CONSECUTIVE_FAILURES:-4}
+    volumes:
+      - model_cache:/home/appuser/.cache
+      - scrape_data:/data
+    networks: [backend, shared]
+    depends_on:
+      mysql:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    restart: unless-stopped
+
+networks:
+  backend:
+    internal: true
+  shared:
+    external: true
+    name: environment_default
+
+volumes:
+  mysql_data:
+  qdrant_data:
+  voice_tmp:
+  model_cache:
+  scrape_data:

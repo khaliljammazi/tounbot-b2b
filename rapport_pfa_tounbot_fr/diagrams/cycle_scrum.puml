@@ -1,0 +1,14 @@
+@startuml
+!include style.puml
+left to right direction
+rectangle "Product Backlog" as PB
+rectangle "Planification\nhebdomadaire" as PLAN
+rectangle "Sprint\n1 semaine" as SP
+rectangle "Incrément\ntestable" as INC
+rectangle "Revue et\nrétrospective" as REV
+PB --> PLAN
+PLAN --> SP
+SP --> INC
+INC --> REV
+REV --> PB : adaptation
+@enduml
