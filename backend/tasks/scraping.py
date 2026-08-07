@@ -53,6 +53,7 @@ def scrape_offers(run_id=None):
                     headers={"User-Agent": "TounBot-Knowledge-Refresh/1.0"},
                     timeout=(6, 12),
                     stream=True,
+                    verify=False,
                 )
                 source_available = response.status_code < 500
                 response.close()

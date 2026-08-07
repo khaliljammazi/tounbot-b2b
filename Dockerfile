@@ -26,7 +26,8 @@ COPY . .
 COPY --from=frontend-build /frontend/build /app/frontend/build
 RUN chmod +x /app/docker-entrypoint.sh \
     && useradd --create-home --uid 10001 appuser \
-    && chown -R appuser:appuser /app
+    && mkdir -p /data /shared/voice \
+    && chown -R appuser:appuser /app /data /shared/voice
 
 USER appuser
 
