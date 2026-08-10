@@ -14,36 +14,32 @@ La recherche FULLTEXT de MySQL valorise les termes présents dans le document. E
 Une représentation dense rapproche des formulations différentes ayant un sens similaire. Le modèle \texttt{paraphrase-multilingual-MiniLM-L12-v2} produit localement des vecteurs adaptés à plusieurs langues. Qdrant fournit le stockage, les filtres et la recherche par similarité \cite{qdrantdocs}.
 
 \subsection{Fusion et décision de suffisance}
-TounBot utilise la fusion réciproque des rangs. Pour chaque document $d$, le score est :
-\[
-\mathrm{RRF}(d)=\sum_{c \in \{\text{lexical},\text{sémantique}\}}\frac{1}{k+r_c(d)}
-\]
-où $r_c(d)$ est le rang dans le canal $c$ et $k$ une constante de lissage. Cette formule évite de comparer directement deux échelles de score hétérogènes. Après déduplication, trois à cinq passages sont transmis au générateur. Un seuil explicite décide si les preuves sont suffisantes.
+TounBot utilise la fusion réciproque des rangs. Cette méthode favorise les documents bien classés dans la recherche lexicale ou sémantique, sans comparer directement leurs échelles de score. Après déduplication, trois à cinq passages sont transmis au générateur. Un seuil explicite décide si les preuves sont suffisantes.
 
 \diagram{sequence_rag}{Séquence de traitement d'une question RAG}
 
 \section{Reconnaissance et synthèse vocales}
-Whisper est un modèle de reconnaissance vocale entraîné sur des données multilingues \cite{radford2022whisper}. faster-whisper repose sur CTranslate2 et permet une inférence CPU quantifiée. Le modèle medium en mode int8 constitue un compromis entre précision et consommation sur le VPS.
+Whisper est un modèle de reconnaissance vocale entraîné sur des données multilingues \cite{radford2022whisper}. faster-whisper repose sur CTranslate2 et permet une inférence CPU quantifiée. Le modèle medium en mode int8 constitue un compromis entre précision et consommation sur la machine locale.
 
 Pour la synthèse, XTTS-v2 génère localement un signal vocal multilingue. Le coût d'API disparaît, mais le temps de génération et la mémoire augmentent. Un worker unique charge le modèle au démarrage. L'arabe tunisien reste une difficulté : un texte en dialecte ne garantit pas un accent tunisien sans modèle spécialisé et enregistrement de référence autorisé.
 
-\diagram{pipeline_voix}{Pipeline local de traitement vocal}
+\aidiagram[0.70\textheight]{pipeline-voix-local.png}{Pipeline local de traitement vocal}
 
 \section{Choix du socle applicatif}
-\begin{longtable}{p{0.18\textwidth}p{0.27\textwidth}p{0.46\textwidth}}
+\begin{longtable}{|p{0.18\textwidth}|p{0.27\textwidth}|p{0.46\textwidth}|}
 \caption{Justification des technologies retenues}\\
 \toprule\textbf{Technologie}&\textbf{Rôle}&\textbf{Justification}\\\midrule
 \endfirsthead
 \toprule\textbf{Technologie}&\textbf{Rôle}&\textbf{Justification}\\\midrule
 \endhead
-React et Vite&Interface Web&Composants, routage, construction rapide et interface responsive \cite{reactdocs}.\\
-Flask et Gunicorn&API&API Python légère, intégration directe des services IA et exécution de production \cite{flaskdocs}.\\
-MySQL 8&Source de vérité&Conservation transactionnelle, FULLTEXT et compatibilité avec les données existantes.\\
-Qdrant&Base vectorielle&Recherche sémantique, métadonnées filtrables et API dédiée.\\
-Redis&Sessions et files&Sessions partagées, limitation de débit et transport Celery \cite{redisdocs}.\\
-Celery&Tâches longues&Isolation du scraping, de l'ingestion, de l'évaluation et de la voix \cite{celerydocs}.\\
-Groq&Génération&Inférence rapide d'un LLM externe sans déléguer les données canoniques.\\
-Docker Compose&Exploitation&Reproductibilité des services et isolation des dépendances \cite{dockerdocs}.\\
+React et Vite&Interface Web&Composants, routage, construction rapide et interface responsive \cite{reactdocs}.\\\hline
+Flask et Gunicorn&API&API Python légère, intégration directe des services IA et exécution de production \cite{flaskdocs}.\\\hline
+MySQL 8&Source de vérité&Conservation transactionnelle, FULLTEXT et compatibilité avec les données existantes.\\\hline
+Qdrant&Base vectorielle&Recherche sémantique, métadonnées filtrables et API dédiée.\\\hline
+Redis&Sessions et files&Sessions partagées, limitation de débit et transport Celery \cite{redisdocs}.\\\hline
+Celery&Tâches longues&Isolation du scraping, de l'ingestion, de l'évaluation et de la voix \cite{celerydocs}.\\\hline
+Groq&Génération&Inférence rapide d'un LLM externe sans déléguer les données canoniques.\\\hline
+Docker Compose&Exploitation&Reproductibilité des services et isolation des dépendances \cite{dockerdocs}.\\\hline
 \bottomrule
 \end{longtable}
 

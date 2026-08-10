@@ -76,9 +76,9 @@ LOG_LEVEL = os.getenv('LOG_LEVEL', 'INFO')
 LOG_FILE = os.getenv('LOG_FILE', 'tounbot.log')
 
 # ==================== TUNISIE TELECOM CONFIG ====================
-TT_SUPPORT_NUMBER = '1298'
-TT_WEBSITE = 'https://tunisietelecom.tn'
-TT_BUSINESS_URL = 'https://tunisietelecom.tn/entreprise'
+TT_SUPPORT_NUMBER = os.getenv('TT_SUPPORT_NUMBER', '1298')
+TT_WEBSITE = os.getenv('TT_WEBSITE', 'https://tunisietelecom.tn')
+TT_BUSINESS_URL = os.getenv('TT_BUSINESS_URL', 'https://tunisietelecom.tn/entreprise')
 
 # ==================== CACHE CONFIG ====================
 CACHE_ENABLED = os.getenv('CACHE_ENABLED', 'true').lower() == 'true'

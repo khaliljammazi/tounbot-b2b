@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
 import ttLogo from '../assets/tt-logo.svg';
+import usePublicConfig from '../hooks/usePublicConfig';
 import { 
   MessageSquare, 
   Lock, 
@@ -15,6 +16,7 @@ import {
 const LoginPage = () => {
   const navigate = useNavigate();
   const { login, register, loading } = useAuth();
+  const publicConfig = usePublicConfig();
   const [isLogin, setIsLogin] = useState(true);
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
@@ -232,13 +234,13 @@ const LoginPage = () => {
           {/* Support Info */}
           <div className="mt-6 text-center text-sm text-gray-500">
             <p>Besoin d'aide ? Contactez le</p>
-            <p className="font-semibold text-tt-red">1298 (Support Pro 24/7)</p>
+            <p className="font-semibold text-tt-red">{publicConfig.tunisietelecom.support_number} (Support Pro 24/7)</p>
           </div>
         </div>
 
         {/* Footer */}
         <div className="mt-8 text-center text-gray-400 text-sm">
-          <p>© 2024 Tunisie Telecom. Tous droits réservés.</p>
+          <p>© {new Date().getFullYear()} Tunisie Telecom. Tous droits réservés.</p>
         </div>
       </div>
     </div>

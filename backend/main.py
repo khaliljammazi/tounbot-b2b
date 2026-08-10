@@ -163,6 +163,17 @@ def create_app():
                 'error': str(e)
             }), 503
 
+    @app.route('/api/config', methods=['GET'])
+    def public_config():
+        """Configuration publique sans secret pour les clients web."""
+        from backend.utils.runtime_settings import get_flat_settings, nested
+        config = nested(get_flat_settings())
+        return jsonify({
+            "tunisietelecom": config["tunisietelecom"],
+            "ui": config["ui"],
+            "voice": config["voice"],
+        })
+
     @app.route('/metrics', methods=['GET'])
     def metrics():
         return generate_latest(), 200, {"Content-Type": CONTENT_TYPE_LATEST}

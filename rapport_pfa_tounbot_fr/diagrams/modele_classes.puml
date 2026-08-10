@@ -1,10 +1,9 @@
 @startuml
-!pragma layout smetana
 !include style.puml
-left to right direction
+top to bottom direction
 hide circle
 hide empty members
-title Diagramme de classes métier de TounBot
+title Diagramme de classes global de TounBot
 
 class Utilisateur {
   - id : Integer

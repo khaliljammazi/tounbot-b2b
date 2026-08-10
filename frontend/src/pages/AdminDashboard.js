@@ -3,7 +3,6 @@ import {
   Users,
   MessageSquare,
   ThumbsUp,
-  TrendingUp,
   Activity,
   AlertTriangle,
   CheckCircle,
@@ -13,7 +12,6 @@ import {
   Download,
   RefreshCw,
   BarChart3,
-  PieChart,
   Globe2,
   Database,
   Play,
@@ -24,6 +22,7 @@ import {
 } from 'lucide-react';
 import { adminAPI } from '../services/api';
 import toast from 'react-hot-toast';
+import usePublicConfig from '../hooks/usePublicConfig';
 import {
   LineChart,
   Line,
@@ -44,6 +43,7 @@ const AdminDashboard = () => {
   const [pipelineRuns, setPipelineRuns] = useState({ scrapes: [], ingestion: [] });
   const [pipelineAction, setPipelineAction] = useState(null);
   const [overview, setOverview] = useState({ kpis: {}, components: {}, queues: {} });
+  const publicConfig = usePublicConfig();
 
   useEffect(() => {
     loadDashboardData();
@@ -161,7 +161,6 @@ const AdminDashboard = () => {
   }
 
   const stats = dashboardData?.stats || {};
-  const feedbackAnalytics = dashboardData?.feedback_analytics || {};
   const qualityMetrics = dashboardData?.quality_metrics || {};
   const trends = dashboardData?.trends || {};
   const health = dashboardData?.health || {};
@@ -170,9 +169,6 @@ const AdminDashboard = () => {
     return Number.isFinite(parsed) ? parsed : 0;
   };
   const conversationTrends = Array.isArray(trends.conversations) ? trends.conversations : [];
-  const intentTrends = Array.isArray(trends.top_intents)
-    ? trends.top_intents.map(item => ({ ...item, intent: item?.intent || 'Non classé' }))
-    : [];
   const latestScrape = pipelineRuns.scrapes?.[0];
   const latestSuccessfulScrape = pipelineRuns.scrapes?.find(run => run.status === 'succeeded');
   const latestIndex = pipelineRuns.ingestion?.[0];
@@ -482,7 +478,7 @@ const AdminDashboard = () => {
       </section>
 
       {/* Charts Section */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 gap-6">
         {/* Conversation Trend Chart */}
         <div className="card">
           <div className="flex items-center justify-between mb-4">
@@ -501,66 +497,9 @@ const AdminDashboard = () => {
           </ResponsiveContainer>
         </div>
 
-        {/* Top Intents Chart */}
-        <div className="card">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold">Intentions principales</h2>
-            <PieChart size={20} className="text-gray-400" />
-          </div>
-          <ResponsiveContainer width="100%" height={300}>
-            <BarChart data={intentTrends}>
-              <CartesianGrid strokeDasharray="3 3" />
-              <XAxis dataKey="intent" tick={{ fontSize: 12 }} />
-              <YAxis />
-              <Tooltip />
-              <Bar dataKey="count" fill="#0066CC" name="Fréquence" />
-            </BarChart>
-          </ResponsiveContainer>
-        </div>
       </div>
 
-      {/* Feedback Analytics */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="card">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold">Feedback Total</h2>
-            <ThumbsUp size={20} className="text-gray-400" />
-          </div>
-          <div className="text-4xl font-bold text-center py-4">
-            {feedbackAnalytics.total_feedback || 0}
-          </div>
-          <div className="flex justify-around mt-4">
-            <div className="text-center">
-              <div className="text-2xl font-bold text-green-500">
-                {feedbackAnalytics.thumbs_up || 0}
-              </div>
-              <div className="text-sm text-gray-600">👍 Positif</div>
-            </div>
-            <div className="text-center">
-              <div className="text-2xl font-bold text-red-500">
-                {feedbackAnalytics.thumbs_down || 0}
-              </div>
-              <div className="text-sm text-gray-600">👎 Négatif</div>
-            </div>
-          </div>
-        </div>
-
-        <div className="card">
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-lg font-semibold">Taux de satisfaction</h2>
-            <TrendingUp size={20} className="text-gray-400" />
-          </div>
-          <div className="text-4xl font-bold text-center py-4 text-tt-blue">
-            {asNumber(feedbackAnalytics.satisfaction_rate).toFixed(1)}%
-          </div>
-          <div className="mt-4 bg-gray-200 rounded-full h-2">
-            <div
-              className="bg-tt-blue h-2 rounded-full transition-all"
-              style={{ width: `${feedbackAnalytics.satisfaction_rate || 0}%` }}
-            />
-          </div>
-        </div>
-
+      <div className="grid grid-cols-1 gap-6">
         <div className="card">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold">Score de qualité</h2>
@@ -684,7 +623,7 @@ const AdminDashboard = () => {
         </button>
 
         <button
-          onClick={() => window.open('tel:1298')}
+          onClick={() => window.open(`tel:${publicConfig.tunisietelecom.support_number}`)}
           className="card hover:shadow-xl transition-shadow text-left"
         >
           <div className="flex items-center space-x-3">

@@ -5,28 +5,31 @@ Deux acteurs principaux sont retenus. Le \textbf{visiteur} utilise librement le 
 \diagram{cas_utilisation}{Diagramme global des cas d'utilisation}
 
 \section{Exigences fonctionnelles}
-\begin{longtable}{p{0.12\textwidth}p{0.58\textwidth}p{0.18\textwidth}}
+\begin{longtable}{|p{0.12\textwidth}|p{0.58\textwidth}|p{0.18\textwidth}|}
 \caption{Exigences fonctionnelles principales}\\
 \toprule\textbf{ID}&\textbf{Exigence}&\textbf{Acteur}\\\midrule
-F01&Démarrer une conversation sans créer de compte&Visiteur\\
-F02&Choisir français, arabe standard ou arabe tunisien&Visiteur\\
-F03&Recevoir une réponse liée à des sources actives&Visiteur\\
-F04&Afficher les citations et les extraits justificatifs&Visiteur\\
-F05&Enregistrer, transcrire puis corriger un message vocal&Visiteur\\
-F06&Écouter, suspendre et rejouer la réponse&Visiteur\\
-F07&Noter une réponse et indiquer un motif&Visiteur\\
-F08&Consulter, renommer et supprimer ses conversations&Visiteur\\
-F09&Consulter les KPI et la santé des services&Administrateur\\
-F10&Lancer le scraping puis l'indexation&Administrateur\\
-F11&Évaluer le RAG et analyser les échecs&Administrateur\\
-F12&Traiter les questions sans réponse&Administrateur\\
+\endfirsthead
+\toprule\textbf{ID}&\textbf{Exigence}&\textbf{Acteur}\\\midrule
+\endhead
+F01&Démarrer une conversation sans créer de compte&Visiteur\\\hline
+F02&Choisir français, arabe standard ou arabe tunisien&Visiteur\\\hline
+F03&Recevoir une réponse liée à des sources actives&Visiteur\\\hline
+F04&Afficher les citations et les extraits justificatifs&Visiteur\\\hline
+F05&Enregistrer, transcrire puis corriger un message vocal&Visiteur\\\hline
+F06&Écouter, suspendre et rejouer la réponse&Visiteur\\\hline
+F07&Noter une réponse et indiquer un motif&Visiteur\\\hline
+F08&Consulter, renommer et supprimer ses conversations&Visiteur\\\hline
+F09&Consulter les KPI et la santé des services&Administrateur\\\hline
+F10&Lancer le scraping puis l'indexation&Administrateur\\\hline
+F11&Évaluer le RAG et analyser les échecs&Administrateur\\\hline
+F12&Traiter les questions sans réponse&Administrateur\\\hline
 \bottomrule
 \end{longtable}
 
 \section{Exigences non fonctionnelles}
 \begin{itemize}[leftmargin=*]
 \item \textbf{Sécurité :} contrôle serveur des rôles, protection CSRF, limitation des tentatives, validation MIME et isolation des conversations.
-\item \textbf{Performance :} les tâches vocales et d'ingestion ne doivent pas bloquer le chat texte ni le endpoint de santé.
+\item \textbf{Performance :} les tâches vocales et d'ingestion ne doivent pas bloquer le chat texte ni le point d'accès de santé.
 \item \textbf{Disponibilité :} l'échec d'un scraping ne désactive pas le dernier corpus validé.
 \item \textbf{Traçabilité :} chaque réponse factuelle peut exposer ses documents et scores.
 \item \textbf{Accessibilité :} navigation clavier, contrastes, annonces de statut et direction RTL.
@@ -35,56 +38,58 @@ F12&Traiter les questions sans réponse&Administrateur\\
 \end{itemize}
 
 \section{Méthodologie Scrum adaptée}
-Scrum propose un cadre itératif organisé autour d'un Product Backlog, de sprints, de revues et de rétrospectives \cite{scrumguide}. Dans ce PFA individuel, l'étudiant assume la réalisation et l'animation quotidienne. L'encadrant représente le besoin métier et valide les incréments.
+Scrum propose un cadre itératif organisé autour d'un carnet de produit, d'itérations, de revues et de rétrospectives \cite{scrumguide}. Dans ce PFA individuel, l'étudiant assume la réalisation et l'animation quotidienne. L'encadrant représente le besoin métier et valide les incréments.
 
-\diagram{cycle_scrum}{Cycle Scrum adapté au PFA d'un mois}
+\aidiagram[0.40\textheight]{cycle-scrum-pfa.png}{Cycle Scrum adapté au PFA d'un mois}
 
 \begin{table}[H]\centering
 \caption{Répartition des responsabilités Scrum}
-\begin{tabularx}{\textwidth}{p{0.26\textwidth}Y}
+\begin{tabularx}{\textwidth}{|p{0.26\textwidth}|Y|}
 \toprule\textbf{Rôle}&\textbf{Responsabilités}\\\midrule
-Product Owner adapté&Prioriser les besoins, clarifier la valeur, accepter l'incrément.\\
-Scrum Master adapté&Planifier la semaine, lever les blocages, suivre la Definition of Done.\\
-Développeur&Concevoir, coder, tester, documenter et déployer.\\
+Responsable produit adapté&Prioriser les besoins, clarifier la valeur, accepter l'incrément.\\\hline
+Facilitateur Scrum adapté&Planifier la semaine, lever les blocages et suivre les critères de fin.\\\hline
+Développeur&Concevoir, coder, tester, documenter et déployer.\\\hline
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Product Backlog}
-\begin{longtable}{p{0.10\textwidth}p{0.52\textwidth}p{0.15\textwidth}p{0.12\textwidth}}
-\caption{Product Backlog priorisé}\\
-\toprule\textbf{ID}&\textbf{User story}&\textbf{Priorité}&\textbf{Sprint}\\\midrule
-US01&En tant que visiteur, je veux discuter sans inscription.&Must&1\\
-US02&En tant qu'administrateur, je veux un accès protégé.&Must&1\\
-US03&Je veux retrouver mes conversations isolées.&Must&1\\
-US04&Je veux une réponse fondée sur les offres actives.&Must&2\\
-US05&Je veux ouvrir les citations et leurs extraits.&Must&2\\
-US06&Je veux actualiser les connaissances sans perdre le corpus valide.&Must&2\\
-US07&Je veux dicter une question et corriger sa transcription.&Should&3\\
-US08&Je veux écouter la réponse dans la langue choisie.&Should&3\\
-US09&Je veux une interface française, arabe et tunisienne.&Must&3\\
-US10&Je veux suivre les KPI, les erreurs et la qualité RAG.&Must&4\\
-US11&Je veux traiter les questions non résolues.&Should&4\\
-US12&Je veux exploiter l'application sur le VPS.&Must&4\\
+\section{Carnet de produit}
+\begin{longtable}{|p{0.10\textwidth}|p{0.49\textwidth}|p{0.18\textwidth}|p{0.12\textwidth}|}
+\caption{Carnet de produit priorisé}\\
+\toprule\textbf{ID}&\textbf{Besoin utilisateur}&\textbf{Priorité}&\textbf{Itération}\\\midrule
+\endfirsthead
+\toprule\textbf{ID}&\textbf{Besoin utilisateur}&\textbf{Priorité}&\textbf{Itération}\\\midrule
+\endhead
+US01&En tant que visiteur, je veux discuter sans inscription.&Indispensable&1\\\hline
+US02&En tant qu'administrateur, je veux un accès protégé.&Indispensable&1\\\hline
+US03&Je veux retrouver mes conversations isolées.&Indispensable&1\\\hline
+US04&Je veux une réponse fondée sur les offres actives.&Indispensable&2\\\hline
+US05&Je veux ouvrir les citations et leurs extraits.&Indispensable&2\\\hline
+US06&Je veux actualiser les connaissances sans perdre le corpus valide.&Indispensable&2\\\hline
+US07&Je veux dicter une question et corriger sa transcription.&Souhaitable&3\\\hline
+US08&Je veux écouter la réponse dans la langue choisie.&Souhaitable&3\\\hline
+US09&Je veux une interface française, arabe et tunisienne.&Indispensable&3\\\hline
+US10&Je veux suivre les KPI, les erreurs et la qualité RAG.&Indispensable&4\\\hline
+US11&Je veux traiter les questions non résolues.&Souhaitable&4\\\hline
+US12&Je veux exploiter l'application localement avec Docker Compose.&Indispensable&4\\\hline
 \bottomrule
 \end{longtable}
 
-\section{Planification des quatre sprints}
+\section{Planification des quatre itérations}
 \begin{table}[H]\centering
 \caption{Planification mensuelle}
-\begin{tabularx}{\textwidth}{p{0.15\textwidth}p{0.26\textwidth}YY}
-\toprule\textbf{Sprint}&\textbf{Objectif}&\textbf{Incrément}&\textbf{Validation}\\\midrule
-S1&Fondation sécurisée&API, sessions, chat invité, comptes admin&Chat et autorisations\\
-S2&Connaissances fiables&Scraping, ingestion, RAG hybride, citations&Cas multilingues\\
-S3&Expérience vocale&Whisper, XTTS, RTL et dialecte&Audio et échecs\\
-S4&Industrialisation&Dashboard, évaluations, Docker, VPS&Recette globale\\
+\begin{tabularx}{\textwidth}{|p{0.15\textwidth}|p{0.26\textwidth}|Y|Y|}
+\toprule\textbf{Itération}&\textbf{Objectif}&\textbf{Incrément}&\textbf{Validation}\\\midrule
+S1&Fondation sécurisée&API, sessions, chat invité, comptes administrateur&Chat et autorisations\\\hline
+S2&Connaissances fiables&Scraping, ingestion, RAG hybride, citations&Cas multilingues\\\hline
+S3&Expérience vocale&Whisper, XTTS, RTL et dialecte&Audio et échecs\\\hline
+S4&Industrialisation locale&Tableau de bord, évaluations, Docker Compose&Recette globale\\\hline
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\section{Definition of Done et risques}
-Une user story est terminée lorsque le code est intégré, les erreurs sont gérées, les autorisations sont vérifiées, la construction frontend réussit et le comportement est démontrable. Les risques majeurs sont la disponibilité du site source, la mémoire consommée par les modèles vocaux, la qualité du dialecte tunisien et la dépendance au service Groq. Chaque risque possède un repli : dernier corpus valide, worker unique, texte éditable et refus contrôlé.
+\section{Critères de fin et risques}
+Un besoin utilisateur est terminé lorsque le code est intégré, les erreurs sont gérées, les autorisations sont vérifiées, la construction de l'interface réussit et le comportement est démontrable. Les risques majeurs sont la disponibilité du site source, la mémoire consommée par les modèles vocaux, la qualité du dialecte tunisien et la dépendance au service Groq. Chaque risque possède un repli : dernier corpus valide, processus de traitement unique, texte éditable et refus contrôlé.
 
 \section{Conclusion}
 La planification concentre une valeur testable dans chaque semaine. Le chapitre suivant transforme ces besoins en architecture logique, physique et de données.
-\clearpage

@@ -185,8 +185,9 @@ class HybridRagService:
         }
 
     def retrieve(self, query, top_k=None):
+        from backend.utils.runtime_settings import get_setting
         query = self.normalize_query(query)
-        top_k = top_k or RAG_CONFIG["top_k_results"]
+        top_k = top_k or get_setting("rag.top_k_results")
         catalogue_query = self._is_catalogue_query(query)
         lexical = self._browse_active() if catalogue_query else self._lexical(query)
         semantic = self._semantic(query)
@@ -195,13 +196,14 @@ class HybridRagService:
                 for item in fused[:top_k]]
 
     def evidence(self, query, top_k=None):
+        from backend.utils.runtime_settings import get_setting
         """Return hits plus an explicit decision that can be evaluated and audited."""
         normalized = self.normalize_query(query)
         catalogue_query = self._is_catalogue_query(normalized)
         lexical = self._browse_active() if catalogue_query else self._lexical(normalized)
         semantic = self._semantic(normalized)
         fused = reciprocal_rank_fusion({"lexical": lexical, "semantic": semantic})
-        selected = fused[:top_k or RAG_CONFIG["top_k_results"]]
+        selected = fused[:top_k or get_setting("rag.top_k_results")]
         sufficient = not self.is_prompt_injection(query) and bool(selected) and (
             catalogue_query or any(
             (

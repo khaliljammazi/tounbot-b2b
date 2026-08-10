@@ -1,58 +1,62 @@
 \chapter{Conception et architecture}
-\section{Vue d'ensemble}
-L'architecture suit une séparation en couches. Le frontend React porte la présentation et l'état d'interaction. Les routes Flask valident les entrées et délèguent aux services. Les services appliquent les règles métier et utilisent des repositories pour MySQL ou des clients pour Qdrant et Redis. Les traitements longs sont envoyés aux workers Celery.
+\section{Architecture logique globale}
+L'architecture suit une séparation en couches. L'interface React porte la présentation et l'état d'interaction. Les routes Flask valident les entrées et délèguent aux services. Les services appliquent les règles métier et utilisent des dépôts d'accès pour MySQL ou des clients pour Qdrant et Redis. Les traitements longs sont envoyés aux processus Celery.
 
-\diagram{architecture_logique}{Architecture logique de TounBot}
+\aidiagram[0.54\textheight]{architecture-logique-globale.png}{Architecture logique globale de TounBot}
 
-\section{Architecture frontend}
+\section{Architecture de l'interface}
 Le client utilise React Router pour distinguer les routes publiques et administratives. TanStack Query organise les appels, le cache et les états de chargement. Le contexte d'authentification interroge la session serveur ; le contexte de chat gère les conversations, messages, langues et tâches vocales.
 
 Le visiteur n'est pas obligé de créer un compte. Au premier appel nécessitant une identité, le serveur crée un utilisateur invité aléatoire lié à la session. Cette identité isole l'historique sans exposer une inscription. Le lien administrateur ferme explicitement la session invitée avant d'afficher le formulaire d'authentification.
 
-\section{Architecture backend}
-Les endpoints nouveaux sont versionnés sous \texttt{/api/v1}. Les anciens endpoints restent disponibles comme adaptateurs. Les schémas Pydantic bornent les messages à 4\,000 caractères et les paramètres de pagination. Les erreurs applicatives possèdent un code stable et un statut HTTP.
+\section{Architecture du service}
+Les nouveaux points d'accès sont versionnés sous \texttt{/api/v1}. Les anciens points d'accès restent disponibles comme adaptateurs. Les schémas Pydantic bornent les messages à 4\,000 caractères et les paramètres de pagination. Les erreurs applicatives possèdent un code stable et un statut HTTP.
 
 \begin{table}[H]\centering
 \caption{Principaux contrats API}
 \small
-\begin{tabularx}{\textwidth}{p{0.31\textwidth}p{0.12\textwidth}Y}
+\begin{tabularx}{\textwidth}{|p{0.31\textwidth}|p{0.12\textwidth}|Y|}
 \toprule\textbf{Ressource}&\textbf{Méthode}&\textbf{Fonction}\\\midrule
-\texttt{/api/v1/chat/messages}&POST&Envoyer une question et recevoir réponse, citations et métadonnées.\\
-\texttt{/api/v1/conversations}&GET&Retourner les conversations du propriétaire courant.\\
-\texttt{/api/v1/voice/transcriptions}&POST&Créer une tâche Whisper depuis un fichier multipart.\\
-\texttt{/api/v1/voice/synthesis}&POST&Créer une tâche XTTS éphémère.\\
-\texttt{/api/v1/jobs/\{id\}}&GET&Suivre l'état d'une tâche autorisée.\\
-\texttt{/api/v1/admin/scrape}&POST&Lancer un scraping réservé à l'administrateur.\\
-\texttt{/api/v1/admin/index}&POST&Indexer le dernier jeu validé.\\
-\texttt{/api/v1/admin/evaluations}&POST&Exécuter le jeu d'évaluation RAG.\\
+\texttt{/api/v1/chat/messages}&POST&Envoyer une question et recevoir réponse, citations et métadonnées.\\\hline
+\texttt{/api/v1/conversations}&GET&Retourner les conversations du propriétaire courant.\\\hline
+\texttt{/api/v1/voice/transcriptions}&POST&Créer une tâche Whisper depuis un fichier multipart.\\\hline
+\texttt{/api/v1/voice/synthesis}&POST&Créer une tâche XTTS éphémère.\\\hline
+\texttt{/api/v1/jobs/\{id\}}&GET&Suivre l'état d'une tâche autorisée.\\\hline
+\texttt{/api/v1/admin/scrape}&POST&Lancer un scraping réservé à l'administrateur.\\\hline
+\texttt{/api/v1/admin/index}&POST&Indexer le dernier jeu validé.\\\hline
+\texttt{/api/v1/admin/evaluations}&POST&Exécuter le jeu d'évaluation RAG.\\\hline
 \bottomrule
 \end{tabularx}
 \normalsize
 \end{table}
 
-\clearpage
-\section{Modèle de données}
-MySQL demeure le système de référence. Les migrations Alembic ajoutent les structures sans recréer le volume. Le modèle distingue document canonique, exécution d'ingestion et point vectoriel. Une conversation contient plusieurs messages ; le feedback cible précisément un message assistant.
+\section{Architecture physique locale}
+\aidiagram[0.62\textheight]{architecture-physique-locale.png}{Architecture physique locale de l'environnement Docker}
 
-\diagramwide{modele_classes}{Diagramme de classes métier détaillé de TounBot}
+L'environnement local exécute l'interface Vite, l'API, MySQL, Redis, Qdrant et le processus de maintenance avec Docker Compose. Les ports nécessaires sont publiés uniquement sur la machine de développement. Les volumes séparent les données MySQL, Qdrant, le cache des modèles et les fichiers de collecte. L'appel à Groq est le seul échange externe représenté. Nginx, TLS et le VPS ne font pas partie de la validation actuelle.
+
+\section{Diagramme de classes global}
+MySQL demeure le système de référence. Les migrations Alembic ajoutent les structures sans recréer le volume. Le modèle distingue document canonique, exécution d'ingestion et point vectoriel. Une conversation contient plusieurs messages ; l'avis cible précisément un message assistant.
+
+\diagramvertical{modele_classes}{Diagramme de classes global de TounBot}
 
 \begin{table}[H]\centering
 \caption{Entités persistantes majeures}
-\begin{tabularx}{\textwidth}{p{0.27\textwidth}Y}
+\begin{tabularx}{\textwidth}{|p{0.27\textwidth}|Y|}
 \toprule\textbf{Entité}&\textbf{Responsabilité}\\\midrule
-users&Comptes administrateurs et identités invitées.\\
-conversations&Propriétaire, titre, intention et dates.\\
-conversation\_messages&Messages utilisateur/assistant et métadonnées.\\
-message\_feedback&Catégorie, note et commentaire liés à une réponse.\\
-knowledge\_base&Offres canoniques, hash, source et état actif.\\
-scrape\_runs / ingestion\_runs&Historique, statut, compteurs et erreurs.\\
-evaluation\_runs / evaluation\_cases&Résultats de qualité persistants.\\
-unanswered\_questions&Questions regroupées et workflow de résolution.\\
+users&Comptes administrateurs et identités invitées.\\\hline
+conversations&Propriétaire, titre, intention et dates.\\\hline
+conversation\_messages&Messages utilisateur/assistant et métadonnées.\\\hline
+message\_feedback&Catégorie, note et commentaire liés à une réponse.\\\hline
+knowledge\_base&Offres canoniques, empreinte, source et état actif.\\\hline
+scrape\_runs / ingestion\_runs&Historique, statut, compteurs et erreurs.\\\hline
+app\_settings&Paramètres administrables persistés et appliqués au chatbot.\\\hline
+evaluation\_runs / evaluation\_cases&Résultats de qualité persistants.\\\hline
+unanswered\_questions&Questions regroupées et processus de résolution.\\\hline
 \bottomrule
 \end{tabularx}
 \end{table}
 
-\clearpage
 \section{Conception du pipeline RAG}
 \subsection{Collecte et publication atomique}
 Le scraper découvre les pages d'offres, charge les détails avec Chromium puis les normalise. Un répertoire de staging reçoit les HTML et le JSON candidat. Le fichier n'est publié que si le nombre et le ratio d'offres valides dépassent les seuils. En cas d'indisponibilité du site, le dernier fichier valide reste en place.
@@ -70,11 +74,10 @@ L'upload est multipart, limité à 12 Mo et 60 secondes. FFmpeg normalise le fic
 
 Le worker XTTS reçoit le texte confirmé de la réponse. Le fichier WAV est placé dans un volume partagé, téléchargé une fois puis supprimé. Si le service est indisponible, le navigateur peut utiliser sa synthèse comme repli. Aucun enregistrement brut n'est conservé par défaut.
 
-\clearpage
 \section{Sécurité}
 \begin{itemize}[leftmargin=*]
 \item les cookies de session sont \texttt{Secure}, \texttt{HttpOnly} et \texttt{SameSite=Lax} ;
-\item Redis permet de partager les sessions entre workers Gunicorn ;
+\item Redis permet de partager les sessions entre processus Gunicorn ;
 \item la protection CSRF s'applique aux mutations authentifiées ;
 \item Flask-Limiter borne la connexion et les appels coûteux ;
 \item chaque conversation et chaque tâche asynchrone vérifient leur propriétaire ;
@@ -82,12 +85,5 @@ Le worker XTTS reçoit le texte confirmé de la réponse. Le fichier WAV est pla
 \item les fichiers audio sont validés après décodage, pas seulement par leur extension.
 \end{itemize}
 
-\clearpage
-\section{Architecture physique}
-\diagram{architecture_physique}{Architecture physique sur le VPS OVH}
-
-Nginx et Redis sont fournis par l'environnement du VPS. Le réseau Docker interne empêche l'exposition directe de MySQL et Qdrant. Seule l'application rejoint aussi le réseau partagé avec Nginx. Les volumes séparent les données MySQL, Qdrant, le cache des modèles et les fichiers audio temporaires.
-
 \section{Conclusion}
 La conception isole les opérations coûteuses, maintient la source de vérité et applique l'autorisation au point d'accès. Elle rend possible une réalisation incrémentale, détaillée au chapitre suivant.
-\clearpage

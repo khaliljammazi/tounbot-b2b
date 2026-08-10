@@ -4,11 +4,11 @@ Ce projet de fin d'année avait pour objectif de concevoir un assistant intellig
 
 La contribution principale réside dans l'intégration cohérente de plusieurs mécanismes. MySQL conserve la vérité métier, Qdrant apporte la similarité sémantique, la recherche FULLTEXT sécurise les termes exacts et RRF fusionne les rangs. Groq intervient après la récupération et reçoit une consigne de génération fondée. La réponse refuse lorsque les preuves sont insuffisantes. Les questions non résolues alimentent un workflow plutôt que d'être ignorées.
 
-La chaîne locale Whisper/XTTS démontre qu'une expérience vocale peut être déployée sans clé TTS externe. L'isolation en workers préserve le chat texte sur un VPS sans GPU. Le dashboard, les exécutions persistantes et les healthchecks rapprochent le prototype d'un service exploitable.
+La chaîne locale Whisper/XTTS montre qu'une expérience vocale peut fonctionner sans clé TTS externe. L'isolation en workers préserve le chat texte sur une machine locale sans GPU dédié. Le dashboard, les paramètres persistants, les exécutions suivies et les healthchecks rapprochent le prototype d'un service exploitable, sans constituer encore une validation VPS.
 
 L'organisation en quatre sprints a permis de livrer successivement la fondation, la connaissance, la voix puis l'industrialisation. Chaque difficulté a produit une amélioration architecturale : séparation des rôles après le problème de session invitée, publication atomique après l'indisponibilité du site source, et workers spécialisés après l'observation de la consommation mémoire.
 
-Les perspectives prioritaires sont l'extension du jeu d'évaluation à cent cas validés, la validation stricte des prix, le fine-tuning tunisien avec une voix consentie, l'automatisation des sauvegardes et restaurations, ainsi qu'un déploiement sans interruption. Une phase ultérieure pourra ajouter la comparaison structurée de deux offres et l'explication « Pourquoi cette réponse ? ».
+Les perspectives prioritaires sont l'extension du jeu d'évaluation à cent cas validés, la validation stricte des prix, le fine-tuning tunisien avec une voix consentie, l'automatisation des sauvegardes et restaurations, puis un déploiement VPS initial sécurisé. Une phase ultérieure pourra ajouter la comparaison structurée de deux offres et l'explication « Pourquoi cette réponse ? ».
 
 TounBot constitue ainsi une base technique réaliste pour une assistance B2B transparente : l'intelligence générative améliore le dialogue, tandis que la recherche, les citations et les contrôles conservent la confiance.
 
@@ -18,14 +18,14 @@ La poursuite du projet peut être organisée en trois horizons. À court terme, 
 
 \begin{table}[H]\centering
 \caption{Feuille de route après le PFA}
-\begin{tabularx}{\textwidth}{p{0.19\textwidth}p{0.30\textwidth}Y}
+\begin{tabularx}{\textwidth}{|p{0.19\textwidth}|p{0.30\textwidth}|Y|}
 \toprule\textbf{Horizon}&\textbf{Action prioritaire}&\textbf{Résultat attendu}\\\midrule
-Court terme&100 cas RAG et validation des prix&Seuils d'acceptation objectivement mesurés\\
-Court terme&Corpus vocal tunisien consenti&WER par langue et voix plus naturelle\\
-Moyen terme&Sauvegarde et restauration&Reprise documentée de MySQL et Qdrant\\
-Moyen terme&Alertes et test de charge&Capacité VPS connue et incidents détectés\\
-Long terme&Comparaison d'offres&Tableau structuré fondé sur les mêmes preuves\\
-Long terme&Explication de réponse&Filtres, scores et extraits rendus compréhensibles\\
+Court terme&100 cas RAG et validation des prix&Seuils d'acceptation objectivement mesurés\\\hline
+Court terme&Corpus vocal tunisien consenti&WER par langue et voix plus naturelle\\\hline
+Moyen terme&Sauvegarde et restauration&Reprise documentée de MySQL et Qdrant\\\hline
+Moyen terme&Déploiement VPS, alertes et test de charge&Capacité distante connue et incidents détectés\\\hline
+Long terme&Comparaison d'offres&Tableau structuré fondé sur les mêmes preuves\\\hline
+Long terme&Explication de réponse&Filtres, scores et extraits rendus compréhensibles\\\hline
 \bottomrule
 \end{tabularx}
 \end{table}

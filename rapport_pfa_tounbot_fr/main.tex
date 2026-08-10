@@ -26,7 +26,7 @@
 \newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
 \renewcommand{\toprule}{\hline\rowcolor{tableheader}}
 \renewcommand{\midrule}{\hline}
-\renewcommand{\bottomrule}{\hline}
+\renewcommand{\bottomrule}{}
 \setlength{\headheight}{15pt}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[R]{\small\nouppercase{\leftmark}}
@@ -35,10 +35,10 @@
 \renewcommand{\headrulewidth}{0.4pt}\renewcommand{\footrulewidth}{0.4pt}
 \fancypagestyle{plain}{\fancyhf{}\fancyfoot[L]{\small TounBot -- Assistant conversationnel intelligent B2B}\fancyfoot[R]{\thepage}\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0.4pt}}
 \newcommand{\projecttitle}{Conception et réalisation d'un assistant conversationnel intelligent B2B pour Tunisie Telecom}
-\newcommand{\studentname}{Nom et prénom à compléter}
-\newcommand{\institution}{Établissement à compléter}
-\newcommand{\academicsupervisor}{Encadrant académique à compléter}
-\newcommand{\companysupervisor}{Encadrant professionnel à compléter}
+\newcommand{\studentname}{Eya Ben Rejeb}
+\newcommand{\institution}{Université Ibn Khaldoun}
+\newcommand{\academicsupervisor}{Asma Jmili}
+\newcommand{\companysupervisor}{Asma Jmili}
 \newcommand{\diagram}[2]{%
   \begin{figure}[H]\centering
   \includegraphics[width=0.96\textwidth,height=0.42\textheight,keepaspectratio]{diagrams/rendered/#1.png}
@@ -54,6 +54,16 @@
   \end{figure}
   \end{landscape}
   \clearpage}
+\newcommand{\aidiagram}[3][0.72\textheight]{%
+  \begin{figure}[htbp]\centering
+  \includegraphics[width=0.94\textwidth,height=#1,keepaspectratio]{assets/architecture/#2}
+  \caption{#3}\label{fig:#2}
+  \end{figure}}
+\newcommand{\diagramvertical}[2]{%
+  \begin{figure}[htbp]\centering
+  \includegraphics[width=0.94\textwidth,height=0.74\textheight,keepaspectratio]{diagrams/rendered/#1.png}
+  \caption{#2}\label{fig:#1}
+  \end{figure}}
 \newcommand{\captureplaceholder}[2]{%
   \begin{figure}[H]\centering
   \IfFileExists{assets/screenshots/#1}{\includegraphics[width=0.94\textwidth,height=0.34\textheight,keepaspectratio]{assets/screenshots/#1}}{%

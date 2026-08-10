@@ -1,24 +1,22 @@
 @startuml
 !include style.puml
 top to bottom direction
-cloud "Navigateur" as B
-component "Nginx + TLS" as N
+cloud "Navigateur local" as B
+component "Frontend Vite" as F
 component "Flask / Gunicorn" as A
-component "Prometheus / Alertmanager" as P
-component "Workers Celery" as W
+component "Worker Celery maintenance" as W
 database "Redis" as R
 database "MySQL" as M
 database "Qdrant" as Q
-folder "Logs JSON" as L
-B --> N : HTTPS
-N --> A : réseau Docker partagé
+folder "Volumes et logs locaux" as L
+B --> F : HTTP :3000
+F --> A : HTTP :5000
 A --> R : sessions / jobs
-R --> W : files
+R --> W : file maintenance
 A --> M
 A --> Q
 W --> M
 W --> Q
-A --> P : /metrics
 A --> L
 W --> L
 @enduml

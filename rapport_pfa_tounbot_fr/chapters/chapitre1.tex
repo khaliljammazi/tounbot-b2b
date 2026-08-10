@@ -3,6 +3,13 @@
 \section{Présentation de Tunisie Telecom}
 Tunisie Telecom est un opérateur historique du secteur tunisien des télécommunications. Son activité couvre des services fixes, mobiles, Internet et des solutions destinées aux organisations. Le segment entreprise possède des besoins distincts du grand public : continuité de service, sécurité des échanges, raccordement multi-sites, accompagnement contractuel et capacité d'évolution.
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.48\textwidth,height=0.18\textheight,keepaspectratio]{assets/logos/logo-entreprise-source.jpg}
+\caption{Logo de Tunisie Telecom}
+\label{fig:logo-tunisie-telecom}
+\end{figure}
+
 Dans ce contexte, le site institutionnel constitue une source importante pour présenter les offres. Cependant, l'utilisateur doit connaître la terminologie, parcourir plusieurs catégories et interpréter des caractéristiques techniques. Le besoin n'est donc pas seulement d'afficher des pages, mais d'aider le client à transformer une situation métier en critères de choix.
 
 \section{Étude de l'existant}
@@ -19,13 +26,13 @@ Un chatbot fondé sur des règles améliore la disponibilité, mais ne traite co
 
 \begin{table}[H]\centering
 \caption{Analyse synthétique des solutions existantes}
-\begin{tabularx}{\textwidth}{p{0.22\textwidth}YYY}
+\begin{tabularx}{\textwidth}{|p{0.22\textwidth}|Y|Y|Y|}
 \toprule\textbf{Solution}&\textbf{Avantage}&\textbf{Limite}&\textbf{Besoin couvert}\\\midrule
-Navigation Web&Contenu officiel&Recherche longue&Consultation autonome\\
-Support 1298&Réponse humaine&Disponibilité et charge&Cas urgents\\
-Chatbot à règles&Réponse rapide&Peu flexible&FAQ simples\\
-LLM seul&Dialogue naturel&Réponses non garanties&Compréhension\\
-RAG hybride&Réponse contextualisée&Pipeline plus complexe&Assistance fiable\\
+Navigation Web&Contenu officiel&Recherche longue&Consultation autonome\\\hline
+Support 1298&Réponse humaine&Disponibilité et charge&Cas urgents\\\hline
+Chatbot à règles&Réponse rapide&Peu flexible&FAQ simples\\\hline
+LLM seul&Dialogue naturel&Réponses non garanties&Compréhension\\\hline
+RAG hybride&Réponse contextualisée&Chaîne de traitement plus complexe&Assistance fiable\\\hline
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -36,7 +43,7 @@ La problématique retenue est la suivante :
 \textit{Comment concevoir un assistant conversationnel B2B multilingue capable de guider un visiteur vers les offres de Tunisie Telecom, de fournir des réponses vocales et textuelles, tout en garantissant la traçabilité des informations et une administration opérationnelle des connaissances ?}
 \end{quote}
 
-Cette question implique cinq sous-problèmes : l'accès invité sécurisé, la compréhension multilingue, la recherche dans un catalogue évolutif, la prévention des affirmations non justifiées et l'exploitation sur un VPS aux ressources limitées.
+Cette question implique cinq sous-problèmes : l'accès invité sécurisé, la compréhension multilingue, la recherche dans un catalogue évolutif, la prévention des affirmations non justifiées et l'exploitation locale avec des ressources limitées.
 
 \section{Objectifs}
 L'objectif général consiste à livrer un prototype déployé et exploitable. Les objectifs spécifiques sont :
@@ -47,7 +54,7 @@ L'objectif général consiste à livrer un prototype déployé et exploitable. L
 \item produire des citations rattachées aux documents actifs ;
 \item intégrer la transcription et la synthèse vocales locales ;
 \item supporter le français, l'arabe standard et l'arabe tunisien ;
-\item fournir des indicateurs de qualité et un workflow pour les questions sans réponse ;
+\item fournir des indicateurs de qualité et un processus de suivi pour les questions sans réponse ;
 \item conteneuriser et déployer l'ensemble sans supprimer les données existantes.
 \end{enumerate}
 
@@ -57,7 +64,7 @@ TounBot se compose d'une interface React, d'une API Flask et de services asynchr
 \captureplaceholder{chat-accueil.png}{Accueil du chat invité TounBot}
 
 \section{Contraintes et périmètre}
-Le projet a été réalisé en un mois sur un VPS de six cœurs CPU et douze gigaoctets de mémoire, sans GPU. La voix doit donc limiter la concurrence et charger les modèles une seule fois par worker. Les enregistrements sont éphémères. Le système ne remplace pas un conseiller : les cas urgents et les informations absentes sont orientés vers le support professionnel 1298.
+Le projet a été réalisé et validé localement avec Docker Desktop, sur CPU et sans GPU dédié. La voix doit donc limiter la concurrence et charger les modèles une seule fois par processus de traitement. Les enregistrements sont éphémères. Le système ne remplace pas un conseiller : les cas urgents et les informations absentes sont orientés vers le numéro de support configuré. Le scénario VPS est préparé, mais il n'est pas considéré comme opérationnel dans ce rapport.
 
 \section{Conclusion}
 L'étude met en évidence un besoin d'assistance naturelle mais contrôlée. Le chapitre suivant analyse les concepts et technologies permettant d'atteindre cet équilibre.

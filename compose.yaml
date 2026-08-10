@@ -1,6 +1,22 @@
 services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+    restart: unless-stopped
+
   mysql:
     image: mysql:8.4
+    ports:
+      - "3306:3306"
     environment:
       MYSQL_ROOT_PASSWORD: tounbot-local
       MYSQL_DATABASE: tt_chatbot_b2b
@@ -22,14 +38,79 @@ services:
       DB_USER: root
       DB_PASSWORD: tounbot-local
       DB_NAME: tt_chatbot_b2b
-      SECRET_KEY: change-this-before-production
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      SECRET_KEY: ${SECRET_KEY}
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-admin}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@localhost.test}
+      LLM_PROVIDER: ${LLM_PROVIDER:-groq}
+      GROQ_API_KEY: ${GROQ_API_KEY}
+      GROQ_MODEL: ${GROQ_MODEL:-llama-3.3-70b-versatile}
+      RAG_RETRIEVAL: hybrid
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-tounbot_knowledge}
+      LOCAL_EMBEDDING_MODEL: ${LOCAL_EMBEDDING_MODEL:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}
+      PRELOAD_RAG_MODEL: "true"
+      HF_HUB_DISABLE_XET: "1"
+      HF_HOME: /home/appuser/.cache/huggingface
+      GUNICORN_WORKERS: "1"
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:3000}
       FLASK_DEBUG: "false"
     ports:
       - "5000:5000"
+    volumes:
+      - ./tmp/huggingface-cache:/home/appuser/.cache/huggingface
+      - scrape_data:/data
+      - ./backend:/app/backend
+      - ./migrations:/app/migrations
     depends_on:
       mysql:
         condition: service_healthy
+      redis:
+        condition: service_started
+      qdrant:
+        condition: service_started
+    restart: unless-stopped
+
+  maintenance-worker:
+    image: pfaaya-web
+    entrypoint: []
+    command: ["celery", "-A", "backend.extensions.celery_app", "worker", "-Q", "maintenance", "--concurrency=1", "--loglevel=INFO"]
+    environment:
+      DB_HOST: mysql
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: tounbot-local
+      DB_NAME: tt_chatbot_b2b
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+      QDRANT_URL: http://qdrant:6333
+      QDRANT_COLLECTION: ${QDRANT_COLLECTION:-tounbot_knowledge}
+      LOCAL_EMBEDDING_MODEL: ${LOCAL_EMBEDDING_MODEL:-sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2}
+      HF_HUB_DISABLE_XET: "1"
+      HF_HOME: /home/appuser/.cache/huggingface
+      SCRAPE_DATA_DIR: /data
+      SCRAPED_DATA_PATH: /data/latest.json
+      CHROMEDRIVER_PATH: /usr/bin/chromedriver
+      CHROME_BINARY: /usr/bin/chromium
+      SCRAPER_PAGE_TIMEOUT_SECONDS: ${SCRAPER_PAGE_TIMEOUT_SECONDS:-30}
+      SCRAPER_MAX_CONSECUTIVE_FAILURES: ${SCRAPER_MAX_CONSECUTIVE_FAILURES:-4}
+    volumes:
+      - ./tmp/huggingface-cache:/home/appuser/.cache/huggingface
+      - scrape_data:/data
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_started
+      qdrant:
+        condition: service_started
     restart: unless-stopped
 
 volumes:
   mysql_data:
+  qdrant_data:
+  scrape_data:

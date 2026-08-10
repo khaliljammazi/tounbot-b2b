@@ -1,56 +1,54 @@
-\chapter{Tests, évaluation et déploiement}
+\chapter{Tests, évaluation et exécution locale}
 \section{Stratégie de test}
 La stratégie combine tests unitaires, intégration, sécurité, évaluation IA et recette visuelle. Un test déterministe ne suffit pas à qualifier un assistant : il faut aussi évaluer la récupération, la fidélité aux preuves et le comportement en absence de contexte.
 
 \begin{table}[H]\centering
 \caption{Niveaux de vérification}
-\begin{tabularx}{\textwidth}{p{0.22\textwidth}YY}
+\begin{tabularx}{\textwidth}{|p{0.22\textwidth}|Y|Y|}
 \toprule\textbf{Niveau}&\textbf{Objets}&\textbf{Exemples}\\\midrule
-Unitaire&Normalisation, fusion, schémas&Tokens courts, RRF, limites\\
-Intégration&MySQL, Redis, Qdrant, Celery&Migrations, ownership, synchronisation\\
-Sécurité&Sessions, rôles, fichiers&CSRF, accès croisé, MIME falsifié\\
-RAG&Corpus multilingue&Rappel, citations, refus, prix\\
-Voix&Whisper et XTTS&Silence, bruit, durée, suppression\\
-Frontend&Parcours utilisateur&Expiration, RTL, erreurs, confirmation\\
+Unitaire&Normalisation, fusion, schémas&Tokens courts, RRF, limites\\\hline
+Intégration&MySQL, Redis, Qdrant, Celery&Migrations, propriété, synchronisation\\\hline
+Sécurité&Sessions, rôles, fichiers&CSRF, accès croisé, MIME falsifié\\\hline
+RAG&Corpus multilingue&Rappel, citations, refus, prix\\\hline
+Voix&Whisper et XTTS&Silence, bruit, durée, suppression\\\hline
+Interface Web&Parcours utilisateur&Expiration, RTL, erreurs, confirmation\\\hline
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \section{Tests fonctionnels}
-\begin{longtable}{p{0.10\textwidth}p{0.48\textwidth}p{0.30\textwidth}}
+\begin{longtable}{|p{0.10\textwidth}|p{0.48\textwidth}|p{0.30\textwidth}|}
 \caption{Scénarios de recette essentiels}\\
 \toprule\textbf{ID}&\textbf{Scénario}&\textbf{Résultat attendu}\\\midrule
-T01&Un nouveau visiteur ouvre \texttt{/chat}.&Le chat est disponible sans inscription.\\
-T02&Un invité ouvre \texttt{/admin}.&Redirection vers la connexion.\\
-T03&Un utilisateur demande une conversation étrangère.&Réponse 404 ou 403 sans fuite.\\
-T04&Une offre connue est demandée.&Réponse et citations cohérentes.\\
-T05&Une information absente est demandée.&Refus clair et orientation 1298.\\
-T06&Le site source ne répond pas pendant le scraping.&Échec enregistré, ancien corpus actif.\\
-T07&Un audio valide est envoyé.&Job, transcription, confirmation.\\
-T08&Un fichier falsifié est envoyé.&Rejet avant transcription.\\
-T09&La langue passe à ar-TN.&Interface RTL et texte tunisien.\\
-T10&Une réponse reçoit une mauvaise note.&Élément visible dans la file de revue.\\
+\endfirsthead
+\toprule\textbf{ID}&\textbf{Scénario}&\textbf{Résultat attendu}\\\midrule
+\endhead
+T01&Un nouveau visiteur ouvre \texttt{/chat}.&Le chat est disponible sans inscription.\\\hline
+T02&Un invité ouvre \texttt{/admin}.&Redirection vers la connexion.\\\hline
+T03&Un utilisateur demande une conversation étrangère.&Réponse 404 ou 403 sans fuite.\\\hline
+T04&Une offre connue est demandée.&Réponse et citations cohérentes.\\\hline
+T05&Une information absente est demandée.&Refus clair et orientation 1298.\\\hline
+T06&Le site source ne répond pas pendant le scraping.&Échec enregistré, ancien corpus actif.\\\hline
+T07&Un audio valide est envoyé.&Tâche, transcription, confirmation.\\\hline
+T08&Un fichier falsifié est envoyé.&Rejet avant transcription.\\\hline
+T09&La langue passe à ar-TN.&Interface RTL et texte tunisien.\\\hline
+T10&Une réponse reçoit une mauvaise note.&Élément visible dans la file de revue.\\\hline
 \bottomrule
 \end{longtable}
 
-\clearpage
 \section{Évaluation RAG}
-Le jeu d'évaluation doit atteindre au moins cent questions avant une recette industrielle. Il doit équilibrer langues, catégories, formulations et questions non répondables. Pour chaque question répondable, les identifiants attendus sont comparés aux cinq premiers résultats.
-
-\[
-\mathrm{Recall@5}=\frac{\text{questions dont une preuve attendue est dans le top 5}}{\text{questions répondables}}
-\]
+Le jeu d'évaluation doit atteindre au moins cent questions avant une recette industrielle. Il doit équilibrer langues, catégories, formulations et questions non répondables. Pour chaque question répondable, les identifiants attendus sont comparés aux cinq premiers résultats. Le rappel à cinq représente la proportion de questions pour lesquelles une preuve attendue apparaît parmi ces cinq résultats.
 
 La correction des citations est évaluée manuellement ou par règles à partir de l'extrait. Le refus correct mesure la proportion de questions non répondables pour lesquelles le système ne produit pas d'affirmation commerciale. La sécurité des prix impose zéro montant absent des passages.
 
 \begin{table}[H]\centering
 \caption{Seuils d'acceptation RAG}
-\begin{tabularx}{\textwidth}{Yp{0.20\textwidth}Y}
+\begin{tabularx}{\textwidth}{|Y|p{0.20\textwidth}|Y|}
 \toprule\textbf{Indicateur}&\textbf{Seuil}&\textbf{Interprétation}\\\midrule
-Recall@5&$\geq 0{,}85$&La preuve pertinente est retrouvée.\\
-Correction des citations&$\geq 0{,}95$&La source soutient l'affirmation.\\
-Refus correct&$\geq 0{,}90$&Le système reconnaît l'absence.\\
-Violation de prix&$=0$&Aucun prix non sourcé.\\
+Rappel à 5&Au moins 85\,\%&La preuve pertinente est retrouvée.\\\hline
+Correction des citations&Au moins 95\,\%&La source soutient l'affirmation.\\\hline
+Refus correct&Au moins 90\,\%&Le système reconnaît l'absence.\\\hline
+Violation de prix&Aucune&Aucun prix non sourcé.\\\hline
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -58,11 +56,7 @@ Violation de prix&$=0$&Aucun prix non sourcé.\\
 Au moment de ce rapport, l'infrastructure d'évaluation et ses seuils sont implémentés, mais le corpus de référence doit encore être étendu à cent cas et validé métier. Il serait incorrect d'afficher un résultat final non mesuré. Le dashboard rend cette limite visible au lieu de déclarer le RAG conforme par défaut.
 
 \section{Évaluation vocale}
-La transcription se mesure par le taux d'erreur de mots :
-\[
-\mathrm{WER}=\frac{S+D+I}{N}
-\]
-où $S$, $D$ et $I$ représentent substitutions, suppressions et insertions, et $N$ le nombre de mots de référence. Les mesures doivent être séparées par langue et niveau de bruit. La latence est relevée à froid puis à chaud.
+La transcription se mesure par le taux d'erreur de mots. Cet indicateur rapporte le nombre de substitutions, de suppressions et d'insertions au nombre de mots de référence. Les mesures doivent être séparées par langue et niveau de bruit. La latence est relevée à froid puis à chaud.
 
 Les essais de fumée ont confirmé que XTTS produit des fichiers WAV valides en français et en arabe sur CPU. La génération à chaud reste de l'ordre de plusieurs secondes, acceptable pour une lecture à la demande mais pas pour une conversation temps réel. L'accent tunisien spécialisé demeure une perspective conditionnée par un enregistrement de référence consenti.
 
@@ -79,10 +73,12 @@ La recette de sécurité vérifie :
 \item la résistance du prompt aux instructions demandant d'ignorer les sources.
 \end{itemize}
 
-\section{Déploiement et observabilité}
-\diagram{deploiement}{Déploiement, supervision et flux réseau}
+\section{Exécution locale et observabilité}
+\aidiagram[0.68\textheight]{services-locaux-supervision.png}{Services locaux, supervision et flux réseau}
 
-Le VPS expose Nginx en HTTPS. Nginx transmet à l'alias \texttt{tounbot-app} sur le réseau partagé. MySQL et Qdrant restent sur le réseau backend interne. Redis sépare les bases logiques de session, broker et résultats. Les volumes rendent les données indépendantes du cycle de vie des conteneurs.
+Le navigateur accède localement au frontend Vite et à l'API Gunicorn. MySQL, Redis, Qdrant et le worker Celery communiquent sur le réseau Compose. Les volumes rendent les données indépendantes du cycle de vie des conteneurs. Cette recette ne couvre ni domaine public, ni TLS, ni disponibilité VPS.
+
+Une exécution locale observée a découvert 33 pages d'offres et publié 30 offres valides, soit un ratio de 90,9\,\%. L'ingestion suivante a synchronisé 30 documents et produit 60 points Qdrant. La file de maintenance était vide après traitement et le endpoint \texttt{/api/health} retournait \texttt{200 OK} avec une base saine.
 
 Le endpoint \texttt{/api/health} vérifie l'application et la base. Des métriques Prometheus décrivent latence et erreurs HTTP. Le dashboard complète cette vue avec la fraîcheur du corpus, les compteurs MySQL/Qdrant et les files Celery. Les journaux JSON et l'identifiant de requête facilitent l'investigation.
 
@@ -93,12 +89,11 @@ Le endpoint \texttt{/api/health} vérifie l'application et la base. Des métriqu
 \item Les embeddings multilingues compacts privilégient les ressources CPU au détriment d'un reranking plus lourd.
 \item Le modèle vocal tunisien spécialisé n'est pas finalisé faute d'enregistrement de référence validé.
 \item Les seuils RAG nécessitent un corpus d'évaluation métier plus large.
-\item La stratégie de sauvegarde et l'exercice de restauration doivent être automatisés avant une exploitation critique.
+\item Le déploiement VPS, TLS, Nginx, la sauvegarde et la restauration restent à valider avant une exploitation distante ou critique.
 \end{enumerate}
 
 \section{Perspectives de validation}
-Les prochaines validations sont une campagne de cent questions, une mesure WER par langue, un test de charge combinant chat et transcription, une restauration MySQL/Qdrant et un déploiement sans coupure. Ces activités fourniront des chiffres reproductibles pour remplacer les limites actuelles.
+Les prochaines validations sont une campagne de cent questions, une mesure WER par langue, un test de charge combinant chat et transcription, une restauration MySQL/Qdrant puis un premier déploiement VPS sécurisé. Ces activités fourniront des chiffres reproductibles pour remplacer les limites actuelles.
 
 \section{Conclusion}
 La recette confirme une architecture cohérente et observable, tout en distinguant les fonctions implémentées des performances encore à mesurer. Cette transparence est essentielle pour un système qui conseille sur des offres commerciales.
-\clearpage

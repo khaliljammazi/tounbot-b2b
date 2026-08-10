@@ -13,7 +13,6 @@ La validation couvre la connexion administrateur, le refus anonyme des API admin
 
 \captureplaceholder{login-admin.png}{Page de connexion de l'espace administrateur}
 
-\clearpage
 \section{Sprint 2 -- Scraping et RAG hybride}
 \subsection{Objectif et backlog}
 Le deuxième sprint devait rendre les réponses vérifiables. Il inclut la collecte, la publication atomique, l'indexation MySQL/Qdrant, la recherche hybride, les citations et le refus contrôlé.
@@ -31,7 +30,6 @@ Les résultats lexicaux et sémantiques sont fusionnés. Le service renvoie pour
 \subsection{Validation et rétrospective}
 Les cas incluent français, arabe, tunisien latin et arabe, fautes, tokens courts, contexte multi-tour, absence de réponse et injection de prompt. La rétrospective a conduit à conserver les questions refusées dans une file administrable plutôt que de perdre cette information.
 
-\clearpage
 \section{Sprint 3 -- Voix et multilinguisme}
 \subsection{Objectif}
 Le troisième sprint transforme l'assistant textuel en expérience multimodale sans introduire une API TTS payante. L'utilisateur doit garder le contrôle du texte reconnu.
@@ -42,7 +40,7 @@ Le navigateur enregistre en WebM/Opus lorsque ce format est disponible. L'API v�
 \subsection{Synthèse}
 XTTS-v2 est isolé dans une image Docker compatible avec ses dépendances. Le modèle est chargé une fois. La concurrence vaut un afin de respecter les 12 Go de RAM. Le texte français utilise la voix française ; l'arabe standard et tunisien utilisent la chaîne arabe. La limite actuelle est explicitée : sans enregistrement de référence autorisé et modèle tunisien spécialisé, la prononciation peut rester proche de l'arabe standard.
 
-\captureplaceholder{voice-review.png}{Confirmation de la transcription vocale avant envoi}
+\captureplaceholder{voice-review.png}{Transcription vocale réelle en cours avec Whisper}
 
 \subsection{Internationalisation}
 Les textes de l'interface sont séparés pour \texttt{fr-FR}, \texttt{ar} et \texttt{ar-TN}. Les deux variantes arabes activent RTL, mais n'emploient pas le même vocabulaire. Les messages de refus, d'assistance et de chargement suivent la langue choisie. Le changement de langue influence aussi la transcription et la synthèse.
@@ -50,13 +48,12 @@ Les textes de l'interface sont séparés pour \texttt{fr-FR}, \texttt{ar} et \te
 \subsection{Validation}
 Les fixtures prévues couvrent parole propre et bruitée, silence, audio corrompu, dépassement de taille et mélange de langues. L'audio temporaire est vérifié comme supprimé après traitement. La santé HTTP reste disponible pendant une transcription.
 
-\clearpage
-\section{Sprint 4 -- Administration, qualité et déploiement}
+\section{Sprint 4 -- Administration, qualité et exécution locale}
 \subsection{Objectif et backlog}
-Le dernier sprint rend l'application exploitable. Il regroupe le redesign, les KPI, l'évaluation RAG, le workflow des questions sans réponse, Docker Compose et le déploiement.
+Le dernier sprint rend l'application exploitable localement. Il regroupe le redesign, les KPI, l'évaluation RAG, le workflow des questions sans réponse, les paramètres persistants et Docker Compose.
 
 \subsection{Interface client et espace admin}
-Le design reprend l'identité visuelle bleue et cyan de Tunisie Telecom. Le logo officiel remplace les marques « TT » textuelles. Le chat présente une barre de conversations, des suggestions, les sources et les commandes vocales. Le dashboard est séparé et affiche les utilisateurs actifs, conversations, messages, note moyenne, fraîcheur du dataset, documents MySQL, vecteurs Qdrant, files Celery et réponses à revoir.
+Le design reprend l'identité visuelle bleue et cyan de Tunisie Telecom. Le logo officiel remplace les marques « TT » textuelles. Le chat présente une barre de conversations, des suggestions configurables, les sources et les commandes vocales. Le dashboard affiche les utilisateurs actifs, conversations, messages, fraîcheur du dataset, documents MySQL, vecteurs Qdrant, files Celery et réponses à revoir. Une page Paramètres enregistre dans MySQL le fournisseur et le modèle LLM, le nombre de résultats RAG, les coordonnées de support, les textes d'accueil et les options vocales publiques.
 
 \captureplaceholder{dashboard-kpi.png}{Dashboard administrateur et indicateurs opérationnels}
 
@@ -65,26 +62,24 @@ Une exécution d'évaluation persiste chaque cas et ses documents retrouvés. Le
 
 \captureplaceholder{rag-quality.png}{Évaluation RAG et workflow des questions sans réponse}
 
-\subsection{Déploiement}
-Le fichier \texttt{compose.vps.yaml} réutilise le Redis, Nginx et le réseau partagé déjà présents. Il crée MySQL, Qdrant, l'application, le worker maintenance, le worker vocal et le worker TTS. Alembic s'exécute au démarrage. Les services possèdent une politique de redémarrage et des healthchecks.
+\subsection{Exécution locale}
+Le fichier \texttt{compose.yaml} crée MySQL, Redis, Qdrant, l'application et le worker de maintenance. Alembic s'exécute au démarrage, les modèles d'embedding sont mis en cache et les données sont conservées dans des volumes. Le frontend Vite est accessible sur \texttt{localhost:3000} et l'API sur \texttt{localhost:5000}. Les fichiers VPS existent comme préparation technique, mais leur fonctionnement n'est pas revendiqué.
 
 \subsection{Rétrospective}
 La contrainte principale fut la coexistence de modèles locaux lourds et du trafic texte. La séparation en files et la concurrence unitaire ont évité de bloquer l'API. La mise en cache Docker et des modèles a réduit le temps des redéploiements suivants.
 
-\clearpage
 \section{Bilan des sprints}
 \begin{table}[H]\centering
 \caption{Bilan des incréments}
-\begin{tabularx}{\textwidth}{p{0.10\textwidth}YYp{0.18\textwidth}}
+\begin{tabularx}{\textwidth}{|p{0.10\textwidth}|Y|Y|p{0.18\textwidth}|}
 \toprule\textbf{Sprint}&\textbf{Valeur livrée}&\textbf{Difficulté principale}&\textbf{Décision}\\\midrule
-1&Chat public sécurisé&Session invitée&Séparer guest/admin\\
-2&Réponses justifiées&Source Web instable&Corpus atomique\\
-3&Interaction vocale locale&CPU et dialecte&Workers dédiés\\
-4&Exploitation VPS&Services existants&Overlay Compose\\
+1&Chat public sécurisé&Session invitée&Séparer guest/admin\\\hline
+2&Réponses justifiées&Source Web instable&Corpus atomique\\\hline
+3&Interaction vocale locale&CPU et dialecte&Workers dédiés\\\hline
+4&Exploitation locale&Services conteneurisés&Docker Compose local\\\hline
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \section{Conclusion}
 Les quatre incréments ont construit successivement un accès, une connaissance, une interaction et une exploitation. Le dernier chapitre évalue la qualité obtenue et les limites mesurables.
-\clearpage

@@ -598,20 +598,8 @@ def api_admin_settings():
     @admin_required
     def decorated_function():
         if request.method == 'GET':
-            from ..utils.config import get_config
-            
-            config = get_config()
-            
-            # Masquer les clés API
-            safe_config = {
-                'llm': {
-                    'provider': config['llm']['provider'],
-                    'models': config['llm']['models']
-                },
-                'rag': config['rag'],
-                'voice': config['voice'],
-                'tunisietelecom': config['tunisietelecom']
-            }
+            from ..utils.runtime_settings import get_flat_settings, nested
+            safe_config = nested(get_flat_settings())
             
             return jsonify({
                 'success': True,
@@ -619,10 +607,30 @@ def api_admin_settings():
             })
         
         elif request.method == 'PUT':
-            # Mise à jour des paramètres (à implémenter)
+            from ..utils.runtime_settings import nested, update_settings
+            data = request.get_json(silent=True) or {}
+            flat = {
+                'llm.provider': data.get('llm', {}).get('provider'),
+                'llm.model': data.get('llm', {}).get('model'),
+                'rag.top_k_results': data.get('rag', {}).get('top_k_results'),
+                'tunisietelecom.support_number': data.get('tunisietelecom', {}).get('support_number'),
+                'tunisietelecom.website': data.get('tunisietelecom', {}).get('website'),
+                'tunisietelecom.business_url': data.get('tunisietelecom', {}).get('business_url'),
+                'ui.welcome_message': data.get('ui', {}).get('welcome_message'),
+                'ui.welcome_description': data.get('ui', {}).get('welcome_description'),
+                'ui.suggested_prompts': data.get('ui', {}).get('suggested_prompts'),
+                'voice.enabled': data.get('voice', {}).get('enabled'),
+                'voice.max_audio_seconds': data.get('voice', {}).get('max_audio_seconds'),
+                'voice.whisper_model': data.get('voice', {}).get('whisper_model'),
+                '_user_id': session.get('user_id'),
+            }
+            try:
+                saved = nested(update_settings(flat))
+            except ValueError as exc:
+                return jsonify({'success': False, 'error': str(exc)}), 400
             return jsonify({
-                'success': True,
-                'message': 'Paramètres mis à jour'
+                'success': True, 'settings': saved,
+                'message': 'Paramètres appliqués'
             })
     
     return decorated_function()

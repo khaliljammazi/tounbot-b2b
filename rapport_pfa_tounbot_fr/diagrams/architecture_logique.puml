@@ -9,7 +9,7 @@ database "MySQL\nDonnées canoniques" as DB
 database "Qdrant\nVecteurs" as QD
 database "Redis\nSessions + files" as RD
 cloud "Groq\nLLM" as G
-FE --> API : HTTPS / JSON
+FE --> API : HTTP local / JSON
 API --> SVC
 API --> RD
 SVC --> DB

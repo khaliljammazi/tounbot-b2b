@@ -7,7 +7,7 @@ from backend.rag_system.dialect_processor import TunisianDialectProcessor
 from backend.rag_system.llm import LLMManager
 from backend.repositories.conversation_repository import ConversationRepository
 from backend.services.hybrid_rag import HybridRagService
-from backend.utils.config import GROQ_API_KEY, LLM_MODELS
+from backend.utils.config import GROQ_API_KEY, OPENAI_API_KEY
 
 
 class ChatService:
@@ -17,6 +17,8 @@ class ChatService:
         self.dialect = TunisianDialectProcessor()
 
     def send(self, user_id, request):
+        from backend.utils.runtime_settings import get_setting
+        support_number = get_setting("tunisietelecom.support_number")
         started = time.perf_counter()
         conversation_id = request.conversation_id
         created = not conversation_id
@@ -40,13 +42,13 @@ class ChatService:
         if policy_support:
             answer = (
                 "Pour cette demande, contactez directement le support entreprises "
-                "Tunisie Telecom au 1298 afin d’obtenir une prise en charge vérifiée."
+                f"Tunisie Telecom au {support_number} afin d’obtenir une prise en charge vérifiée."
             )
             hits = []
         elif not evidence_sufficient:
             answer = (
                 "Je ne dispose pas d’une source officielle suffisante pour répondre. "
-                "Veuillez contacter le support entreprises au 1298."
+                f"Veuillez contacter le support entreprises au {support_number}."
             )
             # Des candidats faibles peuvent aider au diagnostic, mais ils ne
             # doivent jamais apparaître comme preuves d'une réponse refusée.
@@ -75,15 +77,18 @@ class ChatService:
                 "Tu es TounBot, assistant B2B Tunisie Telecom. Réponds dans la langue "
                 "du client, uniquement avec le CONTEXTE. Cite les sources comme [1]. "
                 "N'invente jamais prix, disponibilité ou conditions. Si le contexte "
-                "est insuffisant, dis-le et indique le 1298."
+                f"est insuffisant, dis-le et indique le {support_number}."
                 f"{tunisian_rules}"
             )
             prompt = (
                 f"LANGUE OBLIGATOIRE DE LA RÉPONSE: {response_language}\n\n"
                 f"CONTEXTE:\n{context}\n\nQUESTION:\n{normalized}"
             )
+            provider = get_setting("llm.provider")
             answer = LLMManager(
-                provider="groq", api_key=GROQ_API_KEY, model=LLM_MODELS["groq"]
+                provider=provider,
+                api_key=OPENAI_API_KEY if provider == "openai" else GROQ_API_KEY,
+                model=get_setting("llm.model")
             ).generate_response(prompt, system, temperature=0.2, max_tokens=600)
 
         if request.language == "ar-TN" and policy_support:
@@ -106,6 +111,8 @@ class ChatService:
                 "لا تتوفر لديّ معلومات رسمية كافية للإجابة عن هذا السؤال. "
                 "يرجى الاتصال بخدمة المؤسسات على الرقم 1298."
             )
+
+        answer = answer.replace("1298", support_number)
 
         citations = [
             {

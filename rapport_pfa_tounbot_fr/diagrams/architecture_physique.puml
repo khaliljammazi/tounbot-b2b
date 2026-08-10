@@ -1,31 +1,25 @@
 @startuml
 !include style.puml
-node "VPS OVH - 6 CPU / 12 Go" {
-  node "Réseau partagé" {
-    component Nginx
+node "Machine locale - Docker Desktop" {
+  node "Réseau Docker Compose" {
+    component "Frontend Vite :3000" as Front
+    component "API TounBot :5000" as App
     component Redis
-    component "TounBot App" as App
-  }
-  node "Réseau backend interne" {
     database MySQL
     database Qdrant
     component "Worker maintenance" as WM
   }
-  component "Worker Whisper" as WV
-  component "Worker XTTS" as WT
   folder "Volumes persistants" as VOL
 }
-cloud Internet
-Internet --> Nginx : HTTPS
-Nginx --> App
+actor Utilisateur
+Utilisateur --> Front : HTTP local
+Front --> App : API locale
 App --> MySQL
 App --> Qdrant
 App --> Redis
 Redis --> WM
-Redis --> WV
-Redis --> WT
+WM --> MySQL
+WM --> Qdrant
 MySQL --> VOL
 Qdrant --> VOL
-WV --> VOL : audio éphémère
-WT --> VOL : WAV éphémère
 @enduml

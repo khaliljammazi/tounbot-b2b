@@ -8,11 +8,13 @@ import { useChat } from '../context/ChatContext';
 import { useAuth } from '../context/AuthContext';
 import toast from 'react-hot-toast';
 import ttLogo from '../assets/tt-logo.svg';
+import usePublicConfig from '../hooks/usePublicConfig';
 
 const ClientChatPage = () => {
   const navigate = useNavigate();
   const chat = useChat();
   const { user, logout } = useAuth();
+  const publicConfig = usePublicConfig();
   const [draft, setDraft] = useState('');
   const [search, setSearch] = useState('');
   const [sidebar, setSidebar] = useState(false);
@@ -75,9 +77,15 @@ const ClientChatPage = () => {
     consulted: 'documents consultés', searching: 'TounBot recherche dans les sources…',
     listen: 'Écouter', pause: 'Pause ou reprendre', helpful: 'Utile', incorrect: 'Incorrect'
   };
+  const dynamicFrenchCopy = {
+    ...frenchCopy,
+    welcome: publicConfig.ui.welcome_message,
+    description: publicConfig.ui.welcome_description,
+    prompts: publicConfig.ui.suggested_prompts
+  };
   const copy = chat.selectedLanguage === 'ar-TN'
     ? tunisianCopy
-    : chat.selectedLanguage === 'ar' ? arabicCopy : frenchCopy;
+    : chat.selectedLanguage === 'ar' ? arabicCopy : dynamicFrenchCopy;
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [chat.messages]);
@@ -87,8 +95,8 @@ const ClientChatPage = () => {
     return () => clearInterval(timer);
   }, [recording]);
   useEffect(() => {
-    if (recording && seconds >= 59) stopRecording();
-  }, [recording, seconds]);
+    if (recording && seconds >= publicConfig.voice.max_audio_seconds) stopRecording();
+  }, [recording, seconds, publicConfig.voice.max_audio_seconds]);
 
   const submit = async () => {
     const value = draft.trim();
